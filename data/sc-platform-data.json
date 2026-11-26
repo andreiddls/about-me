@@ -5,9 +5,9 @@
     "canonical": "https://andreiddls.github.io/about-me/sc_platform.html"
   },
   "hero": {
-    "eyebrow": "2020 · Enterprise Fintech Platform",
+    "eyebrow": "2018 - 2022 · Sberbank Central Finance · SAP Fiori replacement",
     "title": "Cost Platform",
-    "description": "The story of replacing SAP Fiori with a custom ReactJS platform for 20,000+ bank employees, told step by step, from the original problem to my role at each stage."
+    "description": "How I led UX architecture, user research and product discovery for a custom ReactJS platform that replaced legacy SAP Fiori workflows across core financial processes for 20,000+ bank employees, told step by step from the original problem to my role at each stage."
   },
   "steps": [
     {
@@ -17,7 +17,8 @@
       "dateRange": "2018-2020",
       "paragraphs": [
         "The bank layered <strong>SAP Fiori</strong> (a role-based tile launchpad) on top of the existing SAP GUI backend to modernize a decades-old transaction system. In practice it introduced new problems: the interface was slow and froze under load, it was hard to customize, and because the tile set was generated straight from a user's SAP role, people ended up with dozens of irrelevant tiles and no easy way to find what they actually needed.",
-        "On top of that, every incremental feature required specialist SAP consultants and a real budget. Small changes were slow and expensive."
+        "On top of that, every incremental feature required specialist SAP consultants and a real budget. Small changes were slow and expensive.",
+        "I came to this problem from the inside. Before moving to the Central Finance Department I worked in the bank's ERP Competence Center, where I led participatory design workshops and UX modernization during a large-scale SAP ERP implementation and built reusable component libraries and interaction guidelines that bridged business analysts and developers."
       ],
       "beforeAfter": {
         "beforeLabel": "Before: SAP Fiori",
@@ -102,8 +103,23 @@
       ]
     },
     {
-      "id": "design-system",
+      "id": "workflows",
       "number": "06",
+      "title": "Planning Grids, Approvals & Forecasting",
+      "role": "My role: Lead Product & UX Designer",
+      "paragraphs": [
+        "The Central Finance Department lives in planning cycles, so the platform had to carry the heaviest workflows of the bank, not just navigation around them. Because I had spent five years as a financial planning analyst before moving into design, I could model these flows from the user's side."
+      ],
+      "bullets": [
+        "<strong>High-density planning grids.</strong> Simplified large editable tables so analysts could scan, compare and correct numbers without losing context.",
+        "<strong>Multi-step approval hierarchies.</strong> Made it visible who has to approve what, in which order, and what is blocking a request.",
+        "<strong>Financial forecasting tools.</strong> Structured inputs, assumptions and results as one readable flow instead of scattered reports.",
+        "<strong>Consistent patterns.</strong> The same grid, filter and status components were reused across modules, so each new service looked and behaved like the rest."
+      ]
+    },
+    {
+      "id": "design-system",
+      "number": "07",
       "title": "Design System & Grids",
       "paragraphs": [
         "As the sole designer on the project, I built a design system (grid, components, color tokens) so the development team could ship new services without waiting on design each time.",
@@ -115,15 +131,27 @@
         "alt": "Main Grid System"
       },
       "gridItems": [
-        { "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_left-menu.png", "alt": "Left Menu Grid" },
-        { "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_calendar.png", "alt": "Calendar Grid" },
-        { "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_counter.png", "alt": "Counter Grid" },
-        { "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_favorites.png", "alt": "Favorites Grid" }
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_left-menu.png",
+          "alt": "Left Menu Grid"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_calendar.png",
+          "alt": "Calendar Grid"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_counter.png",
+          "alt": "Counter Grid"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_favorites.png",
+          "alt": "Favorites Grid"
+        }
       ]
     },
     {
       "id": "responsive",
-      "number": "07",
+      "number": "08",
       "title": "Scaling to Mobile",
       "paragraphs": [
         "The desktop web release shipped in 2021, since the core services lived on the internal domain, but the block-based layout was built to extend without a redesign. In the stages that followed, more departments and services were onboarded, several of the old narrow tools were retired in favor of the platform, and native mobile apps followed the same information architecture in both Light and Dark themes."
@@ -141,15 +169,41 @@
       ]
     },
     {
+      "id": "collaboration",
+      "number": "09",
+      "title": "Testing, Design Reviews & Mentoring",
+      "role": "My role: Design Lead",
+      "paragraphs": [
+        "Scaling a platform across a central finance department is as much about people as screens. Alongside my own design work I ran the process around it:"
+      ],
+      "bullets": [
+        "Ran usability testing with financial analysts and executives, and fed the findings into the next release.",
+        "Facilitated design reviews with product owners, analysts and engineering squads.",
+        "Mentored junior and mid-level designers across product streams.",
+        "Held to a zero operational disruption rule: changes shipped in increments next to the systems people already used."
+      ]
+    },
+    {
       "id": "final-result",
-      "number": "08",
+      "number": "10",
       "title": "Outcome & Impact",
       "paragraphs": [
-        "The platform launched to production within six months of kickoff. The next Voice-of-the-Customer cycle after launch showed satisfaction climbing well past the original baseline, alongside strong adoption across the bank."
+        "The platform launched to production within six months of kickoff. The next Voice-of-the-Customer cycle after launch showed satisfaction climbing well past the original baseline, alongside strong adoption across the bank.",
+        "Adoption scaled across more than ten multidisciplinary engineering squads with no operational disruption to the financial processes running on top of it. The work was recognised with Employee of the Quarter and Employee of the Month awards across consecutive performance cycles, for measurable reductions in task completion time and user error rates."
       ],
       "metrics": [
-        { "value": "80%", "label": "Workflow Efficiency", "color": "blue", "chartId": "final-score-nps" },
-        { "value": "20K+", "label": "Monthly Active Users", "color": "green", "chartId": "final-score-mau" }
+        {
+          "value": "80%",
+          "label": "Workflow Efficiency",
+          "color": "blue",
+          "chartId": "final-score-nps"
+        },
+        {
+          "value": "20K+",
+          "label": "Monthly Active Users",
+          "color": "green",
+          "chartId": "final-score-mau"
+        }
       ],
       "mockupImage": {
         "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mockup_pic.png",
@@ -158,24 +212,48 @@
     }
   ],
   "projectInfo": {
-    "role": { "label": "Role", "value": "Lead Product Designer" },
-    "timeline": { "label": "Timeline", "value": "2020-2021+ (6-month build, ongoing rollout)" },
-    "team": { "label": "Team", "value": "1 PO, 1 React Developer, Backend, Several Analysts" },
+    "role": {
+      "label": "Role",
+      "value": "Lead Product & UX Designer (Central Finance Platform)"
+    },
+    "timeline": {
+      "label": "Timeline",
+      "value": "Jun 2018 - Aug 2022 (6-month build in 2020-2021, ongoing rollout)"
+    },
+    "team": {
+      "label": "Team",
+      "value": "1 PO, 1 React Developer, Backend, Several Analysts"
+    },
     "stack": {
       "label": "Stack & Tools",
-      "items": ["Figma", "ReactJS", "Material Design"]
-    }
+      "items": [
+        "Figma",
+        "ReactJS",
+        "Material Design"
+      ]
+    },
+    "icon": "projects/costplatform.svg",
+    "name": "Cost Platform"
   },
   "keyAchievements": [
+    "Led UX architecture, research and discovery for the platform that replaced legacy SAP Fiori workflows across Sberbank's Central Finance divisions.",
     "Consolidated 100+ legacy services into one platform, replacing SAP Fiori for 20K+ users.",
     "Designed a Department → Module IA that scaled from web to native mobile without a redesign.",
-    "Built the UI kit and design system from scratch as the project's sole designer."
+    "Built the UI kit and design system from scratch as the project's sole designer.",
+    "Employee of the Quarter and Month awards for reducing task completion time and user errors.",
+    "Adoption scaled across 10+ engineering squads with zero operational disruption."
   ],
   "finalScoreCharts": {
     "nps": {
       "data": [
-        { "label": "2019", "value": 37 },
-        { "label": "2021", "value": 78 }
+        {
+          "label": "2019",
+          "value": 37
+        },
+        {
+          "label": "2021",
+          "value": 78
+        }
       ],
       "fromColor": "#3b82f6",
       "toColor": "rgba(255, 255, 255, 0.1)",
@@ -183,8 +261,14 @@
     },
     "mau": {
       "data": [
-        { "label": "2019", "value": 45 },
-        { "label": "2021", "value": 79 }
+        {
+          "label": "2019",
+          "value": 45
+        },
+        {
+          "label": "2021",
+          "value": 79
+        }
       ],
       "fromColor": "#22c55e",
       "toColor": "rgba(255, 255, 255, 0.1)",

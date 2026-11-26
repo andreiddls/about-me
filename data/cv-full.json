@@ -63,6 +63,16 @@
   ],
   "projects": [
     {
+      "name": "Noverdo (personal product)",
+      "summary": "Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play.",
+      "url": "https://andreiddls.github.io/about-me/noverdo.html"
+    },
+    {
+      "name": "Umlaut (personal product)",
+      "summary": "German B1 exam prep app with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo. Launching 1 February 2027.",
+      "url": "https://andreiddls.github.io/about-me/umlaut.html"
+    },
+    {
       "name": "QuantPi Platform (Enterprise AI Testing & Governance)",
       "summary": "Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services."
     },

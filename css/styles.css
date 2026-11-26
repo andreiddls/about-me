@@ -1050,15 +1050,26 @@ h3 {
     box-shadow: var(--shadow-md);
 }
 
+.project-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: var(--space-3);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
 .project-card-header {
+    gap: var(--space-2);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     margin-bottom: var(--space-2);
 }
 
 /* NDA badge */
 .project-status {
+    white-space: nowrap;
     font-size: 0.65rem;
     font-weight: 600;
     padding: var(--space-1) var(--space-2);
@@ -1249,20 +1260,38 @@ h3 {
     }
 }
 
-/* Card arrow for clickable projects */
+/* "Open" arrow for clickable projects: appears in the top-right corner on hover */
 .project-card-arrow {
     position: absolute;
     top: var(--space-4);
     right: var(--space-4);
-    width: 1rem;
-    height: 1rem;
-    color: var(--text-tertiary);
-    transition: transform var(--transition-base), color var(--transition-base);
+    box-sizing: border-box;
+    width: 2rem;
+    height: 2rem;
+    padding: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent-blue-light);
+    color: var(--accent-blue);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity var(--transition-base), transform var(--transition-base);
+    pointer-events: none;
 }
 
-.project-card:hover .project-card-arrow {
-    transform: translate(2px, -2px);
-    color: var(--accent-blue);
+.project-card:hover .project-card-arrow,
+.project-card:focus-within .project-card-arrow {
+    opacity: 1;
+    transform: none;
+}
+
+/* No hover on touch screens: keep the arrow visible so the card reads as a link */
+@media (hover: none) {
+    .project-card-arrow { opacity: 0.8; transform: none; }
 }
 
 /* ─── Placeholder Tiles ─── */
@@ -1882,4 +1911,288 @@ h3 {
 
 .project-card h3 a:hover {
     color: var(--accent-blue);
+}
+
+
+/* ── Case study hero, landing style (Noverdo): rounded box, glitter night / painted sky ── */
+@font-face {
+    font-family: 'Fraunces';
+    src: url('/fonts/Fraunces-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+.case-study-hero.hero-landing {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-align: center;
+    padding: var(--space-8) var(--space-5);
+    border-radius: 40px;
+    background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), #dbe6f7 url(/projects/noverdo/hero/sky.jpg) center / cover;
+    color: #0f172a;
+}
+
+.hero-landing .hl-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 var(--space-5);
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.hero-landing .hl-badge svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+.hero-landing .hl-title {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "SOFT" 100;
+    font-weight: 500;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    line-height: 1.05;
+    color: inherit;
+    text-wrap: balance;
+}
+
+.hero-landing .hl-title em {
+    font-style: normal;
+    background: linear-gradient(transparent 62%, rgba(37, 99, 235, 0.3) 62%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.hero-landing .hl-sub {
+    max-width: 34em;
+    margin: var(--space-5) auto 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.5;
+    color: #1e293b;
+    text-wrap: balance;
+}
+
+.theme-dark .case-study-hero.hero-landing {
+    background-color: #000;
+    background-image: url(/projects/noverdo/hero/glitter-gold-a.svg), url(/projects/noverdo/hero/glitter-white-a.svg);
+    color: #fff;
+}
+
+.theme-dark .case-study-hero.hero-landing::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: url(/projects/noverdo/hero/glitter-gold-b.svg), url(/projects/noverdo/hero/glitter-white-b.svg);
+    pointer-events: none;
+    animation: cs-twinkle 8s ease-in-out infinite;
+}
+
+.theme-dark .hero-landing .hl-badge { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.7); }
+.theme-dark .hero-landing .hl-sub { color: rgba(255, 255, 255, 0.7); }
+.theme-dark .hero-landing .hl-title em { background: linear-gradient(transparent 62%, rgba(59, 130, 246, 0.35) 62%); }
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .case-study-hero.hero-landing {
+        background-color: #000;
+        background-image: url(/projects/noverdo/hero/glitter-gold-a.svg), url(/projects/noverdo/hero/glitter-white-a.svg);
+        color: #fff;
+    }
+    :root:not(.theme-light) .case-study-hero.hero-landing::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background-image: url(/projects/noverdo/hero/glitter-gold-b.svg), url(/projects/noverdo/hero/glitter-white-b.svg);
+        pointer-events: none;
+        animation: cs-twinkle 8s ease-in-out infinite;
+    }
+    :root:not(.theme-light) .hero-landing .hl-badge { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.7); }
+    :root:not(.theme-light) .hero-landing .hl-sub { color: rgba(255, 255, 255, 0.7); }
+    :root:not(.theme-light) .hero-landing .hl-title em { background: linear-gradient(transparent 62%, rgba(59, 130, 246, 0.35) 62%); }
+}
+
+@keyframes cs-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .case-study-hero.hero-landing::after { animation: none !important; } }
+
+/* ── Phone screenshots row ── */
+.cs-phones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.cs-phone {
+    flex: 1 1 30%;
+    min-width: 150px;
+    max-width: 260px;
+    height: auto;
+    border-radius: 14.2% / 6.7%;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.25));
+}
+
+.cs-phone-dark { display: none; filter: none; }
+.theme-dark .cs-phone-light { display: none; }
+.theme-dark .cs-phone-dark { display: block; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .cs-phone-light { display: none; }
+    :root:not(.theme-light) .cs-phone-dark { display: block; }
+}
+
+/* Theme-specific screenshots: show the one that matches the page theme */
+.cs-theme-dark { display: none; }
+.theme-dark .cs-theme-light { display: none; }
+.theme-dark .cs-theme-dark { display: block; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .cs-theme-light { display: none; }
+    :root:not(.theme-light) .cs-theme-dark { display: block; }
+}
+
+/* External company site link inside a project card */
+.project-site-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: var(--space-4);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+.project-site-link svg {
+    width: 0.85rem;
+    height: 0.85rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-site-link:hover { text-decoration: underline; }
+
+/* Customers & partners line in a project card */
+.project-clients {
+    margin: var(--space-4) 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.project-clients-label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+/* Hero image inside the landing-style hero */
+.hero-landing .hl-shot {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+    margin: var(--space-6) auto calc(var(--space-8) * -1);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.35);
+}
+
+.case-study-hero.hero-landing:has(.hl-shot) { padding-bottom: 0; }
+
+/* Violet hero variant (Umlaut brand) */
+.case-study-hero.hero-landing.hero-violet,
+.theme-dark .case-study-hero.hero-landing.hero-violet {
+    background: radial-gradient(ellipse 55% 45% at 50% 0%, rgba(98, 94, 246, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 6% 38%, rgba(234, 170, 60, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 94% 48%, rgba(170, 80, 200, 0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 35% at 10% 92%, rgba(60, 190, 130, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 35% at 92% 100%, rgba(98, 94, 246, 0.3) 0%, transparent 70%),
+        #0a0a0d !important;
+    color: #fff;
+}
+
+.hero-landing.hero-violet::after { display: none !important; }
+.hero-landing.hero-violet .hl-badge { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); }
+.hero-landing.hero-violet .hl-sub { color: rgba(255, 255, 255, 0.7); }
+.hero-landing.hero-violet .hl-title em { background: linear-gradient(transparent 62%, rgba(98, 94, 246, 0.55) 62%); }
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .case-study-hero.hero-landing.hero-violet {
+        background: radial-gradient(ellipse 55% 45% at 50% 0%, rgba(98, 94, 246, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 6% 38%, rgba(234, 170, 60, 0.16) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 35% at 94% 48%, rgba(170, 80, 200, 0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 35% at 10% 92%, rgba(60, 190, 130, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 35% at 92% 100%, rgba(98, 94, 246, 0.3) 0%, transparent 70%),
+        #0a0a0d !important;
+        color: #fff;
+    }
+    :root:not(.theme-light) .hero-landing.hero-violet .hl-badge { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); }
+    :root:not(.theme-light) .hero-landing.hero-violet .hl-sub { color: rgba(255, 255, 255, 0.7); }
+    :root:not(.theme-light) .hero-landing.hero-violet .hl-title em { background: linear-gradient(transparent 62%, rgba(98, 94, 246, 0.55) 62%); }
+}
+
+/* Plain app screenshots (no phone bezel baked in): round them ourselves */
+.cs-phone.cs-phone--screen {
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    filter: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Tool icons in the Stack & Tools chips (black SVGs, inverted on the dark theme) */
+.project-tag.has-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stack-icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+}
+
+.theme-dark .stack-icon { filter: invert(1); }
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .stack-icon { filter: invert(1); }
+}
+
+/* App icon and name at the top of Project Info */
+.pi-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.pi-icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.pi-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
 }

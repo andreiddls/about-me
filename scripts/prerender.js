@@ -4,7 +4,7 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-data.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'index.template.html'), 'utf8');
-const scData = JSON.parse(fs.readFileSync(path.join(root, 'data/sc-platform-data.json'), 'utf8'));
+let scData = null;
 const scTemplate = fs.readFileSync(path.join(root, 'sc_platform.template.html'), 'utf8');
 
 const SKILL_CATEGORIES = [
@@ -167,6 +167,11 @@ function renderProjects() {
     const cardClasses = `project-card${hasLink ? ' has-link' : ''}${isActive ? ' active-project' : ''}`;
     const linkAttr = hasLink ? ` data-link="${escapeHtml(project.link)}"` : '';
 
+    const iconHtml = project.icon
+      ? `
+                            <img class="project-icon" src="${escapeHtml(project.icon)}" alt="" width="48" height="48" loading="lazy">`
+      : '';
+
     const achievementsHtml = project.achievements?.length
       ? `
                             <ul class="project-achievements">
@@ -177,6 +182,11 @@ ${project.achievements.map((ach) => `                                <li class="
                                     <span>${formatAchievementText(ach)}</span>
                                 </li>`).join('\n')}
                             </ul>`
+      : '';
+
+    const clientsHtml = project.clients?.length
+      ? `
+                            <p class="project-clients"><span class="project-clients-label">Customers &amp; partners</span> ${project.clients.map((c) => escapeHtml(c)).join(' · ')}</p>`
       : '';
 
     const tagsHtml = project.tags?.length
@@ -197,21 +207,26 @@ ${project.tags.map((tag) => `                                <li><span class="pr
                                     </svg>
                                 </button>
                                 <div class="project-expand-collapsible">
-${achievementsHtml}${tagsHtml}
+${achievementsHtml}${clientsHtml}${tagsHtml}
                                 </div>
                             </div>`;
     } else {
-      contentHtml = `${achievementsHtml}${tagsHtml}`;
+      contentHtml = `${achievementsHtml}${clientsHtml}${tagsHtml}`;
     }
 
+    const siteHtml = project.site
+      ? `
+                            <a class="project-site-link" href="${escapeHtml(project.site.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.site.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>`
+      : '';
+
     return `                        <article class="${cardClasses}" data-project="${escapeHtml(project.id)}"${linkAttr}>
-                            ${arrowIcon}
+                            ${arrowIcon}${iconHtml}
                             <header class="project-card-header">
                                 <span class="${statusClass}">${lockIcon}${escapeHtml(project.status)}</span>
                                 <time class="project-period" datetime="${escapeHtml(periodToDatetime(project.period))}">${escapeHtml(project.period)}</time>
                             </header>
                             <h3>${hasLink ? `<a href="${escapeHtml(project.link)}">${escapeHtml(project.name)}</a>` : escapeHtml(project.name)}</h3>
-                            <p>${escapeHtml(project.description)}</p>${contentHtml}
+                            <p>${escapeHtml(project.description)}</p>${contentHtml}${siteHtml}
                         </article>`;
   }).join('\n');
 }
@@ -322,6 +337,14 @@ console.log('Prerendered index.html from cv-data.json');
 
 function renderScHero() {
   const hero = scData.hero;
+  if (hero.variant === 'landing') {
+    return `                <div class="case-study-hero hero-landing${hero.theme ? ` hero-${escapeHtml(hero.theme)}` : ''}">
+                    <p class="hl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${escapeHtml(hero.badgeIcon)}"/></svg><span>${escapeHtml(hero.eyebrow)}</span></p>
+                    <h1 class="hl-title">${escapeHtml(hero.title)} <em>${escapeHtml(hero.titleEm)}</em></h1>
+                    <p class="hl-sub">${escapeHtml(hero.description)}</p>${hero.heroImage ? `
+                    <img class="hl-shot" src="${escapeHtml(hero.heroImage.src)}" alt="${escapeHtml(hero.heroImage.alt)}" width="${hero.heroImage.width}" height="${hero.heroImage.height}">` : ''}
+                </div>`;
+  }
   return `                <div class="case-study-hero">
                     <span class="hero-eyebrow">${escapeHtml(hero.eyebrow)}</span>
                     <h1>${escapeHtml(hero.title)}</h1>
@@ -363,7 +386,8 @@ function renderScImage(img) {
   const bg = img.background ? `background: ${escapeHtml(img.background)};` : '';
   const padding = img.padding ? 'padding: var(--space-4);' : '';
 
-  return `                <div class="cs-image-container" style="${bg}${padding}">
+  const themeClass = img.theme ? ` cs-theme-${escapeHtml(img.theme)}` : '';
+  return `                <div class="cs-image-container${themeClass}" style="${bg}${padding}">
                     <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy"${style.length ? ` style="${style.join('; ')}"` : ''}>
                 </div>`;
 }
@@ -399,10 +423,29 @@ function renderProblemStep(step) {
   return renderStepShell(step, inner);
 }
 
+function renderShotRow(step) {
+  const phones = (step.phones || []).length
+    ? `                <div class="cs-phones">
+${step.phones.map((img) => `                    <img class="cs-phone cs-phone--screen" src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">`).join('\n')}
+                </div>`
+    : '';
+  const pair = (step.imagePair || []).length
+    ? `                <div class="cs-grid-2" style="margin-top: var(--space-4);">
+${step.imagePair.map((img) => `                    <div class="cs-image-container" style="margin-top: 0;">
+                        <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">
+                    </div>`).join('\n')}
+                </div>`
+    : '';
+  return { phones, pair };
+}
+
 function renderDefaultStep(step) {
+  const { phones, pair } = renderShotRow(step);
   const inner = `${renderParagraphs(step.paragraphs)}
 ${renderBullets(step.bullets)}
-${(step.images || []).map(renderScImage).join('\n')}`;
+${phones}
+${(step.images || []).map(renderScImage).join('\n')}
+${pair}`;
   return renderStepShell(step, inner);
 }
 
@@ -450,6 +493,14 @@ ${step.images.map((img) => `                    <div class="cs-image-container c
   return renderStepShell(step, inner);
 }
 
+function renderPhonesStep(step) {
+  const inner = `${renderParagraphs(step.paragraphs)}
+                <div class="cs-phones">
+${step.images.map((img) => `                    <img class="cs-phone cs-phone-${escapeHtml(img.theme)}" src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">`).join('\n')}
+                </div>`;
+  return renderStepShell(step, inner);
+}
+
 function renderFinalResultStep(step) {
   const inner = `${renderParagraphs(step.paragraphs)}
                 <div class="cs-grid-2" style="margin-bottom: var(--space-4);">
@@ -472,6 +523,7 @@ const SC_STEP_RENDERERS = {
   wireframing: renderWireframingStep,
   'design-system': renderDesignSystemStep,
   responsive: renderResponsiveStep,
+  phones: renderPhonesStep,
   'final-result': renderFinalResultStep,
 };
 
@@ -489,16 +541,35 @@ function renderScProjectInfoField(field) {
                 </div>`;
 }
 
+const STACK_ICONS = {
+  react: 'react', reactjs: 'react', typescript: 'typescript', tailwind: 'tailwindcss', firebase: 'firebase',
+  'cloud functions': 'googlecloud', 'gemini api': 'googlegemini', vitest: 'vitest', 'github actions': 'githubactions',
+  storybook: 'storybook', capacitor: 'capacitor', figma: 'figma', 'material design': 'materialdesign',
+};
+
+function renderStackTag(name) {
+  const icon = STACK_ICONS[String(name).toLowerCase()];
+  if (!icon) return `                            <span class="project-tag">${escapeHtml(name)}</span>`;
+  return `                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/${icon}.svg" alt="" width="14" height="14" loading="lazy">${escapeHtml(name)}</span>`;
+}
+
 function renderScProjectInfo() {
   const info = scData.projectInfo;
+  const brandHtml = info.icon
+    ? `                    <div class="pi-brand">
+                        <img class="pi-icon" src="${escapeHtml(info.icon)}" alt="" width="48" height="48">
+                        <span class="pi-name">${escapeHtml(info.name || '')}</span>
+                    </div>
+`
+    : '';
   return `                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
-${renderScProjectInfoField(info.role)}
+${brandHtml}${renderScProjectInfoField(info.role)}
 ${renderScProjectInfoField(info.timeline)}
 ${renderScProjectInfoField(info.team)}
                     <div>
                         <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: var(--space-2);">${escapeHtml(info.stack.label)}</div>
                         <div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
-${info.stack.items.map((t) => `                            <span class="project-tag">${escapeHtml(t)}</span>`).join('\n')}
+${info.stack.items.map(renderStackTag).join('\n')}
                         </div>
                     </div>
                 </div>`;
@@ -515,14 +586,44 @@ ${scData.keyAchievements.map((ach) => `                    <div style="display: 
                 </div>`;
 }
 
-let scOutput = scTemplate;
-scOutput = replaceBlock(scOutput, 'HERO', renderScHero());
-scOutput = replaceBlock(scOutput, 'STEPS', renderScSteps());
-scOutput = replaceBlock(scOutput, 'PROJECT_INFO', renderScProjectInfo());
-scOutput = replaceBlock(scOutput, 'KEY_ACHIEVEMENTS', renderScKeyAchievements());
+const CASE_STUDIES = [
+  { data: 'data/sc-platform-data.json', out: 'sc_platform.html', charts: true },
+  { data: 'data/noverdo-data.json', out: 'noverdo.html' },
+  { data: 'data/umlaut-data.json', out: 'umlaut.html' },
+];
+const SC_BASE = {
+  title: 'Cost Platform Case Study | Andrei Tolstykh',
+  description: 'How I replaced SAP Fiori with a custom ReactJS platform for 20,000+ bank employees: data-driven UX research, information architecture, design system and mobile rollout.',
+  ogDescription: 'Replacing SAP Fiori with a custom ReactJS platform for 20,000+ bank employees, told step by step from problem to outcome.',
+  ldDescription: 'How I replaced SAP Fiori with a custom ReactJS platform for 20,000+ bank employees.',
+  headline: 'Cost Platform Case Study',
+  url: 'https://andreiddls.github.io/about-me/sc_platform.html',
+  about: '["Enterprise UX", "SAP Fiori replacement", "Design Systems", "B2B SaaS"]',
+};
 
-fs.writeFileSync(path.join(root, 'sc_platform.html'), scOutput);
-console.log('Prerendered sc_platform.html from sc-platform-data.json');
+for (const cs of CASE_STUDIES) {
+  scData = JSON.parse(fs.readFileSync(path.join(root, cs.data), 'utf8'));
+  let out = scTemplate;
+  if (!cs.charts) {
+    const m = scData.meta;
+    const swap = (from, to) => { out = out.split(from).join(to); };
+    swap(SC_BASE.ldDescription, escapeHtml(m.description));
+    swap(SC_BASE.ogDescription, escapeHtml(m.description));
+    swap(SC_BASE.description, escapeHtml(m.description));
+    swap(SC_BASE.title, escapeHtml(m.title));
+    swap(SC_BASE.headline, escapeHtml(m.headline));
+    swap(SC_BASE.url, m.canonical);
+    swap(SC_BASE.about, JSON.stringify(m.about));
+    out = out.replace(/\n    <script type="module">\s*import scPlatformData[\s\S]*?<\/script>/, '');
+  }
+  out = replaceBlock(out, 'HERO', renderScHero());
+  out = replaceBlock(out, 'STEPS', renderScSteps());
+  out = replaceBlock(out, 'PROJECT_INFO', renderScProjectInfo());
+  out = replaceBlock(out, 'KEY_ACHIEVEMENTS', renderScKeyAchievements());
+  fs.writeFileSync(path.join(root, cs.out), out);
+  console.log(`Prerendered ${cs.out} from ${path.basename(cs.data)}`);
+}
+
 // ── Full CV page + llms.txt (both generated from data/cv-full.json) ───
 // One source of truth, so the visible page, the agent-facing text file and
 // the structured data can never drift apart on facts like headcount or dates.
@@ -709,6 +810,8 @@ function renderLlmsTxt() {
   lines.push(`> Full CV (HTML): ${m.site}cv.html`);
   lines.push(`> Full CV (PDF): ${m.site}${m.cvPdf}`);
   lines.push(`> Case study · CostPlatform: ${m.site}sc_platform.html`);
+  lines.push(`> Case study · Noverdo: ${m.site}noverdo.html`);
+  lines.push(`> Case study · Umlaut: ${m.site}umlaut.html`);
   lines.push(`> Location: ${m.location}`);
   lines.push(`> Work authorization: ${cv.availability.workAuthorization}`);
   lines.push(`> Email: ${m.email}`);
@@ -754,6 +857,8 @@ const SITEMAP_URLS = [
   { loc: SITE, priority: '1.0' },
   { loc: `${SITE}cv.html`, priority: '0.9' },
   { loc: `${SITE}sc_platform.html`, priority: '0.8' },
+  { loc: `${SITE}noverdo.html`, priority: '0.8' },
+  { loc: `${SITE}umlaut.html`, priority: '0.8' },
 ];
 
 fs.writeFileSync(

@@ -4,6 +4,8 @@
 > Full CV (HTML): https://andreiddls.github.io/about-me/cv.html
 > Full CV (PDF): https://andreiddls.github.io/about-me/Andrei_Tolstykh_CV.pdf
 > Case study · CostPlatform: https://andreiddls.github.io/about-me/sc_platform.html
+> Case study · Noverdo: https://andreiddls.github.io/about-me/noverdo.html
+> Case study · Umlaut: https://andreiddls.github.io/about-me/umlaut.html
 > Location: Saarbrücken, Germany
 > Work authorization: EU work permit, Germany-based · no visa sponsorship required
 > Email: tolstykhandrew@gmail.com
@@ -46,9 +48,11 @@ Lead / Staff Product Designer and Design Technologist with 9+ years of digital p
 - Personally designed and implemented automated data-aggregation models and reporting pipelines, cutting reporting delivery time by over 40%.
 
 ## Key Projects & Impact
-1. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
-2. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
-3. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
+1. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play. Case study: https://andreiddls.github.io/about-me/noverdo.html
+2. **Umlaut (personal product):** German B1 exam prep app with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo. Launching 1 February 2027. Case study: https://andreiddls.github.io/about-me/umlaut.html
+3. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
+4. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
+5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
 
 ## Education
 - **Degree in Computer Science (C++ Programming)**, Bauman Moscow State Technical University, Moscow (2020)

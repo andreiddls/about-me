@@ -30,7 +30,7 @@ function initTileInteractions() {
 
     document.querySelectorAll('.project-card').forEach(card => {
         card.addEventListener('click', (e) => {
-            if (e.target.closest('.project-expand-btn')) {
+            if (e.target.closest('.project-expand-btn') || e.target.closest('.project-site-link')) {
                 return;
             }
 
@@ -179,6 +179,7 @@ function openProjectModal(project) {
             </ul>
         ` : ''}
         ${metrics}
+        ${project.site ? `<p><a href="${escapeHtml(project.site.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.site.label)}</a></p>` : ''}
         ${linkHtml}
     `;
 

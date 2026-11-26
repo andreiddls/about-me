@@ -117,6 +117,50 @@
   },
   "projects": [
     {
+      "id": "noverdo",
+      "name": "Noverdo",
+      "company": "Personal product",
+      "period": "2026 - Present",
+      "status": "Launching Jan 2027",
+      "description": "A planning product that cascades life goals into the one task of today. I own it end to end: discovery, planning architecture, human-in-the-loop AI cleanup, a Storybook design system and delivery to web, iOS and Android.",
+      "tags": [
+        "Agentic UX",
+        "Planning Workflows",
+        "Design System",
+        "Product Discovery"
+      ],
+      "achievements": [
+        "Planning cascade from life goals to today",
+        "Human-in-the-loop AI: consent, diff review, undo",
+        "86-component Storybook design system",
+        "Web, iOS and Android from one codebase"
+      ],
+      "icon": "projects/noverdo.png",
+      "link": "noverdo.html"
+    },
+    {
+      "id": "umlaut",
+      "name": "Umlaut",
+      "company": "Personal product",
+      "period": "2026 - Present",
+      "status": "Launching Feb 2027",
+      "description": "A German exam-prep product with an AI coach, spaced-repetition cards and a 16-week plan. A hands-on study of explainable AI: reasons instead of verdicts, protected human edits, rate limits and graceful failure.",
+      "tags": [
+        "Explainable AI",
+        "AI-Native UX",
+        "Product Discovery",
+        "Firebase"
+      ],
+      "achievements": [
+        "Explainable AI coach with follow-up questions",
+        "Rules for what AI may change and what stays human",
+        "Quota handling and graceful degradation",
+        "16-week plan, spaced repetition, 6 UI languages"
+      ],
+      "icon": "projects/umlaut.png",
+      "link": "umlaut.html"
+    },
+    {
       "id": "quantpi",
       "name": "QuantPi Platform",
       "company": "QuantPi",
@@ -134,6 +178,18 @@
         "3 core AI pipelines unified",
         "5+ enterprise clients supported",
         "End to end platform ownership"
+      ],
+      "icon": "projects/quantpi.svg",
+      "site": {
+        "url": "https://quantpi.com",
+        "label": "quantpi.com"
+      },
+      "clients": [
+        "NVIDIA",
+        "TÜV SÜD",
+        "Deutsche Telekom",
+        "StepStone",
+        "10+ more"
       ]
     },
     {
@@ -153,7 +209,12 @@
         "Risk evaluation workflows simplified",
         "Multi framework AI governance",
         "Trust assessment automation"
-      ]
+      ],
+      "icon": "projects/quantpi.svg",
+      "site": {
+        "url": "https://quantpi.com",
+        "label": "quantpi.com"
+      }
     },
     {
       "id": "costplatform",
@@ -183,7 +244,8 @@
         "100+ services consolidated",
         "80% task completion efficiency",
         "6 months from concept to launch"
-      ]
+      ],
+      "icon": "projects/costplatform.svg"
     }
   ],
   "education": [
