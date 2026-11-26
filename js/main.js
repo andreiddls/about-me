@@ -206,8 +206,8 @@ function initThemeToggle() {
     const moonIcon = btn?.querySelector('.moon-icon');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // No class on <html> means "follow the system" - the stylesheet handles it.
-    // A stored choice is applied by the inline script in <head>, before paint.
+    // The inline script in <head> sets theme-dark (the default) or a stored theme-light
+    // before paint. Without a class (script blocked) the stylesheet follows the system.
     const effectiveTheme = () => {
         const root = document.documentElement;
         if (root.classList.contains('theme-dark')) return 'theme-dark';
