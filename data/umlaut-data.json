@@ -121,8 +121,8 @@
       "role": "My role: Design & Development",
       "paragraphs": [
         "The product runs on React, Firebase and Cloud Functions, with learning content kept in versioned Markdown and JSON so it can be edited like code.",
-        "Every screen and state lives in Storybook, in all six interface languages (EN, RU, TR, AR, HI, ZH), including right-to-left Arabic. That lets me review a layout in any language, in light and dark themes, before it reaches the app.",
-        "Quality gates run in CI and deploys are automated."
+        "The interface, translations and word explanations all appear in the learner's own language: Arabic, Chinese, English, Hindi, Russian and Turkish, with Polish in progress. Right-to-left Arabic is supported, and the built-in AI checker explains practice answers in the same language.",
+        "Every screen and state lives in Storybook in all six languages, in light and dark themes, so I can review a layout in any language before it reaches the app. Quality gates run in CI and deploys are automated."
       ],
       "bullets": [
         "Spaced-repetition engine with per-card state and progress sync across devices.",
@@ -148,6 +148,12 @@
         {
           "src": "projects/umlaut/storybook-ar.png",
           "alt": "Storybook: Sprint B2 Overview in Arabic, laid out right to left"
+        }
+      ],
+      "phones": [
+        {
+          "src": "projects/umlaut/languages.png",
+          "alt": "Umlaut settings on a phone: the Your Language picker listing Arabic, Chinese, English, Hindi, Polish (in progress), Russian and Turkish"
         }
       ]
     },

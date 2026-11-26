@@ -1,4 +1,4 @@
-# Andrei Tolstykh · Staff Product Designer & Design Technologist
+# Andrei Tolstykh · Senior Product Designer & Product Management Specialist
 
 > Portfolio: https://andreiddls.github.io/about-me/
 > Full CV (HTML): https://andreiddls.github.io/about-me/cv.html
@@ -14,38 +14,39 @@
 > GitHub: https://github.com/andreiddls
 
 ## Professional Summary
-Lead / Staff Product Designer and Design Technologist with 9+ years of digital product experience. Specializes in the intersection of UX strategy, scalable design systems, and frontend engineering for mission-critical enterprise platforms and emerging AI ecosystems. Track record includes architecting an in-house enterprise platform at Sberbank HQ replacing standard SAP Fiori for 20K+ monthly active users, and directing end-to-end product design for AI evaluation systems at QuantPi. Bridges the gap between product vision, complex business logic, and code through AI-augmented workflows (Claude Code, Codex, Storybook, React).
+Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries.
 
 ## Core Competencies & Skills
-- **Product & Design Leadership:** UX Strategy, Complex Enterprise & B2B SaaS, Design Systems, Information Architecture, Wireframing, Rapid Prototyping, Customer Discovery & Generative Research, Usability Testing, Cross-Functional Team Leadership.
-- **Design Engineering & Technology:** Figma, Storybook, Design Tokens, React, TypeScript, Tailwind CSS, Webflow, Git, Terminal & AI CLI toolchains (Claude Code, Codex, Grok).
-- **Domain Fluency:** Enterprise ERP & SAP Modernization, Financial Workflows & Analytics, AI Validation & LLM Model Governance, Risk Profiling.
+- **Agentic & AI-Native UX:** Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration.
+- **Product Management & UX Strategy:** End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation.
+- **Design Systems & Engineering Fluency:** Figma, Storybook, Design Tokens, React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence.
 
 ## Work Experience
 
-### Lead Product Designer / Design Strategist · QuantPi
+### Lead Product Designer & Product Specialist (AI Governance) · QuantPi
 *Location: Saarbrücken, Germany | Period: September 2022 – Present*
-- Lead end-to-end product design, information architecture, and UX strategy for an enterprise AI testing and governance platform.
-- Architect and govern two scalable design systems in Storybook, ensuring design-token synchronization across Figma and React frontend repositories.
-- Pioneer AI-native prototyping and CLI environments (Claude Code, Codex, terminal toolchains) to pressure-test edge cases and accelerate dev handoff.
-- Facilitate customer discovery and generative research with enterprise clients to translate technical AI metrics into clear, human-centered decision flows.
+- Lead end-to-end discovery, UX strategy, and functional delivery for an enterprise AI testing and governance platform, translating complex ML evaluation, compliance, and risk metrics into intuitive workflows.
+- Architect core agentic and AI-native UX patterns: human-in-the-loop oversight, model explainability, confidence scoring, trust calibration, audit trails, and graceful failure/escalation flows.
+- Partner continuously with enterprise customers, product managers, and ML engineers to frame problems, test interactive prototypes, and validate product increments with qualitative and quantitative evidence.
+- Own and govern scalable Figma and Storybook design systems synchronized with React codebases, utilizing AI agent orchestration, CLI workflows, and automated CI/CD pipelines to accelerate prototyping.
+- Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team execution.
 
-### Lead Product & UX Designer (Enterprise Platforms) · Sberbank (Central Finance Dept, HQ)
+### Lead Product & UX Designer (Central Finance Platform) · Sberbank Central Finance Dept, HQ
 *Location: Moscow | Period: June 2018 – August 2022*
-- Directed the ground-up product design and architecture of an in-house enterprise platform created to replace standard SAP Fiori for the bank's Headquarters.
-- Engineered complex transactional workflows, data grids, and approval systems scaling to 20K+ monthly active users across 10+ multidisciplinary squads.
-- Established internal design standards and usability metrics, transforming fragmented legacy tools into modern, consumer-grade enterprise software.
-- Consolidated 100+ fragmented financial services into a single scalable product in 6 months from discovery to release.
+- Spearheaded UX architecture, user research, and product discovery for a custom enterprise platform engineered to replace legacy SAP Fiori workflows across Sberbank's Central Finance Department.
+- Simplified high-density planning grids, multi-step approval hierarchies, and financial forecasting tools, scaling adoption across 10+ multidisciplinary engineering squads with zero operational disruption.
+- Facilitated design reviews, ran usability testing with financial analysts and executives, and mentored junior and mid-level designers across product streams.
+- Awarded Employee of the Quarter / Month across consecutive performance cycles for measurable reductions in task completion time and user error rates.
 
 ### UI/UX Designer (ERP Competence Center) · Sberbank
 *Location: Yekaterinburg | Period: June 2016 – June 2018*
-- Designed UI component libraries, responsive layouts, and user workflows supporting bank-wide ERP systems transformation.
-- Created standardized visual documentation, interactive guidelines, and interface assets for cross-regional engineering and operations teams.
+- Led participatory design workshops and UX modernization during large-scale SAP ERP implementation and enterprise software rollouts.
+- Built reusable component libraries, interaction guidelines, and documentation bridging business analysts and software developers.
 
-### Economist & Financial Systems Analyst · Sberbank
+### Lead Economist & Financial Planning Analyst · Sberbank
 *Location: Yekaterinburg | Period: January 2011 – June 2016*
-- Conducted financial forecasting, capital planning, and process analysis across enterprise banking units.
-- Personally designed and implemented automated data-aggregation models and reporting pipelines, cutting reporting delivery time by over 40%.
+- Managed enterprise financial planning, forecasting models, and process optimization, gaining deep domain fluency in business planning cycles, KPIs, and data-driven decision workflows.
+- Designed and automated reporting pipelines across high-volume operational streams, reducing cycle times by over 40% (recognized as Top Performer).
 
 ## Key Projects & Impact
 1. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play. Case study: https://andreiddls.github.io/about-me/noverdo.html
@@ -55,14 +56,11 @@ Lead / Staff Product Designer and Design Technologist with 9+ years of digital p
 5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
 
 ## Education
-- **Degree in Computer Science (C++ Programming)**, Bauman Moscow State Technical University, Moscow (2020)
-- **Bachelor's in Computer Science in Economics**, Ural Federal University (2004 – 2009)
-- **Specialist Degree in Applied Informatics in Economics**, Ural College of Economics and Management (2009)
+- **Degree in Computer Science (C++ Programming)**, University of Humanities, Yekaterinburg (2020)
+- **Specialist Degree in Applied Informatics in Economics (Wirtschaftsinformatik)**, Ural College of Economics and Management (2009)
 
 ## Certifications
-- **Front-end Developer Program, Yandex** (2022)
-- **Google UX Certification** (2021)
-- **C++ Coursework, Bauman Moscow State Technical University** (2019)
+- **Frontend Developer Certification, Yandex Practicum** (2021)
 
 ## Languages
 - English: Fluent

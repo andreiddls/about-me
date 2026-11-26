@@ -2196,3 +2196,9 @@ h3 {
     font-weight: 700;
     color: var(--text-primary);
 }
+
+.skill-tag.has-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}

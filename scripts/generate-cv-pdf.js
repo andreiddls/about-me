@@ -11,7 +11,9 @@ const path = require('path');
 const zlib = require('zlib');
 
 const root = path.join(__dirname, '..');
-const cv = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-full.json'), 'utf8'));
+const startYear = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-data.json'), 'utf8')).about.experienceStartYear || 2016;
+const yearsExp = Math.max(1, new Date().getFullYear() - startYear);
+const cv = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-full.json'), 'utf8').replace(/\{yearsExp\}/g, String(yearsExp)));
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;

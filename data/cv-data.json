@@ -1,8 +1,8 @@
 {
   "about": {
     "name": "Andrei Tolstykh",
-    "subtitle": "Staff Product Designer & Design Technologist",
-    "experienceStartYear": 2017,
+    "subtitle": "Senior Product Designer & Product Management Specialist",
+    "experienceStartYear": 2016,
     "location": "Saarbrücken (Germany)",
     "locationEmoji": "📍",
     "avatar": {
@@ -16,9 +16,9 @@
       "cvPage": "cv.html"
     },
     "paragraphs": [
-      "I'm a Product and UI/UX Designer with {yearsExp}+ years of experience designing complex B2B products across Big Tech and startup environments. Currently, I work at an AI startup, where I design a platform for trustworthy and responsible AI. Previously, I worked at one of Eastern Europe's largest FinTech companies, designing a large-scale financial platform and contributing to SAP-based enterprise solutions.",
-      "I specialize in simplifying complex workflows and creating scalable product experiences. I collaborate closely with engineers and product teams and have built two large-scale design systems in Storybook.",
-      "Using AI-powered CLI tools such as Claude Code, Codex, and Grok, I develop and maintain these systems and turn their components into functional, high-fidelity prototypes."
+      "I'm a hybrid Product Designer and Product Management Specialist with {yearsExp}+ years of experience in digital product delivery, specializing in agentic AI UX, enterprise planning workflows and design systems. Currently, I lead product design and discovery at QuantPi for an enterprise AI testing, risk governance and explainability platform. Previously, at Sberbank HQ, I architected a platform that replaced legacy SAP Fiori workflows across central finance divisions.",
+      "I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Figma and Storybook design systems synchronized with React codebases.",
+      "I have a builder mindset: multi-agent AI orchestration, rapid interactive prototyping and CI/CD workflows with tools such as Claude Code and Codex."
     ],
     "availability": {
       "workAuthorization": "EU work permit, Germany-based · no visa sponsorship required",
@@ -41,78 +41,77 @@
   "experience": [
     {
       "company": "QuantPi",
-      "role": "Lead Product Designer / Design Strategist",
+      "role": "Lead Product Designer & Product Specialist (AI Governance)",
       "period": "Sep 2022 – Present",
       "location": "Saarbrücken, Germany",
-      "description": "Lead end-to-end product design, information architecture, and UX strategy for an enterprise AI testing and governance platform.",
+      "description": "Lead end-to-end discovery, UX strategy, and functional delivery for an enterprise AI testing and governance platform, translating complex ML evaluation, compliance, and risk metrics into intuitive workflows.",
       "highlights": [
-        "2 large-scale Storybook design systems built",
-        "10+ AI evaluation modules designed",
-        "Full-cycle UX/UI across 3 core services"
+        "Architect core agentic and AI-native UX patterns: human-in-the-loop oversight, model explainability, confidence scoring, trust calibration, audit trails, and graceful failure/escalation flows.",
+        "Partner continuously with enterprise customers, product managers, and ML engineers to frame problems, test interactive prototypes, and validate product increments with qualitative and quantitative evidence.",
+        "Own and govern scalable Figma and Storybook design systems synchronized with React codebases, utilizing AI agent orchestration, CLI workflows, and automated CI/CD pipelines to accelerate prototyping.",
+        "Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team execution."
       ]
     },
     {
       "company": "Sberbank (Central Finance Dept, HQ)",
-      "role": "Lead Product & UX Designer (Enterprise Platforms)",
+      "role": "Lead Product & UX Designer (Central Finance Platform)",
       "period": "Jun 2018 – Aug 2022",
       "location": "Moscow",
-      "description": "Directed the ground-up product design and architecture of an in-house enterprise platform created to replace standard SAP Fiori for the bank's Headquarters.",
+      "description": "Spearheaded UX architecture, user research, and product discovery for a custom enterprise platform engineered to replace legacy SAP Fiori workflows across Sberbank's Central Finance Department.",
       "highlights": [
-        "20K+ MAU platform",
-        "100+ fragmented services consolidated",
-        "6 months from discovery to release",
-        "NPS improved from 54% toward 80% target"
+        "Simplified high-density planning grids, multi-step approval hierarchies, and financial forecasting tools, scaling adoption across 10+ multidisciplinary engineering squads with zero operational disruption.",
+        "Facilitated design reviews, ran usability testing with financial analysts and executives, and mentored junior and mid-level designers across product streams.",
+        "Awarded Employee of the Quarter / Month across consecutive performance cycles for measurable reductions in task completion time and user error rates."
       ]
     },
     {
       "company": "Sberbank (ERP Competence Center)",
-      "role": "UI/UX Designer",
+      "role": "UI/UX Designer (ERP Competence Center)",
       "period": "Jun 2016 – Jun 2018",
       "location": "Yekaterinburg",
-      "description": "Designed UI component libraries, responsive layouts, and user workflows supporting bank-wide ERP systems transformation.",
-      "highlights": []
+      "description": "Led participatory design workshops and UX modernization during large-scale SAP ERP implementation and enterprise software rollouts.",
+      "highlights": [
+        "Built reusable component libraries, interaction guidelines, and documentation bridging business analysts and software developers."
+      ]
     },
     {
       "company": "Sberbank",
-      "role": "Economist & Financial Systems Analyst",
+      "role": "Lead Economist & Financial Planning Analyst",
       "period": "Jan 2011 – Jun 2016",
       "location": "Yekaterinburg",
-      "description": "Conducted financial forecasting, capital planning, and process analysis across enterprise banking units.",
-      "highlights": []
+      "description": "Managed enterprise financial planning, forecasting models, and process optimization, gaining deep domain fluency in business planning cycles, KPIs, and data-driven decision workflows.",
+      "highlights": [
+        "Designed and automated reporting pipelines across high-volume operational streams, reducing cycle times by over 40% (recognized as Top Performer)."
+      ]
     }
   ],
   "skills": {
+    "ai": [
+      "Human-in-the-Loop Oversight",
+      "Explainable AI (XAI)",
+      "Trust Calibration",
+      "Confidence Scoring",
+      "Audit Trails",
+      "Escalation Design",
+      "Multi-Agent Orchestration"
+    ],
     "product": [
-      "UX/UI Design",
-      "Product Design",
-      "Interaction Design",
-      "Complex B2B Workflows",
-      "Prototyping",
-      "Product Strategy"
+      "End-to-End Discovery & Delivery",
+      "Customer Research",
+      "Hypothesis Testing",
+      "Information Architecture",
+      "Enterprise Planning & ERP Workflows",
+      "Design Facilitation"
     ],
     "systems": [
-      "Storybook",
-      "Component-Based Design",
-      "Design Systems",
-      "Design Tokens",
-      "Functional Prototyping",
-      "Frontend Collaboration"
-    ],
-    "ai": [
-      "Claude Code",
-      "Codex",
-      "Grok",
-      "AI-Powered CLI Workflows",
-      "GitHub",
-      "HTML/CSS",
-      "JavaScript"
-    ],
-    "visual": [
       "Figma",
-      "Webflow",
-      "Adobe Creative Suite",
-      "Motion Design",
-      "Presentations"
+      "Storybook",
+      "Design Tokens",
+      "React",
+      "TypeScript",
+      "Rapid AI Prototyping",
+      "Git / CI/CD Workflows",
+      "Jira/Confluence"
     ]
   },
   "projects": [
@@ -250,23 +249,20 @@
   ],
   "education": [
     {
-      "degree": "Bachelor's in Computer Science in Economics",
-      "school": "Ural Federal University",
-      "period": "2004 - 2009"
+      "degree": "Degree in Computer Science (C++ Programming)",
+      "school": "University of Humanities, Yekaterinburg",
+      "period": "2020"
+    },
+    {
+      "degree": "Specialist Degree in Applied Informatics in Economics (Wirtschaftsinformatik)",
+      "school": "Ural College of Economics and Management",
+      "period": "2009"
     }
   ],
   "certifications": [
     {
-      "name": "Google UX Certification",
+      "name": "Frontend Developer Certification, Yandex Practicum",
       "year": "2021"
-    },
-    {
-      "name": "Front-end Developer Program, Yandex",
-      "year": "2022"
-    },
-    {
-      "name": "C++ Coursework, Bauman Moscow State Technical University",
-      "year": "2019"
     }
   ],
   "languages": [

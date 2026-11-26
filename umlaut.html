@@ -56,7 +56,7 @@
       "author": {
         "@type": "Person",
         "name": "Andrei Tolstykh",
-        "jobTitle": "Staff Product Designer & Design Technologist",
+        "jobTitle": "Senior Product Designer & Product Management Specialist",
         "url": "https://andreiddls.github.io/about-me/",
         "sameAs": [
           "https://linkedin.com/in/tolstykhaa",
@@ -120,6 +120,23 @@
         .btn-back { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-weight: 600; text-decoration: none; padding: var(--space-2) 0; transition: color var(--transition-fast); margin-bottom: var(--space-4); }
         .btn-back:hover { color: var(--accent-blue); }
         .btn-back svg { width: 1.2rem; height: 1.2rem; }
+
+        /* Mobile: keep "Back to Portfolio" pinned while scrolling the whole page */
+        @media (max-width: 767px) {
+            .col-left:has(> .btn-back) { display: contents; }
+            .btn-back {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+                display: flex;
+                margin: 0 calc(var(--space-4) * -1);
+                padding: var(--space-3) var(--space-4);
+                background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+                -webkit-backdrop-filter: blur(12px);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--glass-border);
+            }
+        }
 
         @media (max-width: 640px) {
             .step-number { width: 1.875rem; height: 1.875rem; font-size: 0.85rem; }
@@ -276,15 +293,17 @@
                     </div>
                 </div>
                 <p class="cs-text">The product runs on React, Firebase and Cloud Functions, with learning content kept in versioned Markdown and JSON so it can be edited like code.</p>
-                <p class="cs-text">Every screen and state lives in Storybook, in all six interface languages (EN, RU, TR, AR, HI, ZH), including right-to-left Arabic. That lets me review a layout in any language, in light and dark themes, before it reaches the app.</p>
-                <p class="cs-text">Quality gates run in CI and deploys are automated.</p>
+                <p class="cs-text">The interface, translations and word explanations all appear in the learner's own language: Arabic, Chinese, English, Hindi, Russian and Turkish, with Polish in progress. Right-to-left Arabic is supported, and the built-in AI checker explains practice answers in the same language.</p>
+                <p class="cs-text">Every screen and state lives in Storybook in all six languages, in light and dark themes, so I can review a layout in any language before it reaches the app. Quality gates run in CI and deploys are automated.</p>
                 <ul class="cs-bullets">
                     <li>Spaced-repetition engine with per-card state and progress sync across devices.</li>
                     <li>Daily, weekly and exam views driven by one data model.</li>
                     <li>Unit tests with Vitest and a CI/CD pipeline with automated deploys.</li>
                     <li>Push reminders built on Cloud Messaging.</li>
                 </ul>
-
+                <div class="cs-phones">
+                    <img class="cs-phone cs-phone--screen" src="projects/umlaut/languages.png" alt="Umlaut settings on a phone: the Your Language picker listing Arabic, Chinese, English, Hindi, Polish (in progress), Russian and Turkish" loading="lazy">
+                </div>
                 <div class="cs-image-container" style="">
                     <img src="projects/umlaut/web-vocab.png" alt="Umlaut web view: the Vocabulary screen with review queue, mastery stats, filters and a word table" loading="lazy">
                 </div>

@@ -8,10 +8,9 @@ let scData = null;
 const scTemplate = fs.readFileSync(path.join(root, 'sc_platform.template.html'), 'utf8');
 
 const SKILL_CATEGORIES = [
-  { key: 'product', label: 'Product Design' },
-  { key: 'systems', label: 'Design Systems & Prototyping' },
-  { key: 'ai', label: 'AI & Development Tools' },
-  { key: 'visual', label: 'Visual & No-Code' },
+  { key: 'ai', label: 'Agentic & AI-Native UX' },
+  { key: 'product', label: 'Product Management & UX Strategy' },
+  { key: 'systems', label: 'Design Systems & Engineering Fluency' },
 ];
 
 function escapeHtml(text) {
@@ -66,7 +65,7 @@ function formatTypography(text) {
 
 function renderAbout() {
   const about = data.about;
-  const startYear = about.experienceStartYear || 2017;
+  const startYear = about.experienceStartYear || 2016;
   const currentYear = new Date().getFullYear();
   const yearsExp = Math.max(1, currentYear - startYear);
   const rawParagraphs = about.paragraphs || (about.text ? [about.text] : []);
@@ -156,7 +155,6 @@ function renderProjects() {
   return data.projects.map((project) => {
     const isNda = project.status === 'Under NDA';
     const hasLink = !!project.link;
-    const isActive = project.status === 'Live';
     const statusClass = isNda ? 'project-status status-nda' : 'project-status';
     const lockIcon = isNda
       ? '<svg class="nda-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>'
@@ -164,7 +162,7 @@ function renderProjects() {
     const arrowIcon = hasLink
       ? '<svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>'
       : '';
-    const cardClasses = `project-card${hasLink ? ' has-link' : ''}${isActive ? ' active-project' : ''}`;
+    const cardClasses = `project-card${hasLink ? ' has-link' : ''}`;
     const linkAttr = hasLink ? ` data-link="${escapeHtml(project.link)}"` : '';
 
     const iconHtml = project.icon
@@ -266,7 +264,7 @@ function renderSkills() {
     return `                            <div class="skill-category">
                                 <h3 class="skill-category-title">${escapeHtml(cat.label)}</h3>
                                 <ul class="skill-tags">
-${items.map((skill) => `                                    <li><span class="skill-tag">${escapeHtml(skill)}</span></li>`).join('\n')}
+${items.map((skill) => `                                    <li><span class="skill-tag${stackIconsHtml(skill) ? ' has-icon' : ''}">${stackIconsHtml(skill)}${escapeHtml(skill)}</span></li>`).join('\n')}
                                 </ul>
                             </div>`;
   }).join('\n');
@@ -314,15 +312,33 @@ ${data.languages.map((lang) => `                            <article class="lang
                         </div>`;
 }
 
+const STACK_ICONS = {
+  react: 'react', reactjs: 'react', typescript: 'typescript', tailwind: 'tailwindcss', firebase: 'firebase',
+  'cloud functions': 'googlecloud', 'gemini api': 'googlegemini', vitest: 'vitest', 'github actions': 'githubactions',
+  storybook: 'storybook', capacitor: 'capacitor', figma: 'figma', 'material design': 'materialdesign',
+  git: 'git', 'git / ci/cd workflows': 'git', 'jira/confluence': ['jira', 'confluence'], jira: 'jira', confluence: 'confluence',
+};
+
+function stackIconsHtml(name) {
+  const icons = [].concat(STACK_ICONS[String(name).toLowerCase()] || []);
+  return icons.map((icon) => `<img class="stack-icon" src="icons/stack/${icon}.svg" alt="" width="14" height="14" loading="lazy">`).join('');
+}
+
+function renderStackTag(name) {
+  const icons = stackIconsHtml(name);
+  if (!icons) return `                            <span class="project-tag">${escapeHtml(name)}</span>`;
+  return `                            <span class="project-tag has-icon">${icons}${escapeHtml(name)}</span>`;
+}
+
 function replaceBlock(source, name, content) {
   const regex = new RegExp(`<!-- PRERENDER_${name} -->[\\s\\S]*?<!-- /PRERENDER_${name} -->`);
   return source.replace(regex, `<!-- PRERENDER_${name} -->\n${content}\n                <!-- /PRERENDER_${name} -->`);
 }
 
 let output = template;
-const expStartYear = data.about.experienceStartYear || 2017;
+const expStartYear = data.about.experienceStartYear || 2016;
 const currentYearsExp = Math.max(1, new Date().getFullYear() - expStartYear);
-output = output.replace(/\b\d+\+\s+years of experience\b/gi, `${currentYearsExp}+ years of experience`);
+output = output.replace(/\b\d+\+\s+years of (digital product )?experience\b/gi, (_, kind) => `${currentYearsExp}+ years of ${kind || ''}experience`);
 output = replaceBlock(output, 'ABOUT', renderAbout());
 output = replaceBlock(output, 'PROJECTS', renderProjects());
 output = replaceBlock(output, 'EXPERIENCE', renderExperience());
@@ -541,18 +557,6 @@ function renderScProjectInfoField(field) {
                 </div>`;
 }
 
-const STACK_ICONS = {
-  react: 'react', reactjs: 'react', typescript: 'typescript', tailwind: 'tailwindcss', firebase: 'firebase',
-  'cloud functions': 'googlecloud', 'gemini api': 'googlegemini', vitest: 'vitest', 'github actions': 'githubactions',
-  storybook: 'storybook', capacitor: 'capacitor', figma: 'figma', 'material design': 'materialdesign',
-};
-
-function renderStackTag(name) {
-  const icon = STACK_ICONS[String(name).toLowerCase()];
-  if (!icon) return `                            <span class="project-tag">${escapeHtml(name)}</span>`;
-  return `                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/${icon}.svg" alt="" width="14" height="14" loading="lazy">${escapeHtml(name)}</span>`;
-}
-
 function renderScProjectInfo() {
   const info = scData.projectInfo;
   const brandHtml = info.icon
@@ -628,7 +632,9 @@ for (const cs of CASE_STUDIES) {
 // One source of truth, so the visible page, the agent-facing text file and
 // the structured data can never drift apart on facts like headcount or dates.
 
-const cv = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-full.json'), 'utf8'));
+const cv = JSON.parse(
+  fs.readFileSync(path.join(root, 'data/cv-full.json'), 'utf8').replace(/\{yearsExp\}/g, String(currentYearsExp))
+);
 const cvTemplate = fs.readFileSync(path.join(root, 'cv.template.html'), 'utf8');
 const SITE = 'https://andreiddls.github.io/about-me/';
 

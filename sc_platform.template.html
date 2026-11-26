@@ -56,7 +56,7 @@
       "author": {
         "@type": "Person",
         "name": "Andrei Tolstykh",
-        "jobTitle": "Staff Product Designer & Design Technologist",
+        "jobTitle": "Senior Product Designer & Product Management Specialist",
         "url": "https://andreiddls.github.io/about-me/",
         "sameAs": [
           "https://linkedin.com/in/tolstykhaa",
@@ -120,6 +120,23 @@
         .btn-back { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-weight: 600; text-decoration: none; padding: var(--space-2) 0; transition: color var(--transition-fast); margin-bottom: var(--space-4); }
         .btn-back:hover { color: var(--accent-blue); }
         .btn-back svg { width: 1.2rem; height: 1.2rem; }
+
+        /* Mobile: keep "Back to Portfolio" pinned while scrolling the whole page */
+        @media (max-width: 767px) {
+            .col-left:has(> .btn-back) { display: contents; }
+            .btn-back {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+                display: flex;
+                margin: 0 calc(var(--space-4) * -1);
+                padding: var(--space-3) var(--space-4);
+                background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+                -webkit-backdrop-filter: blur(12px);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--glass-border);
+            }
+        }
 
         @media (max-width: 640px) {
             .step-number { width: 1.875rem; height: 1.875rem; font-size: 0.85rem; }
