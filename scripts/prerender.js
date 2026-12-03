@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { SWITCH_HEAD, SWITCH_BODY, SITE, LANGS, PAGES, UI, pageFile, pageUrl, localizeTemplate, localizeLinks, renderLangSwitch, renderAlternates } = require('./i18n');
+const { SWITCH_HEAD, SWITCH_BODY, SITE, LANGS, PAGES, UI, pageFile, pageUrl, localizeTemplate, localizeLinks, renderLangSwitch, renderMenuTrigger, renderAlternates } = require('./i18n');
 
 const root = path.join(__dirname, '..');
 // set per language by the build loop below
@@ -152,9 +152,15 @@ function renderAbout() {
                         </header>
                         <section aria-labelledby="about-title">
                             <h2 id="about-title">${t.about}</h2>
-                            <div class="about-paragraphs">
+                            <div class="about-paragraphs" id="about-paragraphs">
 ${paragraphHtml}
                             </div>
+                            <button type="button" class="about-toggle" aria-expanded="false" aria-controls="about-paragraphs">
+                                <span class="about-toggle-text">${t.readMore}</span>
+                                <svg class="about-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
 ${availabilityHtml}
                         </section>
                     </div>
@@ -240,10 +246,16 @@ ${achievementsHtml}${clientsHtml}${tagsHtml}
 }
 
 function renderExperience() {
-  return data.experience.map((exp) => {
+  return data.experience.map((exp, i) => {
     const highlightsHtml = exp.highlights?.length
       ? `
-                                <ul class="exp-highlights">
+                                <button type="button" class="exp-toggle" aria-expanded="false" aria-controls="exp-highlights-${i}">
+                                    <span class="exp-toggle-text">${t.showDetails}</span>
+                                    <svg class="exp-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <ul class="exp-highlights" id="exp-highlights-${i}">
 ${exp.highlights.map((h) => `                                    <li>${escapeHtml(h)}</li>`).join('\n')}
                                 </ul>`
       : '';
@@ -349,6 +361,7 @@ function replaceBlock(source, name, content) {
 function writePage(page, html) {
   let out = localizeLinks(html, lang);
   out = replaceBlock(out, 'LANG_SWITCH', renderLangSwitch(page, lang));
+  out = out.replace('<!-- PRERENDER_MENU_TRIGGER -->', renderMenuTrigger(lang)).replace('<!-- PRERENDER_THEME_LABEL -->', UI[lang].switchTheme);
   out = replaceBlock(out, 'ALTERNATES', `${renderAlternates(page)}\n${SWITCH_HEAD}`);
   out = replaceBlock(out, 'LANG_SWITCH_SCRIPT', SWITCH_BODY);
   fs.writeFileSync(path.join(root, pageFile(page, lang)), out);

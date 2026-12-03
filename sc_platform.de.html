@@ -157,7 +157,8 @@
                 top: 0;
                 z-index: 30;
                 display: flex;
-                margin: 0 calc(var(--space-4) * -1);
+                /* bleed exactly to the screen edge: the page padding on mobile is space-2 */
+                margin: 0 calc(var(--space-2) * -1);
                 padding: var(--space-3) var(--space-4);
                 background: color-mix(in srgb, var(--bg-page) 82%, transparent);
                 -webkit-backdrop-filter: blur(12px);
@@ -174,6 +175,8 @@
 <body>
     <div class="page-wrapper">
         <div class="top-bar">
+            <button type="button" class="top-menu-trigger" aria-expanded="false" aria-controls="top-menu" aria-label="Sprache und Farbschema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+            <div class="top-menu" id="top-menu">
             <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">
                 <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
                     <circle cx="12" cy="12" r="5" />
@@ -189,10 +192,12 @@
                 <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
                 </svg>
+                <span class="theme-label">Farbschema wechseln</span>
             </button>
         <!-- PRERENDER_LANG_SWITCH -->
-            <nav class="lang-switch" aria-label="Sprache"><a href="sc_platform.html" lang="en" hreflang="en">EN</a><a href="sc_platform.de.html" lang="de" hreflang="de" aria-current="true">DE</a></nav>
+            <nav class="lang-switch" aria-label="Sprache"><a href="sc_platform.html" lang="en" hreflang="en"><span class="lang-code">EN</span><span class="lang-full">English</span></a><a href="sc_platform.de.html" lang="de" hreflang="de" aria-current="true"><span class="lang-code">DE</span><span class="lang-full">Deutsch</span></a></nav>
                 <!-- /PRERENDER_LANG_SWITCH -->
+            </div>
         </div>
         <main class="bento-layout">
 

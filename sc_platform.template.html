@@ -130,7 +130,8 @@
                 top: 0;
                 z-index: 30;
                 display: flex;
-                margin: 0 calc(var(--space-4) * -1);
+                /* bleed exactly to the screen edge: the page padding on mobile is space-2 */
+                margin: 0 calc(var(--space-2) * -1);
                 padding: var(--space-3) var(--space-4);
                 background: color-mix(in srgb, var(--bg-page) 82%, transparent);
                 -webkit-backdrop-filter: blur(12px);
@@ -147,6 +148,8 @@
 <body>
     <div class="page-wrapper">
         <div class="top-bar">
+            <!-- PRERENDER_MENU_TRIGGER -->
+            <div class="top-menu" id="top-menu">
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
                 <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
                     <circle cx="12" cy="12" r="5" />
@@ -162,9 +165,11 @@
                 <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
                 </svg>
+                <span class="theme-label"><!-- PRERENDER_THEME_LABEL --></span>
             </button>
         <!-- PRERENDER_LANG_SWITCH -->
         <!-- /PRERENDER_LANG_SWITCH -->
+            </div>
         </div>
         <main class="bento-layout">
 

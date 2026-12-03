@@ -26,6 +26,10 @@ const UI = {
     clients: 'Customers &amp; partners',
     projectTags: 'Project tags',
     toggleDetails: 'Toggle project details',
+    languageName: 'English',
+    settings: 'Language and theme',
+    switchTheme: 'Switch theme',
+    readMore: 'Read more',
     showDetails: 'Show details',
     at: 'at',
     certifications: 'Certifications',
@@ -55,6 +59,10 @@ const UI = {
     clients: 'Kunden &amp; Partner',
     projectTags: 'Projekt-Tags',
     toggleDetails: 'Projektdetails ein- oder ausblenden',
+    languageName: 'Deutsch',
+    settings: 'Sprache und Farbschema',
+    switchTheme: 'Farbschema wechseln',
+    readMore: 'Weiterlesen',
     showDetails: 'Details anzeigen',
     at: 'bei',
     certifications: 'Zertifikate',
@@ -122,8 +130,13 @@ function localizeTemplate(html, name, lang) {
 }
 
 function renderLangSwitch(page, lang) {
-  const links = LANGS.map((l) => `<a href="${pageFile(page, l)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('');
+  const links = LANGS.map((l) => `<a href="${pageFile(page, l)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}><span class="lang-code">${l.toUpperCase()}</span><span class="lang-full">${UI[l].languageName}</span></a>`).join('');
   return `            <nav class="lang-switch" aria-label="${UI[lang].language}">${links}</nav>`;
+}
+
+/* Phones only: one settings button that opens the theme and language dropdown. */
+function renderMenuTrigger(lang) {
+  return `<button type="button" class="top-menu-trigger" aria-expanded="false" aria-controls="top-menu" aria-label="${UI[lang].settings}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>`;
 }
 
 function renderAlternates(page) {
@@ -209,4 +222,4 @@ function localizeLinks(html, lang) {
   return out.split(`${SITE}"`).join(`${pageUrl('index', lang)}"`);
 }
 
-module.exports = { SWITCH_HEAD, SWITCH_BODY, SITE, LANGS, PAGES, UI, pageFile, pageUrl, localizeTemplate, localizeLinks, renderLangSwitch, renderAlternates };
+module.exports = { SWITCH_HEAD, SWITCH_BODY, SITE, LANGS, PAGES, UI, pageFile, pageUrl, localizeTemplate, localizeLinks, renderLangSwitch, renderMenuTrigger, renderAlternates };

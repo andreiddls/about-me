@@ -2,6 +2,8 @@ import { cvData } from './data.js';
 
 const STRINGS = {
     en: {
+        readMore: 'Read more',
+        readLess: 'Show less',
         showDetails: 'Show details',
         hideDetails: 'Hide details',
         viewProject: 'View Project Details',
@@ -9,6 +11,8 @@ const STRINGS = {
         metrics: { beforeNPS: 'NPS Before', targetNPS: 'NPS Target', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback Messages', pilotUsers: 'Pilot Users', timeline: 'Timeline' },
     },
     de: {
+        readMore: 'Weiterlesen',
+        readLess: 'Weniger anzeigen',
         showDetails: 'Details anzeigen',
         hideDetails: 'Details ausblenden',
         viewProject: 'Projektdetails ansehen',
@@ -22,8 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initDynamicYears();
     initTileInteractions();
     initProjectExpands();
+    initExperienceExpands();
+    initAboutExpand();
     initModal();
     initThemeToggle();
+    initTopMenu();
     initCvMenu();
     initScrollAnimations();
     initTimelinePill();
@@ -93,13 +100,95 @@ function initProjectExpands() {
             e.stopPropagation();
             const wrap = btn.closest('.project-nda-expand-wrap');
             if (!wrap) return;
-            const isExpanded = wrap.classList.toggle('is-expanded');
+            const isExpanded = btn.getAttribute('aria-expanded') !== 'true';
             btn.setAttribute('aria-expanded', isExpanded);
+            btn.classList.toggle('is-open', isExpanded);
+            animateToggle(wrap.querySelector('.project-expand-collapsible'), isExpanded,
+                (open) => wrap.classList.toggle('is-expanded', open));
             const textSpan = btn.querySelector('.expand-btn-text');
             if (textSpan) {
                 textSpan.textContent = isExpanded ? t.hideDetails : t.showDetails;
             }
         });
+    });
+}
+
+/* Smoothly grows or shrinks `el` around a state change. `apply(open)` switches the
+   state; when closing, the content stays in place until the animation has finished. */
+function animateToggle(el, open, apply) {
+    el.finishToggle?.();
+    const from = el.offsetHeight;
+    apply(open);
+    if (!el.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const measure = () => ({ height: el.offsetHeight, margin: getComputedStyle(el).marginTop });
+    const after = measure();
+    if (!open) apply(true);
+    const start = { height: `${from}px`, opacity: 1 };
+    const end = { height: `${after.height}px`, opacity: 1 };
+    // content that disappears or appears entirely also fades, and takes its top margin along
+    if (!open && after.height === 0) Object.assign(end, { opacity: 0, marginTop: '0px' });
+    if (open && from === 0) Object.assign(start, { opacity: 0, marginTop: '0px' });
+
+    el.style.overflow = 'hidden';
+    const animation = el.animate([start, end], { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+    el.finishToggle = () => {
+        el.finishToggle = null;
+        if (!open) apply(false);
+        animation.cancel();
+        el.style.overflow = '';
+    };
+    animation.onfinish = () => el.finishToggle?.();
+}
+
+/* The toggle is only visible on phones; on wider screens highlights are always shown. */
+function initExperienceExpands() {
+    document.querySelectorAll('.exp-toggle').forEach(btn => {
+        const item = btn.closest('.exp-item');
+        btn.addEventListener('click', () => {
+            const isExpanded = btn.getAttribute('aria-expanded') !== 'true';
+            btn.setAttribute('aria-expanded', isExpanded);
+            btn.querySelector('.exp-toggle-text').textContent = isExpanded ? t.hideDetails : t.showDetails;
+            btn.classList.toggle('is-open', isExpanded);
+            animateToggle(item.querySelector('.exp-highlights'), isExpanded,
+                (open) => item.classList.toggle('is-expanded', open));
+        });
+    });
+}
+
+/* Phones only, like the experience toggles: the full text is always shown on wider screens. */
+function initAboutExpand() {
+    const btn = document.querySelector('.about-toggle');
+    btn?.addEventListener('click', () => {
+        const section = btn.closest('section');
+        const isExpanded = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', isExpanded);
+        btn.querySelector('.about-toggle-text').textContent = isExpanded ? t.readLess : t.readMore;
+        btn.classList.toggle('is-open', isExpanded);
+        animateToggle(section.querySelector('.about-paragraphs'), isExpanded,
+            (open) => section.classList.toggle('is-expanded', open));
+    });
+}
+
+function initTopMenu() {
+    const trigger = document.querySelector('.top-menu-trigger');
+    const bar = trigger?.closest('.top-bar');
+    if (!bar) return;
+
+    const setOpen = (open) => {
+        bar.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+    };
+
+    trigger.addEventListener('click', () => setOpen(!bar.classList.contains('is-open')));
+    document.addEventListener('click', (e) => {
+        if (!bar.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bar.classList.contains('is-open')) {
+            setOpen(false);
+            trigger.focus();
+        }
     });
 }
 
@@ -311,6 +400,9 @@ function initTimelinePill() {
 
     update();
     window.addEventListener('resize', update, { passive: true });
+    // Expanding an item on mobile changes the timeline height without a resize.
+    const timelineEl = document.querySelector('.exp-timeline');
+    if (timelineEl) new ResizeObserver(update).observe(timelineEl);
     if (document.fonts?.ready) {
         document.fonts.ready.then(update);
     }

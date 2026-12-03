@@ -150,6 +150,8 @@
 <body>
     <div class="page-wrapper">
         <div class="top-bar">
+            <button type="button" class="top-menu-trigger" aria-expanded="false" aria-controls="top-menu" aria-label="Sprache und Farbschema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg></button>
+            <div class="top-menu" id="top-menu">
             <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">
                 <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
                     <circle cx="12" cy="12" r="5" />
@@ -166,10 +168,12 @@
                     <path
                         d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" />
                 </svg>
+                <span class="theme-label">Farbschema wechseln</span>
             </button>
         <!-- PRERENDER_LANG_SWITCH -->
-            <nav class="lang-switch" aria-label="Sprache"><a href="index.html" lang="en" hreflang="en">EN</a><a href="index.de.html" lang="de" hreflang="de" aria-current="true">DE</a></nav>
+            <nav class="lang-switch" aria-label="Sprache"><a href="index.html" lang="en" hreflang="en"><span class="lang-code">EN</span><span class="lang-full">English</span></a><a href="index.de.html" lang="de" hreflang="de" aria-current="true"><span class="lang-code">DE</span><span class="lang-full">Deutsch</span></a></nav>
                 <!-- /PRERENDER_LANG_SWITCH -->
+            </div>
         </div>
         <main class="bento-layout">
             <div class="col-left">
@@ -222,11 +226,17 @@
                         </header>
                         <section aria-labelledby="about-title">
                             <h2 id="about-title">Über mich</h2>
-                            <div class="about-paragraphs">
+                            <div class="about-paragraphs" id="about-paragraphs">
                             <p class="about-text">Ich bin hybrider Product Designer und Product-Management-Spezialist mit <span class="exp-years-count" data-start-year="2016">10+</span> Jahren Erfahrung in der Entwicklung digitaler Produkte, spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systeme. Aktuell leite ich bei QuantPi das Produktdesign und die Discovery für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit. Zuvor habe ich in der Zentrale der Sberbank eine Plattform konzipiert, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste.</p>
                             <p class="about-text">Ich vereinfache komplexe Unternehmenssysteme und arbeite eng mit Kunden, Produktmanagern und Entwicklern zusammen, um Probleme zu schärfen, Prototypen zu testen und Produktinkremente anhand von Belegen zu validieren. Ich verantworte skalierbare Storybook-Design-Systeme, die mit React-Codebasen synchronisiert sind.</p>
                             <p class="about-text">Ich denke wie ein Builder: Multi-Agenten-Orchestrierung, schnelles interaktives Prototyping und CI/CD-Workflows mit Tools wie Claude Code und Codex.</p>
                             </div>
+                            <button type="button" class="about-toggle" aria-expanded="false" aria-controls="about-paragraphs">
+                                <span class="about-toggle-text">Weiterlesen</span>
+                                <svg class="about-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
                             <ul class="about-facts" aria-label="Verfügbarkeit">
                                 <li><strong>Arbeitserlaubnis:</strong> EU-Arbeitserlaubnis, wohnhaft in Deutschland · kein Visa-Sponsoring erforderlich</li>
                                 <li><strong>Standort:</strong> Saarbrücken, Deutschland · offen für Positionen in der gesamten EU</li>
@@ -493,7 +503,13 @@
                                     <time class="exp-period" datetime="2022">Sep 2022 – heute</time>
                                 </header>                                <p class="exp-location">Saarbrücken, Deutschland</p>
                                 <p class="exp-desc">Verantwortlich für UI/UX-Strategie und Umsetzung der Enterprise-Plattform von QuantPi für KI-Testing und KI-Governance; Vereinfachung komplexer Workflows rund um ML-Risiken und Compliance</p>
-                                <ul class="exp-highlights">
+                                <button type="button" class="exp-toggle" aria-expanded="false" aria-controls="exp-highlights-0">
+                                    <span class="exp-toggle-text">Details anzeigen</span>
+                                    <svg class="exp-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <ul class="exp-highlights" id="exp-highlights-0">
                                     <li>Gestaltung durchgängiger B2B-SaaS-Produkterlebnisse: komplexe Daten und agentische Abläufe werden zu intuitiven Wireframes, Interfaces und interaktiven Prototypen</li>
                                     <li>Aufbau und Pflege von zwei umfangreichen Design-Systemen in Storybook als einheitliche Grundlage für Design und Frontend-Entwicklung</li>
                                     <li>Einsatz KI-gestützter CLI-Tools wie Claude Code und Codex, um Storybook-Komponenten zu entwickeln und daraus funktionsfähige High-Fidelity-Prototypen zu bauen</li>
@@ -510,7 +526,13 @@
                                     <time class="exp-period" datetime="2018/2022">Jun 2018 – Aug 2022</time>
                                 </header>                                <p class="exp-location">Moskau</p>
                                 <p class="exp-desc">Leitung von UX-Architektur, Nutzerforschung und Product Discovery für eine eigenentwickelte Enterprise-Plattform, die veraltete SAP-Fiori-Workflows im zentralen Finanzbereich der Sberbank ablöste.</p>
-                                <ul class="exp-highlights">
+                                <button type="button" class="exp-toggle" aria-expanded="false" aria-controls="exp-highlights-1">
+                                    <span class="exp-toggle-text">Details anzeigen</span>
+                                    <svg class="exp-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <ul class="exp-highlights" id="exp-highlights-1">
                                     <li>Vereinfachung datenintensiver Planungstabellen, mehrstufiger Freigabehierarchien und Forecasting-Werkzeuge; Rollout über 10+ interdisziplinäre Engineering-Squads ohne Betriebsunterbrechung.</li>
                                     <li>Moderation von Design Reviews, Usability-Tests mit Finanzanalysten und Führungskräften sowie Mentoring von Junior- und Mid-Level-Designern über mehrere Produktstränge.</li>
                                     <li>Wiederholt als Mitarbeiter des Quartals bzw. Monats ausgezeichnet für messbar kürzere Bearbeitungszeiten und weniger Nutzerfehler.</li>
@@ -522,7 +544,13 @@
                                     <time class="exp-period" datetime="2016/2018">Jun 2016 – Jun 2018</time>
                                 </header>                                <p class="exp-location">Jekaterinburg</p>
                                 <p class="exp-desc">Leitung partizipativer Design-Workshops und UX-Modernisierung während einer groß angelegten SAP-ERP-Einführung und weiterer Rollouts von Unternehmenssoftware.</p>
-                                <ul class="exp-highlights">
+                                <button type="button" class="exp-toggle" aria-expanded="false" aria-controls="exp-highlights-2">
+                                    <span class="exp-toggle-text">Details anzeigen</span>
+                                    <svg class="exp-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <ul class="exp-highlights" id="exp-highlights-2">
                                     <li>Aufbau wiederverwendbarer Komponentenbibliotheken, Interaktionsrichtlinien und Dokumentation als Brücke zwischen Business-Analysten und Softwareentwicklern.</li>
                                 </ul>
                             </article>
@@ -532,7 +560,13 @@
                                     <time class="exp-period" datetime="2011/2016">Jan 2011 – Jun 2016</time>
                                 </header>                                <p class="exp-location">Jekaterinburg</p>
                                 <p class="exp-desc">Steuerung von Unternehmensfinanzplanung, Forecasting-Modellen und Prozessoptimierung; dabei tiefes Fachwissen zu Planungszyklen, KPIs und datenbasierten Entscheidungsprozessen aufgebaut.</p>
-                                <ul class="exp-highlights">
+                                <button type="button" class="exp-toggle" aria-expanded="false" aria-controls="exp-highlights-3">
+                                    <span class="exp-toggle-text">Details anzeigen</span>
+                                    <svg class="exp-toggle-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <ul class="exp-highlights" id="exp-highlights-3">
                                     <li>Konzeption und Automatisierung von Reporting-Pipelines für volumenstarke operative Prozesse; Durchlaufzeiten um über 40 % verkürzt (Auszeichnung als Top Performer).</li>
                                 </ul>
                             </article>

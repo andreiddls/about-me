@@ -979,6 +979,105 @@ h3 {
     font-weight: 500;
 }
 
+.exp-toggle,
+.about-toggle {
+    display: none;
+}
+
+/* Phones: the timeline gradient runs downwards, and long highlights
+   read badly as pills, so they become a plain list. */
+@media (max-width: 767px) {
+    /* strongest next to the current role, fading down into the past */
+    .exp-pill {
+        transform: scaleY(-1);
+    }
+
+    .exp-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .exp-heading {
+        flex: none;
+    }
+
+    .exp-highlights {
+        flex-direction: column;
+        gap: var(--space-2);
+        list-style: disc;
+        padding-left: 1.1rem;
+    }
+
+    .exp-highlights li {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+        color: var(--text-secondary);
+        font-weight: 400;
+    }
+
+    .exp-highlights li::marker {
+        color: var(--accent-blue);
+    }
+}
+
+/* Collapsed behind a toggle only when JS is there to open it again. */
+@media (max-width: 767px) and (scripting: enabled) {
+    .exp-toggle,
+    .about-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        min-height: 2.75rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--accent-blue);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .exp-toggle-icon,
+    .about-toggle-icon {
+        width: 1rem;
+        height: 1rem;
+        transition: transform var(--transition-fast);
+    }
+
+    .exp-toggle.is-open .exp-toggle-icon,
+    .about-toggle.is-open .about-toggle-icon {
+        transform: rotate(180deg);
+    }
+
+    .exp-item .exp-highlights {
+        display: none;
+    }
+
+    .exp-item.is-expanded .exp-highlights {
+        display: flex;
+    }
+
+    /* About: a four-line teaser; availability stays visible underneath. */
+    .about-body section:not(.is-expanded) .about-text:not(:first-child) {
+        display: none;
+    }
+
+    .about-body section:not(.is-expanded) .about-text:first-child {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+    }
+
+    .about-toggle + .about-facts {
+        margin-top: var(--space-1);
+    }
+}
+
 /* ─── Skills ─── */
 .skills-grid {
     display: flex;
@@ -1245,7 +1344,7 @@ h3 {
         transition: transform var(--transition-fast);
     }
 
-    .project-nda-expand-wrap.is-expanded .project-expand-btn .expand-btn-icon {
+    .project-expand-btn.is-open .expand-btn-icon {
         transform: rotate(180deg);
     }
 
@@ -1258,7 +1357,6 @@ h3 {
         flex-direction: column;
         gap: var(--space-2);
         margin-top: var(--space-2);
-        animation: fadeIn 0.2s ease-out;
     }
 }
 
@@ -1624,6 +1722,174 @@ h3 {
     overflow: visible;
 }
 
+/* Phones: one settings button sitting in a cut-out of the first card's top-right
+   corner, so the controls take no row of their own. Placed after the base
+   .lang-switch and .theme-toggle rules so it can override them. */
+.top-menu {
+    display: contents;
+}
+
+.top-menu-trigger,
+.theme-label,
+.lang-full {
+    display: none;
+}
+
+@media (max-width: 767px) and (scripting: enabled) {
+    .page-wrapper:has(> .top-bar) {
+        padding-top: var(--space-2);
+    }
+
+    .page-wrapper > .top-bar {
+        display: block;
+        position: relative;
+        z-index: 100;
+        height: 0;
+        margin-bottom: 0;
+        --notch-curve: 1rem;
+    }
+
+    .top-menu-trigger {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.5rem;
+        padding: 0 0 var(--space-1) var(--space-1);
+        border: 0;
+        border-radius: 0 0 0 var(--notch-curve);
+        /* page colour: reads as a piece cut out of the card underneath */
+        background: var(--bg-page);
+        color: var(--text-secondary);
+        cursor: pointer;
+    }
+
+    /* the two inverted corners where the cut-out meets the card edges */
+    .top-menu-trigger::before,
+    .top-menu-trigger::after {
+        content: '';
+        position: absolute;
+        width: var(--notch-curve);
+        height: var(--notch-curve);
+        background: radial-gradient(circle at 0 100%, transparent var(--notch-curve), var(--bg-page) calc(var(--notch-curve) + 0.5px));
+        pointer-events: none;
+    }
+
+    .top-menu-trigger::before {
+        top: 0;
+        right: 100%;
+    }
+
+    .top-menu-trigger::after {
+        top: 100%;
+        right: 0;
+    }
+
+    .top-menu-trigger svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    /* Case studies start with the "Back to Portfolio" bar rather than a card. */
+    .top-bar:has(+ * .btn-back) .top-menu-trigger {
+        top: 0.2rem;
+        background: none;
+    }
+
+    .top-bar:has(+ * .btn-back) .top-menu-trigger::before,
+    .top-bar:has(+ * .btn-back) .top-menu-trigger::after {
+        content: none;
+    }
+
+    .cv-layout .cv-topbar {
+        padding-right: 2rem;
+    }
+
+    /* narrowest phones: the name would otherwise run under the cut-out */
+    @media (max-width: 340px) {
+        .tile-about .tile-content {
+            padding-top: 2.75rem;
+        }
+    }
+
+    .top-menu {
+        display: flex;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-6px) scale(0.96);
+        transform-origin: top right;
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+        position: absolute;
+        top: 2.75rem;
+        right: 0;
+        width: 13rem;
+        flex-direction: column;
+        padding: var(--space-1);
+        border-radius: 1rem;
+        background: var(--bg-tile);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-bar.is-open .top-menu {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s;
+    }
+
+    .top-menu .lang-switch {
+        order: -1;
+        display: flex;
+        flex-direction: column;
+        padding: 0 0 var(--space-1);
+        margin-bottom: var(--space-1);
+        border: 0;
+        border-bottom: 1px solid var(--glass-border);
+        border-radius: 0;
+    }
+
+    .top-menu .lang-switch a,
+    .top-menu .theme-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--space-2);
+        min-height: 2.75rem;
+        padding: 0 var(--space-3);
+        border-radius: 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: normal;
+    }
+
+    .top-menu .theme-toggle {
+        aspect-ratio: auto;
+        width: 100%;
+        border: 0;
+        background: none;
+        font-family: inherit;
+    }
+
+    .top-menu .lang-code {
+        display: none;
+    }
+
+    .top-menu .lang-full,
+    .top-menu .theme-label {
+        display: inline;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top-menu,
+    .cv-menu {
+        transition: none !important;
+    }
+}
+
 /* ─── Scroll Animations ─── */
 .animate-on-scroll {
     opacity: 0;
@@ -1962,6 +2228,20 @@ h3 {
 /* the class' display would otherwise beat the UA's [hidden] rule */
 .cv-menu[hidden] {
     display: none;
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+/* fade in and out; older browsers simply switch instantly */
+.cv-menu {
+    transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
+}
+
+@starting-style {
+    .cv-menu:not([hidden]) {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
 }
 
 .cv-menu a {
