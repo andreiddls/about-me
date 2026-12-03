@@ -37,6 +37,8 @@
     <meta name="twitter:description"
         content="Senior Product Designer &amp; Product Management Specialist specializing in agentic AI UX, enterprise planning workflows, design systems and rapid prototyping.">
     <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <!-- /PRERENDER_ALTERNATES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +74,7 @@
           "LLM Model Evaluation",
           "Design Systems",
           "Design Tokens",
+          "Accessibility (WCAG)",
           "Storybook",
           "Frontend Prototyping",
           "React",
@@ -96,13 +99,8 @@
         "alumniOf": [
           {
             "@type": "EducationalOrganization",
-            "name": "Ural Federal University",
+            "name": "University of Humanities, Yekaterinburg",
             "department": "Computer Science in Economics"
-          },
-          {
-            "@type": "EducationalOrganization",
-            "name": "Ural College of Economics and Management",
-            "department": "Applied Informatics in Economics"
           }
         ],
         "knowsLanguage": [
@@ -124,6 +122,27 @@
 
 <body>
     <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" />
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+        <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
         <main class="bento-layout">
             <div class="col-left">
                 <!-- PRERENDER_ABOUT -->
@@ -218,24 +237,8 @@
         </div>
     </div>
 
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
-        <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
-        </svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-                d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" />
-        </svg>
-    </button>
-
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
     <script type="module" src="/js/main.js"></script>
 </body>
 

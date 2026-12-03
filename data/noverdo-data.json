@@ -196,7 +196,11 @@
       ]
     },
     "icon": "projects/noverdo.png",
-    "name": "Noverdo"
+    "name": "Noverdo",
+    "site": {
+      "url": "https://noverdo.com/",
+      "label": "noverdo.com"
+    }
   },
   "keyAchievements": [
     "Planning cascade from life goals to the task of today",

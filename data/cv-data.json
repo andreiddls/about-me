@@ -17,7 +17,7 @@
     },
     "paragraphs": [
       "I'm a hybrid Product Designer and Product Management Specialist with {yearsExp}+ years of experience in digital product delivery, specializing in agentic AI UX, enterprise planning workflows and design systems. Currently, I lead product design and discovery at QuantPi for an enterprise AI testing, risk governance and explainability platform. Previously, at Sberbank HQ, I architected a platform that replaced legacy SAP Fiori workflows across central finance divisions.",
-      "I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Figma and Storybook design systems synchronized with React codebases.",
+      "I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Storybook design systems synchronized with React codebases.",
       "I have a builder mindset: multi-agent AI orchestration, rapid interactive prototyping and CI/CD workflows with tools such as Claude Code and Codex."
     ],
     "availability": {
@@ -44,12 +44,16 @@
       "role": "Lead Product Designer & Product Specialist (AI Governance)",
       "period": "Sep 2022 – Present",
       "location": "Saarbrücken, Germany",
-      "description": "Lead end-to-end discovery, UX strategy, and functional delivery for an enterprise AI testing and governance platform, translating complex ML evaluation, compliance, and risk metrics into intuitive workflows.",
+      "description": "Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows",
       "highlights": [
-        "Architect core agentic and AI-native UX patterns: human-in-the-loop oversight, model explainability, confidence scoring, trust calibration, audit trails, and graceful failure/escalation flows.",
-        "Partner continuously with enterprise customers, product managers, and ML engineers to frame problems, test interactive prototypes, and validate product increments with qualitative and quantitative evidence.",
-        "Own and govern scalable Figma and Storybook design systems synchronized with React codebases, utilizing AI agent orchestration, CLI workflows, and automated CI/CD pipelines to accelerate prototyping.",
-        "Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team execution."
+        "Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes",
+        "Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development",
+        "Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes",
+        "Work closely with engineers and product teams to translate product requirements into scalable, production-ready solutions",
+        "Designed and built the company website in Webflow, including its structure, visual design, and interactions",
+        "Create sales, investor, and product presentations for both technical and non-technical audiences",
+        "Mentor junior designers and design students, supporting their professional development and ownership",
+        "Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team delivery"
       ]
     },
     {
@@ -107,6 +111,7 @@
       "Figma",
       "Storybook",
       "Design Tokens",
+      "Accessibility (WCAG)",
       "React",
       "TypeScript",
       "Rapid AI Prototyping",
@@ -135,7 +140,11 @@
         "Web, iOS and Android from one codebase"
       ],
       "icon": "projects/noverdo.png",
-      "link": "noverdo.html"
+      "link": "noverdo.html",
+      "site": {
+        "url": "https://noverdo.com/",
+        "label": "noverdo.com"
+      }
     },
     {
       "id": "umlaut",
@@ -249,20 +258,19 @@
   ],
   "education": [
     {
-      "degree": "Degree in Computer Science (C++ Programming)",
+      "degree": "Degree in Computer Science in Economics (Wirtschaftsinformatik)",
       "school": "University of Humanities, Yekaterinburg",
-      "period": "2020"
-    },
-    {
-      "degree": "Specialist Degree in Applied Informatics in Economics (Wirtschaftsinformatik)",
-      "school": "Ural College of Economics and Management",
-      "period": "2009"
+      "period": "2004 - 2009"
     }
   ],
   "certifications": [
     {
       "name": "Frontend Developer Certification, Yandex Practicum",
       "year": "2021"
+    },
+    {
+      "name": "C++ Programming Course, Bauman Moscow State Technical University",
+      "year": "2020"
     }
   ],
   "languages": [

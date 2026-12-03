@@ -37,6 +37,35 @@
     <meta name="twitter:description"
         content="Senior Product Designer &amp; Product Management Specialist specializing in agentic AI UX, enterprise planning workflows, design systems and rapid prototyping.">
     <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <link rel="alternate" hreflang="en" href="https://andreiddls.github.io/about-me/">
+    <link rel="alternate" hreflang="de" href="https://andreiddls.github.io/about-me/index.de.html">
+    <link rel="alternate" hreflang="x-default" href="https://andreiddls.github.io/about-me/">
+    <style>
+        /* inline, so the opt-in is known as soon as the next page starts to parse */
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
+    </style>
+    <script>
+        (function () {
+            var state = null;
+            try {
+                state = JSON.parse(sessionStorage.getItem('langSwitch'));
+                sessionStorage.removeItem('langSwitch');
+            } catch (e) {}
+            if (state && state.path !== location.pathname) state = null;
+            window.langSwitchState = state;
+            if (state) document.documentElement.classList.add('lang-switched');
+            // Browsers without cross-document view transitions get a plain fade-in.
+            if (state && !('onpagereveal' in window)) document.documentElement.classList.add('lang-fade');
+            // Only language switches cross-fade; every other navigation stays instant.
+            window.addEventListener('pagereveal', function (e) {
+                if (!state && e.viewTransition) e.viewTransition.skipTransition();
+            });
+        })();
+    </script>
+                <!-- /PRERENDER_ALTERNATES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +101,7 @@
           "LLM Model Evaluation",
           "Design Systems",
           "Design Tokens",
+          "Accessibility (WCAG)",
           "Storybook",
           "Frontend Prototyping",
           "React",
@@ -96,13 +126,8 @@
         "alumniOf": [
           {
             "@type": "EducationalOrganization",
-            "name": "Ural Federal University",
+            "name": "University of Humanities, Yekaterinburg",
             "department": "Computer Science in Economics"
-          },
-          {
-            "@type": "EducationalOrganization",
-            "name": "Ural College of Economics and Management",
-            "department": "Applied Informatics in Economics"
           }
         ],
         "knowsLanguage": [
@@ -124,6 +149,28 @@
 
 <body>
     <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" />
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+            <nav class="lang-switch" aria-label="Language"><a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="index.de.html" lang="de" hreflang="de">DE</a></nav>
+                <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
         <main class="bento-layout">
             <div class="col-left">
                 <!-- PRERENDER_ABOUT -->
@@ -177,7 +224,7 @@
                             <h2 id="about-title">About</h2>
                             <div class="about-paragraphs">
                             <p class="about-text">I'm a hybrid Product Designer and Product Management Specialist with <span class="exp-years-count" data-start-year="2016">10+</span> years of experience in digital product delivery, specializing in agentic AI UX, enterprise planning workflows and design systems. Currently, I lead product design and discovery at QuantPi for an enterprise AI testing, risk governance and explainability platform. Previously, at Sberbank HQ, I architected a&nbsp;platform that replaced legacy SAP Fiori workflows across central finance divisions.</p>
-                            <p class="about-text">I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Figma and Storybook design systems synchronized with React codebases.</p>
+                            <p class="about-text">I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Storybook design systems synchronized with React codebases.</p>
                             <p class="about-text">I have a builder mindset: multi-agent AI orchestration, rapid interactive prototyping and CI/CD workflows with tools such&nbsp;as Claude&nbsp;Code and Codex.</p>
                             </div>
                             <ul class="about-facts" aria-label="Availability">
@@ -235,6 +282,7 @@
                                 <li><span class="project-tag">Design System</span></li>
                                 <li><span class="project-tag">Product Discovery</span></li>
                             </ul>
+                            <a class="project-site-link" href="https://noverdo.com/" target="_blank" rel="noopener noreferrer">noverdo.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>
                         </article>
                         <article class="project-card has-link" data-project="umlaut" data-link="umlaut.html">
                             <svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>
@@ -444,12 +492,16 @@
                                     <h3 class="exp-heading">Lead Product Designer &amp; Product Specialist (AI Governance) at QuantPi</h3>
                                     <time class="exp-period" datetime="2022">Sep 2022 – Present</time>
                                 </header>                                <p class="exp-location">Saarbrücken, Germany</p>
-                                <p class="exp-desc">Lead end-to-end discovery, UX strategy, and functional delivery for an enterprise AI testing and governance platform, translating complex ML evaluation, compliance, and risk metrics into intuitive workflows.</p>
+                                <p class="exp-desc">Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows</p>
                                 <ul class="exp-highlights">
-                                    <li>Architect core agentic and AI-native UX patterns: human-in-the-loop oversight, model explainability, confidence scoring, trust calibration, audit trails, and graceful failure/escalation flows.</li>
-                                    <li>Partner continuously with enterprise customers, product managers, and ML engineers to frame problems, test interactive prototypes, and validate product increments with qualitative and quantitative evidence.</li>
-                                    <li>Own and govern scalable Figma and Storybook design systems synchronized with React codebases, utilizing AI agent orchestration, CLI workflows, and automated CI/CD pipelines to accelerate prototyping.</li>
-                                    <li>Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team execution.</li>
+                                    <li>Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes</li>
+                                    <li>Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development</li>
+                                    <li>Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes</li>
+                                    <li>Work closely with engineers and product teams to translate product requirements into scalable, production-ready solutions</li>
+                                    <li>Designed and built the company website in Webflow, including its structure, visual design, and interactions</li>
+                                    <li>Create sales, investor, and product presentations for both technical and non-technical audiences</li>
+                                    <li>Mentor junior designers and design students, supporting their professional development and ownership</li>
+                                    <li>Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team delivery</li>
                                 </ul>
                             </article>
                             <article class="exp-item">
@@ -497,16 +549,16 @@
                         <!-- PRERENDER_EDUCATION -->
 <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
                             <article class="edu-item">
-                                <h3 class="edu-degree">Degree in Computer Science (C++ Programming)</h3>
-                                <p class="edu-meta">University of Humanities, Yekaterinburg · <time datetime="2020">2020</time></p>
-                            </article>
-                            <article class="edu-item">
-                                <h3 class="edu-degree">Specialist Degree in Applied Informatics in Economics (Wirtschaftsinformatik)</h3>
-                                <p class="edu-meta">Ural College of Economics and Management · <time datetime="2009">2009</time></p>
+                                <h3 class="edu-degree">Degree in Computer Science in Economics (Wirtschaftsinformatik)</h3>
+                                <p class="edu-meta">University of Humanities, Yekaterinburg · <time datetime="2004/2009">2004 - 2009</time></p>
                             </article><div class="section-divider" aria-hidden="true"></div><h3 class="cert-heading">Certifications</h3><ul class="cert-list">
                             <li class="cert-item">
                                 <span class="cert-name">Frontend Developer Certification, Yandex Practicum</span>
                                 <time class="cert-year" datetime="2021">2021</time>
+                            </li>
+                            <li class="cert-item">
+                                <span class="cert-name">C++ Programming Course, Bauman Moscow State Technical University</span>
+                                <time class="cert-year" datetime="2020">2020</time>
                             </li></ul></div>
                 <!-- /PRERENDER_EDUCATION -->
                     </div>
@@ -566,6 +618,7 @@
                                     <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/figma.svg" alt="" width="14" height="14" loading="lazy">Figma</span></li>
                                     <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/storybook.svg" alt="" width="14" height="14" loading="lazy">Storybook</span></li>
                                     <li><span class="skill-tag">Design Tokens</span></li>
+                                    <li><span class="skill-tag">Accessibility (WCAG)</span></li>
                                     <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/react.svg" alt="" width="14" height="14" loading="lazy">React</span></li>
                                     <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/typescript.svg" alt="" width="14" height="14" loading="lazy">TypeScript</span></li>
                                     <li><span class="skill-tag">Rapid AI Prototyping</span></li>
@@ -622,24 +675,40 @@
         </div>
     </div>
 
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
-        <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
-        </svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-                d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" />
-        </svg>
-    </button>
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script>
+        (function () {
+            var blocks = document.querySelectorAll('[data-tile], .project-card, .exp-item, .step-tile, .cv-header, .cv-job, .cv-layout section');
+            document.querySelectorAll('.lang-switch a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    if (link.getAttribute('aria-current')) return e.preventDefault();
+                    var state = { path: link.pathname, index: -1, top: 0 };
+                    if (window.scrollY > 0) {
+                        for (var i = 0; i < blocks.length; i++) {
+                            var rect = blocks[i].getBoundingClientRect();
+                            if (rect.bottom > 80) { state.index = i; state.top = rect.top; break; }
+                        }
+                    }
+                    try { sessionStorage.setItem('langSwitch', JSON.stringify(state)); } catch (err) {}
+                });
+            });
 
+            var saved = window.langSwitchState;
+            if (!saved || !blocks[saved.index]) return;
+            var touched = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+                window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+            });
+            function restore() {
+                if (touched) return;
+                window.scrollBy({ top: blocks[saved.index].getBoundingClientRect().top - saved.top, behavior: 'instant' });
+            }
+            restore();
+            // images above the block may still change its offset
+            window.addEventListener('load', restore);
+        })();
+    </script>
+                <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
     <script type="module" src="/js/main.js"></script>
 </body>
 

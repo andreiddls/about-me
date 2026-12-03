@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Dark is the default theme; only an explicit choice of light is remembered.
+        // Applied here, before first paint, so a stored choice never flashes.
+        (function () {
+            // Mobile browsers restore the last scroll offset when the tab is reopened,
+            // which drops you mid-tile instead of at the top of the page.
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            var theme = 'theme-dark';
+            try {
+                if (localStorage.getItem('theme') === 'theme-light') theme = 'theme-light';
+            } catch (e) {}
+            document.documentElement.classList.add(theme);
+        })();
+    </script>
+    <title>Andrei Tolstykh | Senior Product Designer &amp; Product Management Specialist</title>
+    <meta name="description"
+        content="Senior Product Designer &amp; Product Management Specialist mit 10+ Jahren Erfahrung in der Entwicklung digitaler Produkte für Enterprise-Plattformen und KI-Start-ups. Spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen, Design-Systeme und Rapid Prototyping.">
+    <link rel="canonical" href="https://andreiddls.github.io/about-me/index.de.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Andrei Tolstykh | Senior Product Designer &amp; Product Management Specialist">
+    <meta property="og:description"
+        content="Senior Product Designer &amp; Product Management Specialist mit Schwerpunkt auf Agentic AI UX, Planungsworkflows in Unternehmen, Design-Systemen und Rapid Prototyping.">
+    <meta property="og:url" content="https://andreiddls.github.io/about-me/index.de.html">
+    <meta property="og:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <meta property="og:image:alt" content="Andrei Tolstykh | Senior Product Designer &amp; Product Management Specialist">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Andrei Tolstykh | Senior Product Designer &amp; Product Management Specialist">
+    <meta name="twitter:description"
+        content="Senior Product Designer &amp; Product Management Specialist mit Schwerpunkt auf Agentic AI UX, Planungsworkflows in Unternehmen, Design-Systemen und Rapid Prototyping.">
+    <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <link rel="alternate" hreflang="en" href="https://andreiddls.github.io/about-me/">
+    <link rel="alternate" hreflang="de" href="https://andreiddls.github.io/about-me/index.de.html">
+    <link rel="alternate" hreflang="x-default" href="https://andreiddls.github.io/about-me/">
+    <style>
+        /* inline, so the opt-in is known as soon as the next page starts to parse */
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
+    </style>
+    <script>
+        (function () {
+            var state = null;
+            try {
+                state = JSON.parse(sessionStorage.getItem('langSwitch'));
+                sessionStorage.removeItem('langSwitch');
+            } catch (e) {}
+            if (state && state.path !== location.pathname) state = null;
+            window.langSwitchState = state;
+            if (state) document.documentElement.classList.add('lang-switched');
+            // Browsers without cross-document view transitions get a plain fade-in.
+            if (state && !('onpagereveal' in window)) document.documentElement.classList.add('lang-fade');
+            // Only language switches cross-fade; every other navigation stays instant.
+            window.addEventListener('pagereveal', function (e) {
+                if (!state && e.viewTransition) e.viewTransition.skipTransition();
+            });
+        })();
+    </script>
+                <!-- /PRERENDER_ALTERNATES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt for AI Agents">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Andrei Tolstykh",
+        "jobTitle": "Senior Product Designer & Product Management Specialist",
+        "url": "https://andreiddls.github.io/about-me/index.de.html",
+        "image": "https://andreiddls.github.io/about-me/avatar-2026.png",
+        "email": "mailto:tolstykhandrew@gmail.com",
+        "telephone": "+4917653480027",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Saarbrücken",
+          "addressRegion": "Saarland",
+          "addressCountry": "DE"
+        },
+        "description": "Hybrider Product Designer und Product-Management-Spezialist mit 10+ Jahren Erfahrung in der Gestaltung komplexer Unternehmenssoftware und Plattformen zur KI-Evaluation.",
+        "knowsAbout": [
+          "Product Design",
+          "UX Strategy",
+          "UI/UX Design",
+          "Enterprise UX",
+          "B2B SaaS Products",
+          "AI Governance Platforms",
+          "LLM Model Evaluation",
+          "Design Systems",
+          "Design Tokens",
+          "Accessibility (WCAG)",
+          "Storybook",
+          "Frontend Prototyping",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "AI-powered CLI Workflows",
+          "Claude Code",
+          "Codex",
+          "Grok",
+          "Webflow",
+          "Figma"
+        ],
+        "sameAs": [
+          "https://linkedin.com/in/tolstykhaa",
+          "https://github.com/andreiddls"
+        ],
+        "worksFor": {
+          "@type": "Organization",
+          "name": "QuantPi",
+          "location": "Saarbrücken, Germany"
+        },
+        "alumniOf": [
+          {
+            "@type": "EducationalOrganization",
+            "name": "University of Humanities, Yekaterinburg",
+            "department": "Computer Science in Economics"
+          }
+        ],
+        "knowsLanguage": [
+          { "@type": "Language", "name": "English", "alternateName": "Fluent" },
+          { "@type": "Language", "name": "German", "alternateName": "B1" },
+          { "@type": "Language", "name": "Russian", "alternateName": "Native" }
+        ],
+        "hasOccupation": {
+          "@type": "Occupation",
+          "name": "Senior Product Designer & Product Management Specialist",
+          "occupationLocation": { "@type": "Country", "name": "Germany" },
+          "skills": "Agentic AI UX, Human-in-the-Loop Oversight, UX Strategy, Enterprise Planning Workflows, Design Systems, Information Architecture, Figma, Storybook, Design Tokens, React, TypeScript, AI evaluation and LLM governance"
+        },
+        "mainEntityOfPage": "https://andreiddls.github.io/about-me/cv.de.html"
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" />
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+            <nav class="lang-switch" aria-label="Sprache"><a href="index.html" lang="en" hreflang="en">EN</a><a href="index.de.html" lang="de" hreflang="de" aria-current="true">DE</a></nav>
+                <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
+        <main class="bento-layout">
+            <div class="col-left">
+                <!-- PRERENDER_ABOUT -->
+                <article class="bento-tile tile-about" data-tile="about">
+                    <div class="tile-content about-body">
+                        <header class="about-header">
+                            <div class="about-avatar-wrap">
+                                <img class="about-avatar" src="avatar-2026.png" alt="Andrei Tolstykh" loading="lazy"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="avatar-placeholder" style="display:none;">AT</div>
+                            </div>
+                            <div class="about-meta">
+                                <div class="about-title-block">
+                                    <h1>Andrei Tolstykh</h1>
+                                    <p class="subtitle"><span class="subtitle-role">Senior Product Designer &amp; Product Management Specialist</span> <span class="subtitle-loc">📍 Saarbrücken (Deutschland)</span></p>
+                                </div>
+                                <nav class="about-links" aria-label="Kontaktlinks">
+                                    <a href="https://linkedin.com/in/tolstykhaa" target="_blank" rel="noopener" class="link-chip">
+                                        <svg class="icon" viewBox="-2 -2 28 28" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                    <a href="mailto:tolstykhandrew@gmail.com" class="link-chip">
+                                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                        </svg>
+                                        <span>Email</span>
+                                    </a>
+                                    <div class="cv-split" data-cv-menu>
+                                        <a href="Andrei_Tolstykh_CV_de.pdf" target="_blank" rel="noopener" class="link-chip link-cv cv-split-main">
+                                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                                            </svg>
+                                            <span>CV</span>
+                                        </a>
+                                        <button type="button" class="link-chip link-cv cv-split-toggle" aria-haspopup="true" aria-expanded="false" aria-label="CV-Optionen">
+                                            <svg class="icon cv-split-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                            </svg>
+                                        </button>
+                                        <div class="cv-menu" role="menu" hidden>
+                                            <a role="menuitem" href="Andrei_Tolstykh_CV_de.pdf" target="_blank" rel="noopener">PDF herunterladen</a>
+                                            <a role="menuitem" href="cv.de.html">Als Webseite öffnen</a>
+                                        </div>
+                                    </div>
+                                </nav>
+                            </div>
+                        </header>
+                        <section aria-labelledby="about-title">
+                            <h2 id="about-title">Über mich</h2>
+                            <div class="about-paragraphs">
+                            <p class="about-text">Ich bin hybrider Product Designer und Product-Management-Spezialist mit <span class="exp-years-count" data-start-year="2016">10+</span> Jahren Erfahrung in der Entwicklung digitaler Produkte, spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systeme. Aktuell leite ich bei QuantPi das Produktdesign und die Discovery für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit. Zuvor habe ich in der Zentrale der Sberbank eine Plattform konzipiert, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste.</p>
+                            <p class="about-text">Ich vereinfache komplexe Unternehmenssysteme und arbeite eng mit Kunden, Produktmanagern und Entwicklern zusammen, um Probleme zu schärfen, Prototypen zu testen und Produktinkremente anhand von Belegen zu validieren. Ich verantworte skalierbare Storybook-Design-Systeme, die mit React-Codebasen synchronisiert sind.</p>
+                            <p class="about-text">Ich denke wie ein Builder: Multi-Agenten-Orchestrierung, schnelles interaktives Prototyping und CI/CD-Workflows mit Tools wie Claude Code und Codex.</p>
+                            </div>
+                            <ul class="about-facts" aria-label="Verfügbarkeit">
+                                <li><strong>Arbeitserlaubnis:</strong> EU-Arbeitserlaubnis, wohnhaft in Deutschland · kein Visa-Sponsoring erforderlich</li>
+                                <li><strong>Standort:</strong> Saarbrücken, Deutschland · offen für Positionen in der gesamten EU</li>
+                            </ul>
+                        </section>
+                    </div>
+                </article>
+                <!-- /PRERENDER_ABOUT -->
+
+                <section class="bento-tile tile-projects" data-tile="projects" aria-labelledby="projects-title">
+                    <div class="tile-content">
+                        <h2 id="projects-title">Ausgewählte Projekte</h2>
+                        <div class="projects-list">
+                            <!-- PRERENDER_PROJECTS -->
+                        <article class="project-card has-link" data-project="noverdo" data-link="noverdo.de.html">
+                            <svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>
+                            <img class="project-icon" src="projects/noverdo.png" alt="" width="48" height="48" loading="lazy">
+                            <header class="project-card-header">
+                                <span class="project-status">Start Jan. 2027</span>
+                                <time class="project-period" datetime="2026">2026 - heute</time>
+                            </header>
+                            <h3><a href="noverdo.de.html">Noverdo</a></h3>
+                            <p>Eine Planungs-App, die Lebensziele bis zur einen Aufgabe von heute herunterbricht. Ich verantworte sie komplett: Discovery, Planungsarchitektur, KI-Aufräumen mit Human-in-the-Loop, ein Storybook-Design-System und die Auslieferung für Web, iOS und Android.</p>
+                            <ul class="project-achievements">
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Planungskaskade von Lebenszielen bis heute</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Human-in-the-Loop-KI: Einwilligung, Diff-Review, Rückgängig</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>86</strong> Komponenten im Storybook-Design-System</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Web, iOS und Android aus einer Codebasis</span>
+                                </li>
+                            </ul>
+                            <ul class="project-tags" aria-label="Projekt-Tags">
+                                <li><span class="project-tag">Agentic UX</span></li>
+                                <li><span class="project-tag">Planungsworkflows</span></li>
+                                <li><span class="project-tag">Design-System</span></li>
+                                <li><span class="project-tag">Product Discovery</span></li>
+                            </ul>
+                            <a class="project-site-link" href="https://noverdo.com/" target="_blank" rel="noopener noreferrer">noverdo.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>
+                        </article>
+                        <article class="project-card has-link" data-project="umlaut" data-link="umlaut.de.html">
+                            <svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>
+                            <img class="project-icon" src="projects/umlaut.png" alt="" width="48" height="48" loading="lazy">
+                            <header class="project-card-header">
+                                <span class="project-status">Start Feb. 2027</span>
+                                <time class="project-period" datetime="2026">2026 - heute</time>
+                            </header>
+                            <h3><a href="umlaut.de.html">Umlaut</a></h3>
+                            <p>Eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, Karteikarten mit Spaced Repetition und 16-Wochen-Plan. Eine praktische Studie zu erklärbarer KI: Begründungen statt Urteile, geschützte manuelle Änderungen, Rate Limits und Graceful Failure.</p>
+                            <ul class="project-achievements">
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Erklärbarer KI-Coach mit Rückfragen</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Regeln, was KI ändern darf und was beim Menschen bleibt</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Umgang mit Kontingenten und Graceful Degradation</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>16</strong>-Wochen-Plan, Spaced Repetition, 6 UI-Sprachen</span>
+                                </li>
+                            </ul>
+                            <ul class="project-tags" aria-label="Projekt-Tags">
+                                <li><span class="project-tag">Erklärbare KI</span></li>
+                                <li><span class="project-tag">AI-Native UX</span></li>
+                                <li><span class="project-tag">Product Discovery</span></li>
+                                <li><span class="project-tag">Firebase</span></li>
+                            </ul>
+                        </article>
+                        <article class="project-card" data-project="quantpi">
+                            
+                            <img class="project-icon" src="projects/quantpi.svg" alt="" width="48" height="48" loading="lazy">
+                            <header class="project-card-header">
+                                <span class="project-status status-nda"><svg class="nda-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>Unter NDA</span>
+                                <time class="project-period" datetime="2024">2024 - heute</time>
+                            </header>
+                            <h3>QuantPi-Plattform</h3>
+                            <p>Durchgängiges UX/UI für ein KI-Testsystem, das von 5+ Enterprise-Kunden genutzt wird. Aufbau von 10+ KI-Evaluationsmodulen und Modell-Pipelines in 3 Kernservices.</p>
+                            <div class="project-nda-expand-wrap">
+                                <button type="button" class="project-expand-btn" aria-expanded="false" aria-label="Projektdetails ein- oder ausblenden">
+                                    <span class="expand-btn-text">Details anzeigen</span>
+                                    <svg class="expand-btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <div class="project-expand-collapsible">
+
+                            <ul class="project-achievements">
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>10+</strong> Module zur KI-Evaluation</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>3</strong> zentrale KI-Pipelines vereinheitlicht</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>5+</strong> Enterprise-Kunden betreut</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Durchgängige Plattformverantwortung</span>
+                                </li>
+                            </ul>
+                            <p class="project-clients"><span class="project-clients-label">Kunden &amp; Partner</span> NVIDIA · TÜV SÜD · Deutsche Telekom · StepStone · 10+ weitere</p>
+                            <ul class="project-tags" aria-label="Projekt-Tags">
+                                <li><span class="project-tag">KI/ML</span></li>
+                                <li><span class="project-tag">Datenvisualisierung</span></li>
+                                <li><span class="project-tag">Design-System</span></li>
+                                <li><span class="project-tag">Enterprise</span></li>
+                            </ul>
+                                </div>
+                            </div>
+                            <a class="project-site-link" href="https://quantpi.com" target="_blank" rel="noopener noreferrer">quantpi.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>
+                        </article>
+                        <article class="project-card" data-project="sc_platform">
+                            
+                            <img class="project-icon" src="projects/quantpi.svg" alt="" width="48" height="48" loading="lazy">
+                            <header class="project-card-header">
+                                <span class="project-status status-nda"><svg class="nda-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>Unter NDA</span>
+                                <time class="project-period" datetime="2023">2023</time>
+                            </header>
+                            <h3>AI Hub</h3>
+                            <p>Design einer Enterprise-Plattform für KI-Governance zur Bewertung von LLM-Systemen anhand regulatorischer Vorgaben und Vertrauens-Frameworks. Entwurf von Trust-Profilen, Risikomatrizen und automatisierten Bewertungsworkflows.</p>
+                            <div class="project-nda-expand-wrap">
+                                <button type="button" class="project-expand-btn" aria-expanded="false" aria-label="Projektdetails ein- oder ausblenden">
+                                    <span class="expand-btn-text">Details anzeigen</span>
+                                    <svg class="expand-btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                                <div class="project-expand-collapsible">
+
+                            <ul class="project-achievements">
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>50+</strong> Compliance-Checks automatisiert</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Workflows zur Risikobewertung vereinfacht</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>KI-Governance über mehrere Frameworks</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Automatisierte Vertrauensbewertung</span>
+                                </li>
+                            </ul>
+                            <ul class="project-tags" aria-label="Projekt-Tags">
+                                <li><span class="project-tag">Enterprise</span></li>
+                                <li><span class="project-tag">React</span></li>
+                                <li><span class="project-tag">Material Design</span></li>
+                            </ul>
+                                </div>
+                            </div>
+                            <a class="project-site-link" href="https://quantpi.com" target="_blank" rel="noopener noreferrer">quantpi.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>
+                        </article>
+                        <article class="project-card has-link" data-project="costplatform" data-link="sc_platform.de.html">
+                            <svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>
+                            <img class="project-icon" src="projects/costplatform.svg" alt="" width="48" height="48" loading="lazy">
+                            <header class="project-card-header">
+                                <span class="project-status">Live</span>
+                                <time class="project-period" datetime="2019/2022">2019 - 2022</time>
+                            </header>
+                            <h3><a href="sc_platform.de.html">CostPlatform</a></h3>
+                            <p>Ablösung von SAP Fiori für 20.000+ interne Nutzer durch die Zusammenführung von 100+ fragmentierten Services in ein skalierbares Produkt. Als alleiniger Designer von der Discovery bis zum Release in 6 Monaten.</p>
+                            <ul class="project-achievements">
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>20.000+</strong> aktive Nutzer vereint</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>100+</strong> Services konsolidiert</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>80 %</strong> Effizienz bei der Aufgabenerledigung</span>
+                                </li>
+                                <li class="achievement-item">
+                                    <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span><strong>6 Monate</strong> vom Konzept bis zum Launch</span>
+                                </li>
+                            </ul>
+                            <ul class="project-tags" aria-label="Projekt-Tags">
+                                <li><span class="project-tag">FinTech</span></li>
+                                <li><span class="project-tag">B2E</span></li>
+                                <li><span class="project-tag">SAP-Ablösung</span></li>
+                                <li><span class="project-tag">IA</span></li>
+                            </ul>
+                        </article>
+                <!-- /PRERENDER_PROJECTS -->
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bento-tile tile-experience" data-tile="experience" aria-labelledby="experience-title">
+                    <div class="tile-content">
+                        <h2 id="experience-title">Berufserfahrung</h2>
+                        <div class="exp-timeline">
+                            <span class="exp-pill" aria-hidden="true"></span>
+                            <!-- PRERENDER_EXPERIENCE -->
+                            <article class="exp-item">
+                                <header class="exp-header">
+                                    <h3 class="exp-heading">Lead Product Designer &amp; Product Specialist (AI Governance) bei QuantPi</h3>
+                                    <time class="exp-period" datetime="2022">Sep 2022 – heute</time>
+                                </header>                                <p class="exp-location">Saarbrücken, Deutschland</p>
+                                <p class="exp-desc">Verantwortlich für UI/UX-Strategie und Umsetzung der Enterprise-Plattform von QuantPi für KI-Testing und KI-Governance; Vereinfachung komplexer Workflows rund um ML-Risiken und Compliance</p>
+                                <ul class="exp-highlights">
+                                    <li>Gestaltung durchgängiger B2B-SaaS-Produkterlebnisse: komplexe Daten und agentische Abläufe werden zu intuitiven Wireframes, Interfaces und interaktiven Prototypen</li>
+                                    <li>Aufbau und Pflege von zwei umfangreichen Design-Systemen in Storybook als einheitliche Grundlage für Design und Frontend-Entwicklung</li>
+                                    <li>Einsatz KI-gestützter CLI-Tools wie Claude Code und Codex, um Storybook-Komponenten zu entwickeln und daraus funktionsfähige High-Fidelity-Prototypen zu bauen</li>
+                                    <li>Enge Zusammenarbeit mit Engineering- und Produktteams, um Produktanforderungen in skalierbare, produktionsreife Lösungen zu übersetzen</li>
+                                    <li>Konzeption und Umsetzung der Unternehmenswebsite in Webflow, inklusive Struktur, visuellem Design und Interaktionen</li>
+                                    <li>Erstellung von Vertriebs-, Investoren- und Produktpräsentationen für technische und nicht-technische Zielgruppen</li>
+                                    <li>Mentoring von Junior-Designern und Design-Studierenden zur Förderung ihrer fachlichen Entwicklung und Eigenverantwortung</li>
+                                    <li>Als Top Performer (Mitarbeiter des Quartals) für Produktklarheit und teamübergreifende Umsetzung ausgezeichnet</li>
+                                </ul>
+                            </article>
+                            <article class="exp-item">
+                                <header class="exp-header">
+                                    <h3 class="exp-heading">Lead Product &amp; UX Designer (Zentrale Finanzplattform) bei Sberbank (Zentraler Finanzbereich, Zentrale)</h3>
+                                    <time class="exp-period" datetime="2018/2022">Jun 2018 – Aug 2022</time>
+                                </header>                                <p class="exp-location">Moskau</p>
+                                <p class="exp-desc">Leitung von UX-Architektur, Nutzerforschung und Product Discovery für eine eigenentwickelte Enterprise-Plattform, die veraltete SAP-Fiori-Workflows im zentralen Finanzbereich der Sberbank ablöste.</p>
+                                <ul class="exp-highlights">
+                                    <li>Vereinfachung datenintensiver Planungstabellen, mehrstufiger Freigabehierarchien und Forecasting-Werkzeuge; Rollout über 10+ interdisziplinäre Engineering-Squads ohne Betriebsunterbrechung.</li>
+                                    <li>Moderation von Design Reviews, Usability-Tests mit Finanzanalysten und Führungskräften sowie Mentoring von Junior- und Mid-Level-Designern über mehrere Produktstränge.</li>
+                                    <li>Wiederholt als Mitarbeiter des Quartals bzw. Monats ausgezeichnet für messbar kürzere Bearbeitungszeiten und weniger Nutzerfehler.</li>
+                                </ul>
+                            </article>
+                            <article class="exp-item">
+                                <header class="exp-header">
+                                    <h3 class="exp-heading">UI/UX Designer (ERP-Kompetenzzentrum) bei Sberbank (ERP-Kompetenzzentrum)</h3>
+                                    <time class="exp-period" datetime="2016/2018">Jun 2016 – Jun 2018</time>
+                                </header>                                <p class="exp-location">Jekaterinburg</p>
+                                <p class="exp-desc">Leitung partizipativer Design-Workshops und UX-Modernisierung während einer groß angelegten SAP-ERP-Einführung und weiterer Rollouts von Unternehmenssoftware.</p>
+                                <ul class="exp-highlights">
+                                    <li>Aufbau wiederverwendbarer Komponentenbibliotheken, Interaktionsrichtlinien und Dokumentation als Brücke zwischen Business-Analysten und Softwareentwicklern.</li>
+                                </ul>
+                            </article>
+                            <article class="exp-item">
+                                <header class="exp-header">
+                                    <h3 class="exp-heading">Lead Economist &amp; Analyst für Finanzplanung bei Sberbank</h3>
+                                    <time class="exp-period" datetime="2011/2016">Jan 2011 – Jun 2016</time>
+                                </header>                                <p class="exp-location">Jekaterinburg</p>
+                                <p class="exp-desc">Steuerung von Unternehmensfinanzplanung, Forecasting-Modellen und Prozessoptimierung; dabei tiefes Fachwissen zu Planungszyklen, KPIs und datenbasierten Entscheidungsprozessen aufgebaut.</p>
+                                <ul class="exp-highlights">
+                                    <li>Konzeption und Automatisierung von Reporting-Pipelines für volumenstarke operative Prozesse; Durchlaufzeiten um über 40 % verkürzt (Auszeichnung als Top Performer).</li>
+                                </ul>
+                            </article>
+                <!-- /PRERENDER_EXPERIENCE -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-right">
+                <section class="glass-panel animate-on-scroll" data-tile="education" aria-labelledby="education-title">
+                    <h2 id="education-title" class="glass-title">Ausbildung & Zertifikate</h2>
+                    <div class="glass-list">
+                        <!-- PRERENDER_EDUCATION -->
+<div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                            <article class="edu-item">
+                                <h3 class="edu-degree">Studium der Wirtschaftsinformatik (Informatik in der Wirtschaft)</h3>
+                                <p class="edu-meta">Humanitäre Universität, Jekaterinburg · <time datetime="2004/2009">2004 - 2009</time></p>
+                            </article><div class="section-divider" aria-hidden="true"></div><h3 class="cert-heading">Zertifikate</h3><ul class="cert-list">
+                            <li class="cert-item">
+                                <span class="cert-name">Zertifikat Frontend-Entwicklung, Yandex Practicum</span>
+                                <time class="cert-year" datetime="2021">2021</time>
+                            </li>
+                            <li class="cert-item">
+                                <span class="cert-name">C++-Programmierkurs, Staatliche Technische Universität Moskau (Bauman)</span>
+                                <time class="cert-year" datetime="2020">2020</time>
+                            </li></ul></div>
+                <!-- /PRERENDER_EDUCATION -->
+                    </div>
+
+                    <h2 class="glass-title languages-title" id="languages-title">Sprachen</h2>
+                    <div class="glass-list">
+                        <!-- PRERENDER_LANGUAGES -->
+<div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-2);">
+                            <article class="lang-item">
+                                <span class="lang-name">Englisch</span>
+                                <span class="lang-level">Fließend</span>
+                            </article>
+                            <article class="lang-item">
+                                <span class="lang-name">Deutsch</span>
+                                <span class="lang-level">B1</span>
+                            </article>
+                            <article class="lang-item">
+                                <span class="lang-name">Russisch</span>
+                                <span class="lang-level">Muttersprache</span>
+                            </article>
+                        </div>
+                <!-- /PRERENDER_LANGUAGES -->
+                    </div>
+                </section>
+
+                <section class="glass-panel animate-on-scroll" data-tile="skills" aria-labelledby="skills-title">
+                    <h2 id="skills-title" class="glass-title">Kenntnisse & Tools</h2>
+                    <div class="glass-list">
+                        <!-- PRERENDER_SKILLS -->
+                    <div class="inner-card skills-card">
+                            <div class="skill-category">
+                                <h3 class="skill-category-title">Agentic &amp; AI-Native UX</h3>
+                                <ul class="skill-tags">
+                                    <li><span class="skill-tag">Human-in-the-Loop-Kontrolle</span></li>
+                                    <li><span class="skill-tag">Erklärbare KI (XAI)</span></li>
+                                    <li><span class="skill-tag">Vertrauenskalibrierung</span></li>
+                                    <li><span class="skill-tag">Konfidenz-Scoring</span></li>
+                                    <li><span class="skill-tag">Audit-Trails</span></li>
+                                    <li><span class="skill-tag">Eskalationsdesign</span></li>
+                                    <li><span class="skill-tag">Multi-Agenten-Orchestrierung</span></li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h3 class="skill-category-title">Produktmanagement &amp; UX-Strategie</h3>
+                                <ul class="skill-tags">
+                                    <li><span class="skill-tag">End-to-End Discovery &amp; Delivery</span></li>
+                                    <li><span class="skill-tag">Kundenforschung</span></li>
+                                    <li><span class="skill-tag">Hypothesentests</span></li>
+                                    <li><span class="skill-tag">Informationsarchitektur</span></li>
+                                    <li><span class="skill-tag">Enterprise-Planungs- &amp; ERP-Workflows</span></li>
+                                    <li><span class="skill-tag">Design-Moderation</span></li>
+                                </ul>
+                            </div>
+                            <div class="skill-category">
+                                <h3 class="skill-category-title">Design-Systeme &amp; technisches Verständnis</h3>
+                                <ul class="skill-tags">
+                                    <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/figma.svg" alt="" width="14" height="14" loading="lazy">Figma</span></li>
+                                    <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/storybook.svg" alt="" width="14" height="14" loading="lazy">Storybook</span></li>
+                                    <li><span class="skill-tag">Design Tokens</span></li>
+                                    <li><span class="skill-tag">Barrierefreiheit (WCAG)</span></li>
+                                    <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/react.svg" alt="" width="14" height="14" loading="lazy">React</span></li>
+                                    <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/typescript.svg" alt="" width="14" height="14" loading="lazy">TypeScript</span></li>
+                                    <li><span class="skill-tag">Schnelles KI-Prototyping</span></li>
+                                    <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/git.svg" alt="" width="14" height="14" loading="lazy">Git / CI/CD Workflows</span></li>
+                                    <li><span class="skill-tag has-icon"><img class="stack-icon" src="icons/stack/jira.svg" alt="" width="14" height="14" loading="lazy"><img class="stack-icon" src="icons/stack/confluence.svg" alt="" width="14" height="14" loading="lazy">Jira/Confluence</span></li>
+                                </ul>
+                            </div>
+                    </div>
+                <!-- /PRERENDER_SKILLS -->
+                    </div>
+                </section>
+
+                <section class="glass-panel animate-on-scroll" data-tile="contact" aria-labelledby="contact-title">
+                    <h2 id="contact-title" class="glass-title">Kontakt aufnehmen</h2>
+                    <div class="inner-card">
+                        <p class="contact-text"
+                            style="margin-bottom: var(--space-4); font-size: 0.85rem; color: var(--text-secondary);">
+                            Ich freue mich immer über den Austausch mit Menschen, die an komplexen B2B-Produkten, Design-Systemen und KI-gestützter Produktentwicklung arbeiten.</p>
+                        <div class="contact-actions"
+                            style="display: flex; flex-direction: column; gap: var(--space-2);">
+                            <a href="mailto:tolstykhandrew@gmail.com" class="btn-primary">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                </svg>
+                                E-Mail senden
+                            </a>
+                            <a href="https://linkedin.com/in/tolstykhaa" target="_blank" rel="noopener"
+                                class="btn-secondary">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg>
+                                LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Machine-Readable Full CV Section for AI Search Crawlers & Screen Readers -->
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Schließen">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M18.3 5.71a1 1 0 00-1.41 0L12 10.59 7.11 5.7A1 1 0 005.7 7.11L10.59 12 5.7 16.89a1 1 0 101.41 1.41L12 13.41l4.89 4.89a1 1 0 001.41-1.41L13.41 12l4.89-4.89a1 1 0 000-1.4z" />
+                </svg>
+            </button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script>
+        (function () {
+            var blocks = document.querySelectorAll('[data-tile], .project-card, .exp-item, .step-tile, .cv-header, .cv-job, .cv-layout section');
+            document.querySelectorAll('.lang-switch a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    if (link.getAttribute('aria-current')) return e.preventDefault();
+                    var state = { path: link.pathname, index: -1, top: 0 };
+                    if (window.scrollY > 0) {
+                        for (var i = 0; i < blocks.length; i++) {
+                            var rect = blocks[i].getBoundingClientRect();
+                            if (rect.bottom > 80) { state.index = i; state.top = rect.top; break; }
+                        }
+                    }
+                    try { sessionStorage.setItem('langSwitch', JSON.stringify(state)); } catch (err) {}
+                });
+            });
+
+            var saved = window.langSwitchState;
+            if (!saved || !blocks[saved.index]) return;
+            var touched = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+                window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+            });
+            function restore() {
+                if (touched) return;
+                window.scrollBy({ top: blocks[saved.index].getBoundingClientRect().top - saved.top, behavior: 'instant' });
+            }
+            restore();
+            // images above the block may still change its offset
+            window.addEventListener('load', restore);
+        })();
+    </script>
+                <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>

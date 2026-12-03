@@ -1,0 +1,305 @@
+{
+  "about": {
+    "name": "Andrei Tolstykh",
+    "subtitle": "Senior Product Designer & Product Management Specialist",
+    "experienceStartYear": 2016,
+    "location": "Saarbrücken (Deutschland)",
+    "locationEmoji": "📍",
+    "avatar": {
+      "src": "avatar-2026.png",
+      "initials": "AT"
+    },
+    "links": {
+      "linkedin": "https://linkedin.com/in/tolstykhaa",
+      "email": "mailto:tolstykhandrew@gmail.com",
+      "cvPdf": "Andrei_Tolstykh_CV_de.pdf",
+      "cvPage": "cv.html"
+    },
+    "paragraphs": [
+      "Ich bin hybrider Product Designer und Product-Management-Spezialist mit {yearsExp}+ Jahren Erfahrung in der Entwicklung digitaler Produkte, spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systeme. Aktuell leite ich bei QuantPi das Produktdesign und die Discovery für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit. Zuvor habe ich in der Zentrale der Sberbank eine Plattform konzipiert, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste.",
+      "Ich vereinfache komplexe Unternehmenssysteme und arbeite eng mit Kunden, Produktmanagern und Entwicklern zusammen, um Probleme zu schärfen, Prototypen zu testen und Produktinkremente anhand von Belegen zu validieren. Ich verantworte skalierbare Storybook-Design-Systeme, die mit React-Codebasen synchronisiert sind.",
+      "Ich denke wie ein Builder: Multi-Agenten-Orchestrierung, schnelles interaktives Prototyping und CI/CD-Workflows mit Tools wie Claude Code und Codex."
+    ],
+    "availability": {
+      "workAuthorization": "EU-Arbeitserlaubnis, wohnhaft in Deutschland · kein Visa-Sponsoring erforderlich",
+      "basedIn": "Saarbrücken, Deutschland · offen für Positionen in der gesamten EU"
+    }
+  },
+  "stats": [
+    {
+      "value": "20K+",
+      "label": "MAU auf skalierten Plattformen"
+    },
+    {
+      "value": 100,
+      "suffix": "+",
+      "label": "Präsentationen",
+      "sublabel": "für Führungskräfte und Kunden",
+      "animate": true
+    }
+  ],
+  "experience": [
+    {
+      "company": "QuantPi",
+      "role": "Lead Product Designer & Product Specialist (AI Governance)",
+      "period": "Sep 2022 – heute",
+      "location": "Saarbrücken, Deutschland",
+      "description": "Verantwortlich für UI/UX-Strategie und Umsetzung der Enterprise-Plattform von QuantPi für KI-Testing und KI-Governance; Vereinfachung komplexer Workflows rund um ML-Risiken und Compliance",
+      "highlights": [
+        "Gestaltung durchgängiger B2B-SaaS-Produkterlebnisse: komplexe Daten und agentische Abläufe werden zu intuitiven Wireframes, Interfaces und interaktiven Prototypen",
+        "Aufbau und Pflege von zwei umfangreichen Design-Systemen in Storybook als einheitliche Grundlage für Design und Frontend-Entwicklung",
+        "Einsatz KI-gestützter CLI-Tools wie Claude Code und Codex, um Storybook-Komponenten zu entwickeln und daraus funktionsfähige High-Fidelity-Prototypen zu bauen",
+        "Enge Zusammenarbeit mit Engineering- und Produktteams, um Produktanforderungen in skalierbare, produktionsreife Lösungen zu übersetzen",
+        "Konzeption und Umsetzung der Unternehmenswebsite in Webflow, inklusive Struktur, visuellem Design und Interaktionen",
+        "Erstellung von Vertriebs-, Investoren- und Produktpräsentationen für technische und nicht-technische Zielgruppen",
+        "Mentoring von Junior-Designern und Design-Studierenden zur Förderung ihrer fachlichen Entwicklung und Eigenverantwortung",
+        "Als Top Performer (Mitarbeiter des Quartals) für Produktklarheit und teamübergreifende Umsetzung ausgezeichnet"
+      ]
+    },
+    {
+      "company": "Sberbank (Zentraler Finanzbereich, Zentrale)",
+      "role": "Lead Product & UX Designer (Zentrale Finanzplattform)",
+      "period": "Jun 2018 – Aug 2022",
+      "location": "Moskau",
+      "description": "Leitung von UX-Architektur, Nutzerforschung und Product Discovery für eine eigenentwickelte Enterprise-Plattform, die veraltete SAP-Fiori-Workflows im zentralen Finanzbereich der Sberbank ablöste.",
+      "highlights": [
+        "Vereinfachung datenintensiver Planungstabellen, mehrstufiger Freigabehierarchien und Forecasting-Werkzeuge; Rollout über 10+ interdisziplinäre Engineering-Squads ohne Betriebsunterbrechung.",
+        "Moderation von Design Reviews, Usability-Tests mit Finanzanalysten und Führungskräften sowie Mentoring von Junior- und Mid-Level-Designern über mehrere Produktstränge.",
+        "Wiederholt als Mitarbeiter des Quartals bzw. Monats ausgezeichnet für messbar kürzere Bearbeitungszeiten und weniger Nutzerfehler."
+      ]
+    },
+    {
+      "company": "Sberbank (ERP-Kompetenzzentrum)",
+      "role": "UI/UX Designer (ERP-Kompetenzzentrum)",
+      "period": "Jun 2016 – Jun 2018",
+      "location": "Jekaterinburg",
+      "description": "Leitung partizipativer Design-Workshops und UX-Modernisierung während einer groß angelegten SAP-ERP-Einführung und weiterer Rollouts von Unternehmenssoftware.",
+      "highlights": [
+        "Aufbau wiederverwendbarer Komponentenbibliotheken, Interaktionsrichtlinien und Dokumentation als Brücke zwischen Business-Analysten und Softwareentwicklern."
+      ]
+    },
+    {
+      "company": "Sberbank",
+      "role": "Lead Economist & Analyst für Finanzplanung",
+      "period": "Jan 2011 – Jun 2016",
+      "location": "Jekaterinburg",
+      "description": "Steuerung von Unternehmensfinanzplanung, Forecasting-Modellen und Prozessoptimierung; dabei tiefes Fachwissen zu Planungszyklen, KPIs und datenbasierten Entscheidungsprozessen aufgebaut.",
+      "highlights": [
+        "Konzeption und Automatisierung von Reporting-Pipelines für volumenstarke operative Prozesse; Durchlaufzeiten um über 40 % verkürzt (Auszeichnung als Top Performer)."
+      ]
+    }
+  ],
+  "skills": {
+    "ai": [
+      "Human-in-the-Loop-Kontrolle",
+      "Erklärbare KI (XAI)",
+      "Vertrauenskalibrierung",
+      "Konfidenz-Scoring",
+      "Audit-Trails",
+      "Eskalationsdesign",
+      "Multi-Agenten-Orchestrierung"
+    ],
+    "product": [
+      "End-to-End Discovery & Delivery",
+      "Kundenforschung",
+      "Hypothesentests",
+      "Informationsarchitektur",
+      "Enterprise-Planungs- & ERP-Workflows",
+      "Design-Moderation"
+    ],
+    "systems": [
+      "Figma",
+      "Storybook",
+      "Design Tokens",
+      "Barrierefreiheit (WCAG)",
+      "React",
+      "TypeScript",
+      "Schnelles KI-Prototyping",
+      "Git / CI/CD Workflows",
+      "Jira/Confluence"
+    ]
+  },
+  "projects": [
+    {
+      "id": "noverdo",
+      "name": "Noverdo",
+      "company": "Eigenes Produkt",
+      "period": "2026 - heute",
+      "status": "Start Jan. 2027",
+      "description": "Eine Planungs-App, die Lebensziele bis zur einen Aufgabe von heute herunterbricht. Ich verantworte sie komplett: Discovery, Planungsarchitektur, KI-Aufräumen mit Human-in-the-Loop, ein Storybook-Design-System und die Auslieferung für Web, iOS und Android.",
+      "tags": [
+        "Agentic UX",
+        "Planungsworkflows",
+        "Design-System",
+        "Product Discovery"
+      ],
+      "achievements": [
+        "Planungskaskade von Lebenszielen bis heute",
+        "Human-in-the-Loop-KI: Einwilligung, Diff-Review, Rückgängig",
+        "86 Komponenten im Storybook-Design-System",
+        "Web, iOS und Android aus einer Codebasis"
+      ],
+      "icon": "projects/noverdo.png",
+      "link": "noverdo.html",
+      "site": {
+        "url": "https://noverdo.com/",
+        "label": "noverdo.com"
+      }
+    },
+    {
+      "id": "umlaut",
+      "name": "Umlaut",
+      "company": "Eigenes Produkt",
+      "period": "2026 - heute",
+      "status": "Start Feb. 2027",
+      "description": "Eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, Karteikarten mit Spaced Repetition und 16-Wochen-Plan. Eine praktische Studie zu erklärbarer KI: Begründungen statt Urteile, geschützte manuelle Änderungen, Rate Limits und Graceful Failure.",
+      "tags": [
+        "Erklärbare KI",
+        "AI-Native UX",
+        "Product Discovery",
+        "Firebase"
+      ],
+      "achievements": [
+        "Erklärbarer KI-Coach mit Rückfragen",
+        "Regeln, was KI ändern darf und was beim Menschen bleibt",
+        "Umgang mit Kontingenten und Graceful Degradation",
+        "16-Wochen-Plan, Spaced Repetition, 6 UI-Sprachen"
+      ],
+      "icon": "projects/umlaut.png",
+      "link": "umlaut.html"
+    },
+    {
+      "id": "quantpi",
+      "name": "QuantPi-Plattform",
+      "company": "QuantPi",
+      "period": "2024 - heute",
+      "status": "Unter NDA",
+      "description": "Durchgängiges UX/UI für ein KI-Testsystem, das von 5+ Enterprise-Kunden genutzt wird. Aufbau von 10+ KI-Evaluationsmodulen und Modell-Pipelines in 3 Kernservices.",
+      "tags": [
+        "KI/ML",
+        "Datenvisualisierung",
+        "Design-System",
+        "Enterprise"
+      ],
+      "achievements": [
+        "10+ Module zur KI-Evaluation",
+        "3 zentrale KI-Pipelines vereinheitlicht",
+        "5+ Enterprise-Kunden betreut",
+        "Durchgängige Plattformverantwortung"
+      ],
+      "icon": "projects/quantpi.svg",
+      "site": {
+        "url": "https://quantpi.com",
+        "label": "quantpi.com"
+      },
+      "clients": [
+        "NVIDIA",
+        "TÜV SÜD",
+        "Deutsche Telekom",
+        "StepStone",
+        "10+ weitere"
+      ]
+    },
+    {
+      "id": "sc_platform",
+      "name": "AI Hub",
+      "company": "QuantPi",
+      "period": "2023",
+      "status": "Unter NDA",
+      "description": "Design einer Enterprise-Plattform für KI-Governance zur Bewertung von LLM-Systemen anhand regulatorischer Vorgaben und Vertrauens-Frameworks. Entwurf von Trust-Profilen, Risikomatrizen und automatisierten Bewertungsworkflows.",
+      "tags": [
+        "Enterprise",
+        "React",
+        "Material Design"
+      ],
+      "achievements": [
+        "50+ Compliance-Checks automatisiert",
+        "Workflows zur Risikobewertung vereinfacht",
+        "KI-Governance über mehrere Frameworks",
+        "Automatisierte Vertrauensbewertung"
+      ],
+      "icon": "projects/quantpi.svg",
+      "site": {
+        "url": "https://quantpi.com",
+        "label": "quantpi.com"
+      }
+    },
+    {
+      "id": "costplatform",
+      "name": "CostPlatform",
+      "company": "Sberbank",
+      "period": "2019 - 2022",
+      "status": "Live",
+      "description": "Ablösung von SAP Fiori für 20.000+ interne Nutzer durch die Zusammenführung von 100+ fragmentierten Services in ein skalierbares Produkt. Als alleiniger Designer von der Discovery bis zum Release in 6 Monaten.",
+      "tags": [
+        "FinTech",
+        "B2E",
+        "SAP-Ablösung",
+        "IA"
+      ],
+      "metrics": {
+        "beforeNPS": 54,
+        "targetNPS": 80,
+        "mau": "20.000+",
+        "dau": "2K",
+        "feedbackMessages": "2000+",
+        "pilotUsers": 267,
+        "timeline": "6 Monate"
+      },
+      "link": "sc_platform.html",
+      "achievements": [
+        "20.000+ aktive Nutzer vereint",
+        "100+ Services konsolidiert",
+        "80 % Effizienz bei der Aufgabenerledigung",
+        "6 Monate vom Konzept bis zum Launch"
+      ],
+      "icon": "projects/costplatform.svg"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Studium der Wirtschaftsinformatik (Informatik in der Wirtschaft)",
+      "school": "Humanitäre Universität, Jekaterinburg",
+      "period": "2004 - 2009"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Zertifikat Frontend-Entwicklung, Yandex Practicum",
+      "year": "2021"
+    },
+    {
+      "name": "C++-Programmierkurs, Staatliche Technische Universität Moskau (Bauman)",
+      "year": "2020"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Englisch",
+      "level": "Fließend",
+      "detail": ""
+    },
+    {
+      "name": "Deutsch",
+      "level": "B1",
+      "detail": ""
+    },
+    {
+      "name": "Russisch",
+      "level": "Muttersprache",
+      "detail": ""
+    }
+  ],
+  "chartData": [
+    {
+      "label": "Vorher",
+      "value": 4.2,
+      "color": "var(--bar-before, #93c5fd)"
+    },
+    {
+      "label": "Nachher",
+      "value": 1.1,
+      "color": "var(--bar-after, #2563eb)"
+    }
+  ]
+}

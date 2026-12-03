@@ -36,6 +36,35 @@
     <meta name="twitter:description"
         content="Full CV: work history at QuantPi and Sberbank, design systems and AI governance work, skills, education and EU work authorization.">
     <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <link rel="alternate" hreflang="en" href="https://andreiddls.github.io/about-me/cv.html">
+    <link rel="alternate" hreflang="de" href="https://andreiddls.github.io/about-me/cv.de.html">
+    <link rel="alternate" hreflang="x-default" href="https://andreiddls.github.io/about-me/cv.html">
+    <style>
+        /* inline, so the opt-in is known as soon as the next page starts to parse */
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
+    </style>
+    <script>
+        (function () {
+            var state = null;
+            try {
+                state = JSON.parse(sessionStorage.getItem('langSwitch'));
+                sessionStorage.removeItem('langSwitch');
+            } catch (e) {}
+            if (state && state.path !== location.pathname) state = null;
+            window.langSwitchState = state;
+            if (state) document.documentElement.classList.add('lang-switched');
+            // Browsers without cross-document view transitions get a plain fade-in.
+            if (state && !('onpagereveal' in window)) document.documentElement.classList.add('lang-fade');
+            // Only language switches cross-fade; every other navigation stays instant.
+            window.addEventListener('pagereveal', function (e) {
+                if (!state && e.viewTransition) e.viewTransition.skipTransition();
+            });
+        })();
+    </script>
+                <!-- /PRERENDER_ALTERNATES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -47,7 +76,7 @@
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-03",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -108,23 +137,24 @@
             "@type": "Country",
             "name": "Germany"
           },
-          "skills": "Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration, End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation, Figma, Storybook, Design Tokens, React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence"
+          "skills": "Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration, End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation, Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence"
         },
         "hasCredential": [
           {
             "@type": "EducationalOccupationalCredential",
             "name": "Frontend Developer Certification, Yandex Practicum",
             "dateCreated": "2021"
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "C++ Programming Course, Bauman Moscow State Technical University",
+            "dateCreated": "2020"
           }
         ],
         "alumniOf": [
           {
             "@type": "EducationalOrganization",
             "name": "University of Humanities, Yekaterinburg"
-          },
-          {
-            "@type": "EducationalOrganization",
-            "name": "Ural College of Economics and Management"
           }
         ],
         "worksFor": {
@@ -140,6 +170,27 @@
 
 <body>
     <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+            <nav class="lang-switch" aria-label="Language"><a href="cv.html" lang="en" hreflang="en" aria-current="true">EN</a><a href="cv.de.html" lang="de" hreflang="de">DE</a></nav>
+                <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
         <main class="cv-layout">
             <!-- PRERENDER_CV -->
             <article class="bento-tile">
@@ -174,11 +225,15 @@
                             </header>
                             <p class="cv-job-company">QuantPi · Saarbrücken, Germany</p>
                             <ul class="cv-bullets">
-                                <li>Lead end-to-end discovery, UX strategy, and functional delivery for an enterprise AI testing and governance platform, translating complex ML evaluation, compliance, and risk metrics into intuitive workflows.</li>
-                                <li>Architect core agentic and AI-native UX patterns: human-in-the-loop oversight, model explainability, confidence scoring, trust calibration, audit trails, and graceful failure/escalation flows.</li>
-                                <li>Partner continuously with enterprise customers, product managers, and ML engineers to frame problems, test interactive prototypes, and validate product increments with qualitative and quantitative evidence.</li>
-                                <li>Own and govern scalable Figma and Storybook design systems synchronized with React codebases, utilizing AI agent orchestration, CLI workflows, and automated CI/CD pipelines to accelerate prototyping.</li>
-                                <li>Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team execution.</li>
+                                <li>Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows</li>
+                                <li>Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes</li>
+                                <li>Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development</li>
+                                <li>Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes</li>
+                                <li>Work closely with engineers and product teams to translate product requirements into scalable, production-ready solutions</li>
+                                <li>Designed and built the company website in Webflow, including its structure, visual design, and interactions</li>
+                                <li>Create sales, investor, and product presentations for both technical and non-technical audiences</li>
+                                <li>Mentor junior designers and design students, supporting their professional development and ownership</li>
+                                <li>Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team delivery</li>
                             </ul>
                         </article>
                         <article class="cv-job">
@@ -257,7 +312,7 @@
                             </div>
                             <div class="cv-skill-group">
                                 <h3>Design Systems &amp; Engineering Fluency</h3>
-                                <p>Figma, Storybook, Design Tokens, React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence</p>
+                                <p>Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence</p>
                             </div>
                         </div>
                     </section>
@@ -266,12 +321,8 @@
                         <h2 id="cv-education-title">Education</h2>
                         <ul class="cv-edu-list">
                             <li class="cv-edu-item">
-                                <span class="cv-edu-degree">Degree in Computer Science (C++ Programming)</span>
-                                <span class="cv-edu-meta">University of Humanities, Yekaterinburg · 2020</span>
-                            </li>
-                            <li class="cv-edu-item">
-                                <span class="cv-edu-degree">Specialist Degree in Applied Informatics in Economics (Wirtschaftsinformatik)</span>
-                                <span class="cv-edu-meta">Ural College of Economics and Management · 2009</span>
+                                <span class="cv-edu-degree">Degree in Computer Science in Economics (Wirtschaftsinformatik)</span>
+                                <span class="cv-edu-meta">University of Humanities, Yekaterinburg · 2004 - 2009</span>
                             </li>
                         </ul>
                         <h2 id="cv-certifications-title">Certifications</h2>
@@ -279,6 +330,10 @@
                             <li class="cv-edu-item">
                                 <span class="cv-edu-degree">Frontend Developer Certification, Yandex Practicum</span>
                                 <span class="cv-edu-meta">2021</span>
+                            </li>
+                            <li class="cv-edu-item">
+                                <span class="cv-edu-degree">C++ Programming Course, Bauman Moscow State Technical University</span>
+                                <span class="cv-edu-meta">2020</span>
                             </li>
                         </ul>
                     </section>
@@ -306,23 +361,40 @@
         </main>
     </div>
 
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
-        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
-        </svg>
-    </button>
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script>
+        (function () {
+            var blocks = document.querySelectorAll('[data-tile], .project-card, .exp-item, .step-tile, .cv-header, .cv-job, .cv-layout section');
+            document.querySelectorAll('.lang-switch a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    if (link.getAttribute('aria-current')) return e.preventDefault();
+                    var state = { path: link.pathname, index: -1, top: 0 };
+                    if (window.scrollY > 0) {
+                        for (var i = 0; i < blocks.length; i++) {
+                            var rect = blocks[i].getBoundingClientRect();
+                            if (rect.bottom > 80) { state.index = i; state.top = rect.top; break; }
+                        }
+                    }
+                    try { sessionStorage.setItem('langSwitch', JSON.stringify(state)); } catch (err) {}
+                });
+            });
 
+            var saved = window.langSwitchState;
+            if (!saved || !blocks[saved.index]) return;
+            var touched = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+                window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+            });
+            function restore() {
+                if (touched) return;
+                window.scrollBy({ top: blocks[saved.index].getBoundingClientRect().top - saved.top, behavior: 'instant' });
+            }
+            restore();
+            // images above the block may still change its offset
+            window.addEventListener('load', restore);
+        })();
+    </script>
+                <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
     <script type="module" src="/js/main.js"></script>
 </body>
 

@@ -30,6 +30,8 @@
     <meta name="twitter:title" content="Cost Platform Case Study | Andrei Tolstykh">
     <meta name="twitter:description" content="Replacing SAP Fiori with a custom ReactJS platform for 20,000+ bank employees, told step by step from problem to outcome.">
     <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <!-- /PRERENDER_ALTERNATES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -144,6 +146,26 @@
 </head>
 <body>
     <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                    <circle cx="12" cy="12" r="5" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+        <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
         <main class="bento-layout">
 
             <!-- LEFT COLUMN (70%) -->
@@ -184,24 +206,8 @@
         </main>
     </div>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
-            <circle cx="12" cy="12" r="5" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
-            <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
-        </svg>
-        <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
-        </svg>
-    </button>
-
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
     <script type="module" src="/js/main.js"></script>
     <script type="module">
         import scPlatformData from './data/sc-platform-data.json';

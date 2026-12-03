@@ -1,0 +1,280 @@
+{
+  "meta": {
+    "title": "Fallstudie Cost Platform | Andrei Tolstykh",
+    "description": "Wie ich SAP Fiori durch eine eigene ReactJS-Plattform für 20.000+ Bankmitarbeitende ersetzt habe: datenbasierte UX-Forschung, Informationsarchitektur, Design-System und mobiler Rollout.",
+    "canonical": "https://andreiddls.github.io/about-me/sc_platform.de.html",
+    "headline": "Fallstudie Cost Platform",
+    "ogDescription": "Ablösung von SAP Fiori durch eine eigene ReactJS-Plattform für 20.000+ Bankmitarbeitende, Schritt für Schritt vom Problem zum Ergebnis."
+  },
+  "hero": {
+    "eyebrow": "2018 - 2022 · Sberbank Zentraler Finanzbereich · Ablösung von SAP Fiori",
+    "title": "Cost Platform",
+    "description": "Wie ich UX-Architektur, Nutzerforschung und Product Discovery für eine eigene ReactJS-Plattform geleitet habe, die veraltete SAP-Fiori-Workflows in zentralen Finanzprozessen für 20.000+ Bankmitarbeitende ablöste: Schritt für Schritt vom ursprünglichen Problem bis zu meiner Rolle in jeder Phase."
+  },
+  "steps": [
+    {
+      "id": "problem",
+      "number": "01",
+      "title": "Das Altsystem-Problem",
+      "dateRange": "2018-2020",
+      "paragraphs": [
+        "Die Bank legte <strong>SAP Fiori</strong> (ein rollenbasiertes Kachel-Launchpad) über das bestehende SAP-GUI-Backend, um ein jahrzehntealtes Transaktionssystem zu modernisieren. In der Praxis entstanden neue Probleme: Die Oberfläche war langsam und fror unter Last ein, sie ließ sich schwer anpassen, und weil die Kacheln direkt aus der SAP-Rolle erzeugt wurden, hatten Nutzer am Ende Dutzende irrelevanter Kacheln und keinen einfachen Weg, das Benötigte zu finden.",
+        "Hinzu kam, dass jede neue Funktion spezialisierte SAP-Berater und ein echtes Budget erforderte. Kleine Änderungen waren langsam und teuer.",
+        "Ich kannte das Problem von innen. Vor meinem Wechsel in den zentralen Finanzbereich arbeitete ich im ERP-Kompetenzzentrum der Bank, wo ich während einer großen SAP-ERP-Einführung partizipative Design-Workshops und die UX-Modernisierung leitete und wiederverwendbare Komponentenbibliotheken und Interaktionsrichtlinien als Brücke zwischen Business-Analysten und Entwicklern aufbaute."
+      ],
+      "beforeAfter": {
+        "beforeLabel": "Vorher: SAP Fiori",
+        "beforeImage": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__before.jpeg",
+        "afterLabel": "Nachher: Cost Platform (ReactJS)",
+        "afterImage": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__after.png"
+      }
+    },
+    {
+      "id": "ux-research",
+      "number": "02",
+      "title": "Datenbasierte UX-Forschung",
+      "role": "Meine Rolle: UX Researcher",
+      "paragraphs": [
+        "Alle sechs Monate führte ich eine unternehmensweite Voice-of-the-Customer-Befragung durch, um die Zufriedenheit mit internen Tools zu messen, von der Performance bis zur Verständlichkeit der Oberfläche. Eineinhalb Jahre nach dem Fiori-Rollout machte genau dieser wiederkehrende Prozess Fiori als Problem sichtbar: Die Werte waren in fast jeder gemessenen Dimension niedrig."
+      ],
+      "bullets": [
+        "SAP-Nutzungsprotokolle exportiert und nur aktive Nutzer behalten, gefiltert nach erfassten Stunden und ausgeführten Aktionen",
+        "Diese Gruppe nach Rolle und anschließend nach Modul segmentiert",
+        "Jedes Segment zur Befragung eingeladen und die Antworten nach Abteilung, Region, Rolle und Funktion gruppiert",
+        "Ergebnisse mit der Top-2-/Bottom-2-Box-Methode ausgewertet, um die größten Schmerzpunkte sichtbar zu machen",
+        "Einen Bericht veröffentlicht: Bewertungen auf einem Tab, wörtliche Nutzerkommentare auf dem zweiten"
+      ],
+      "paragraphsAfter": [
+        "Das Ergebnis speiste eine rollierende Roadmap: Prioritäten für die nächsten sechs Monate, dann für das Folgejahr, in jedem Zyklus aufs Neue."
+      ],
+      "images": [
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__nps.png",
+          "alt": "Verlauf der Top-2-/Bottom-2-Befragung"
+        }
+      ]
+    },
+    {
+      "id": "platform-decision",
+      "number": "03",
+      "title": "Die Entscheidung: eine eigene ReactJS-Plattform",
+      "paragraphs": [
+        "Statt Fiori weiter zu flicken, entschied die Führung, es durch eine eigene Shell auf Basis des ReactJS-Stacks zu ersetzen. Es war mein erstes Großprojekt mit einem kleinen cross-funktionalen Team: ein React-Entwickler, ein Backend-Entwickler, mehrere Analysten, ein Product Owner und ich als Designer."
+      ]
+    },
+    {
+      "id": "architecture",
+      "number": "04",
+      "title": "Informationsarchitektur",
+      "role": "Meine Rolle: Product Designer",
+      "paragraphs": [
+        "Meine Aufgabe war es, die Navigation mühelos und die Plattform leicht erweiterbar zu machen. Laut Anforderung ging es nur um Web, doch ich entwarf die Struktur so, dass sie einen späteren Schritt auf Mobilgeräte übersteht: <strong>Abteilung → Modul → Links zu den zugrunde liegenden Systemen</strong>, nach Funktion gruppiert und an einer festen Mittelspalte ausgerichtet, um die kognitive Last zu senken und den Fokus auf eine Aufgabe zu halten.",
+        "Vor dieser Plattform gab es neben Fiori mehr als ein Dutzend eng zugeschnittener interner Tools. Der Plan war ein zentraler Einstiegspunkt im Marktplatz-Stil für alle Finanzabteilungen: neue Produkte nativ in dieser Shell gebaut, ältere Tools nach und nach migriert. Die Startseite blieb beim Wesentlichen: Finanznachrichten, Kalender, Benachrichtigungen."
+      ],
+      "bullets": [
+        "Harte Vorgabe: Die Plattform durfte den beiden anderen großen internen Systemen der Bank (HR und Service Requests) nicht ähneln. Sie brauchte eine eigene visuelle Identität"
+      ],
+      "images": [
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__sc-platform-pic.svg",
+          "alt": "Informationsarchitektur der Plattform: Abteilungen, Module und verknüpfte Systeme",
+          "padding": true,
+          "background": "#fafafa"
+        }
+      ]
+    },
+    {
+      "id": "wireframing",
+      "number": "05",
+      "title": "Wireframing & Prototyping",
+      "paragraphs": [
+        "Die neue Struktur habe ich in Figma als Prototyp umgesetzt, mit Mustern, die sich anderswo in der Bank bewährt hatten: klare Layouts aus HR-Systemen, Kategorienavigation aus Support-Portalen und Kartenansichten, die Fiori-Nutzern vertraut waren.",
+        "Den Prototyp im hellen Theme testete ich mit einer Kontrollgruppe und verdichtete mit ihrem Feedback Informationsdichte und Abstände für kleinere Desktop-Bildschirme."
+      ],
+      "images": [
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__wireframe.png",
+          "alt": "Wireframe",
+          "gridPosition": "left"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__prototype.jpg",
+          "alt": "Prototyp",
+          "gridPosition": "right"
+        }
+      ]
+    },
+    {
+      "id": "workflows",
+      "number": "06",
+      "title": "Planungstabellen, Freigaben & Forecasting",
+      "role": "Meine Rolle: Lead Product & UX Designer",
+      "paragraphs": [
+        "Der zentrale Finanzbereich lebt in Planungszyklen. Die Plattform musste also die schwersten Workflows der Bank tragen, nicht nur die Navigation darum herum. Weil ich vor dem Wechsel ins Design fünf Jahre als Analyst für Finanzplanung gearbeitet hatte, konnte ich diese Abläufe aus Nutzersicht modellieren."
+      ],
+      "bullets": [
+        "<strong>Datenintensive Planungstabellen.</strong> Große editierbare Tabellen so vereinfacht, dass Analysten Zahlen erfassen, vergleichen und korrigieren konnten, ohne den Kontext zu verlieren.",
+        "<strong>Mehrstufige Freigabehierarchien.</strong> Sichtbar gemacht, wer was in welcher Reihenfolge freigeben muss und was einen Antrag blockiert.",
+        "<strong>Forecasting-Werkzeuge.</strong> Eingaben, Annahmen und Ergebnisse als ein lesbarer Ablauf statt verstreuter Berichte.",
+        "<strong>Konsistente Muster.</strong> Dieselben Tabellen-, Filter- und Statuskomponenten in allen Modulen, sodass jeder neue Service wie die übrigen aussah und funktionierte."
+      ]
+    },
+    {
+      "id": "design-system",
+      "number": "07",
+      "title": "Design-System & Raster",
+      "paragraphs": [
+        "Als alleiniger Designer im Projekt habe ich ein Design-System (Raster, Komponenten, Farb-Tokens) aufgebaut, damit das Entwicklungsteam neue Services ausliefern konnte, ohne jedes Mal auf das Design zu warten.",
+        "Barrierefreiheit hatte Priorität: Aus der Markenfarbe leitete ich drei adaptive Abstufungen ab, um den Kontrast innerhalb der WCAG-Richtlinien zu halten, und CSS-Linting sorgte dafür, dass die Umsetzung zu den Design-Dateien passte. Sechs Monate nach dem Kick-off gingen die ersten Produkte auf der Plattform live."
+      ],
+      "gridTitle": "Rastervarianten",
+      "gridMain": {
+        "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__cp-main-grid.png",
+        "alt": "Haupt-Rastersystem"
+      },
+      "gridItems": [
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_left-menu.png",
+          "alt": "Raster mit linkem Menü"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_calendar.png",
+          "alt": "Kalender-Raster"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_counter.png",
+          "alt": "Zähler-Raster"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_favorites.png",
+          "alt": "Favoriten-Raster"
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "number": "08",
+      "title": "Skalierung auf Mobilgeräte",
+      "paragraphs": [
+        "Das Desktop-Web-Release erschien 2021, da die Kernservices in der internen Domäne lagen, doch das blockbasierte Layout ließ sich ohne Redesign erweitern. In den folgenden Etappen kamen weitere Abteilungen und Services hinzu, mehrere alte Einzeltools wurden zugunsten der Plattform abgeschaltet, und native Mobile Apps folgten derselben Informationsarchitektur im hellen und dunklen Theme."
+      ],
+      "images": [
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mobile_light.png",
+          "alt": "Mobile App im hellen Theme"
+        },
+        {
+          "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mobile_dark.png",
+          "alt": "Mobile App im dunklen Theme",
+          "background": "#111"
+        }
+      ]
+    },
+    {
+      "id": "collaboration",
+      "number": "09",
+      "title": "Testing, Design Reviews & Mentoring",
+      "role": "Meine Rolle: Design Lead",
+      "paragraphs": [
+        "Eine Plattform in einem zentralen Finanzbereich zu skalieren, hat ebenso viel mit Menschen wie mit Bildschirmen zu tun. Neben meiner eigenen Designarbeit habe ich den Prozess drumherum gesteuert:"
+      ],
+      "bullets": [
+        "Usability-Tests mit Finanzanalysten und Führungskräften durchgeführt und die Erkenntnisse ins nächste Release eingebracht.",
+        "Design Reviews mit Product Ownern, Analysten und Engineering-Squads moderiert.",
+        "Junior- und Mid-Level-Designer über mehrere Produktstränge hinweg als Mentor begleitet.",
+        "Regel „keine Betriebsunterbrechung“ eingehalten: Änderungen wurden schrittweise neben den bereits genutzten Systemen ausgeliefert."
+      ]
+    },
+    {
+      "id": "final-result",
+      "number": "10",
+      "title": "Ergebnis & Wirkung",
+      "paragraphs": [
+        "Die Plattform ging innerhalb von sechs Monaten nach dem Kick-off in Produktion. Der nächste Voice-of-the-Customer-Zyklus nach dem Launch zeigte eine Zufriedenheit deutlich über dem Ausgangswert, begleitet von einer starken Nutzung in der gesamten Bank.",
+        "Die Nutzung skalierte über mehr als zehn interdisziplinäre Engineering-Squads, ohne die darauf laufenden Finanzprozesse zu unterbrechen. Die Arbeit wurde über mehrere Bewertungszyklen hinweg mit Auszeichnungen als Mitarbeiter des Quartals und des Monats gewürdigt, für messbar kürzere Bearbeitungszeiten und weniger Nutzerfehler."
+      ],
+      "metrics": [
+        {
+          "value": "80 %",
+          "label": "Effizienz der Workflows",
+          "color": "blue",
+          "chartId": "final-score-nps"
+        },
+        {
+          "value": "20.000+",
+          "label": "Monatlich aktive Nutzer",
+          "color": "green",
+          "chartId": "final-score-mau"
+        }
+      ],
+      "mockupImage": {
+        "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mockup_pic.png",
+        "alt": "Finales Mockup"
+      }
+    }
+  ],
+  "projectInfo": {
+    "role": {
+      "label": "Rolle",
+      "value": "Lead Product & UX Designer (Zentrale Finanzplattform)"
+    },
+    "timeline": {
+      "label": "Zeitraum",
+      "value": "Jun 2018 - Aug 2022 (6 Monate Aufbau 2020-2021, laufender Rollout)"
+    },
+    "team": {
+      "label": "Team",
+      "value": "1 PO, 1 React-Entwickler, Backend, mehrere Analysten"
+    },
+    "stack": {
+      "label": "Stack & Tools",
+      "items": [
+        "Figma",
+        "ReactJS",
+        "Material Design"
+      ]
+    },
+    "icon": "projects/costplatform.svg",
+    "name": "Cost Platform"
+  },
+  "keyAchievements": [
+    "UX-Architektur, Forschung und Discovery für die Plattform geleitet, die veraltete SAP-Fiori-Workflows im zentralen Finanzbereich der Sberbank ablöste.",
+    "100+ Altservices in einer Plattform konsolidiert und SAP Fiori für 20.000+ Nutzer ersetzt.",
+    "Eine IA nach dem Muster Abteilung → Modul entworfen, die ohne Redesign vom Web auf native Mobile Apps skalierte.",
+    "UI-Kit und Design-System als alleiniger Designer des Projekts von Grund auf aufgebaut.",
+    "Auszeichnungen als Mitarbeiter des Quartals und Monats für kürzere Bearbeitungszeiten und weniger Nutzerfehler.",
+    "Nutzung über 10+ Engineering-Squads skaliert, ohne Betriebsunterbrechung."
+  ],
+  "finalScoreCharts": {
+    "nps": {
+      "data": [
+        {
+          "label": "2019",
+          "value": 37
+        },
+        {
+          "label": "2021",
+          "value": 78
+        }
+      ],
+      "fromColor": "#3b82f6",
+      "toColor": "rgba(255, 255, 255, 0.1)",
+      "textColor": "#3b82f6"
+    },
+    "mau": {
+      "data": [
+        {
+          "label": "2019",
+          "value": 45
+        },
+        {
+          "label": "2021",
+          "value": 79
+        }
+      ],
+      "fromColor": "#22c55e",
+      "toColor": "rgba(255, 255, 255, 0.1)",
+      "textColor": "#22c55e"
+    }
+  }
+}

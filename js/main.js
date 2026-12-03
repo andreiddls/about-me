@@ -1,5 +1,23 @@
 import { cvData } from './data.js';
 
+const STRINGS = {
+    en: {
+        showDetails: 'Show details',
+        hideDetails: 'Hide details',
+        viewProject: 'View Project Details',
+        highlights: 'Key Highlights',
+        metrics: { beforeNPS: 'NPS Before', targetNPS: 'NPS Target', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback Messages', pilotUsers: 'Pilot Users', timeline: 'Timeline' },
+    },
+    de: {
+        showDetails: 'Details anzeigen',
+        hideDetails: 'Details ausblenden',
+        viewProject: 'Projektdetails ansehen',
+        highlights: 'Highlights',
+        metrics: { beforeNPS: 'NPS vorher', targetNPS: 'NPS-Ziel', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback-Nachrichten', pilotUsers: 'Pilotnutzer', timeline: 'Zeitraum' },
+    },
+};
+const t = STRINGS[document.documentElement.lang] || STRINGS.en;
+
 document.addEventListener('DOMContentLoaded', () => {
     initDynamicYears();
     initTileInteractions();
@@ -79,7 +97,7 @@ function initProjectExpands() {
             btn.setAttribute('aria-expanded', isExpanded);
             const textSpan = btn.querySelector('.expand-btn-text');
             if (textSpan) {
-                textSpan.textContent = isExpanded ? 'Hide details' : 'Show details';
+                textSpan.textContent = isExpanded ? t.hideDetails : t.showDetails;
             }
         });
     });
@@ -156,7 +174,7 @@ function openProjectModal(project) {
     const linkHtml = project.link ? `
         <div style="margin-top: var(--space-6); text-align: center;">
             <a href="${escapeHtml(project.link)}" target="_blank" rel="noopener" class="btn-primary" style="display: inline-flex;">
-                View Project Details
+                ${t.viewProject}
                 <svg style="margin-left: var(--space-2); width: 1rem; height: 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M7 17L17 7M17 7H7M17 7V17"/>
                 </svg>
@@ -173,7 +191,7 @@ function openProjectModal(project) {
         </div>
         <p>${escapeHtml(project.description)}</p>
         ${project.highlights ? `
-            <h3>Key Highlights</h3>
+            <h3>${t.highlights}</h3>
             <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: var(--space-5);">
                 ${project.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
             </ul>
@@ -188,16 +206,7 @@ function openProjectModal(project) {
 }
 
 function formatMetricLabel(key) {
-    const labels = {
-        beforeNPS: 'NPS Before',
-        targetNPS: 'NPS Target',
-        mau: 'MAU',
-        dau: 'DAU',
-        feedbackMessages: 'Feedback Messages',
-        pilotUsers: 'Pilot Users',
-        timeline: 'Timeline'
-    };
-    return labels[key] || key.replace(/([A-Z])/g, ' $1').trim();
+    return t.metrics[key] || key.replace(/([A-Z])/g, ' $1').trim();
 }
 
 function initThemeToggle() {

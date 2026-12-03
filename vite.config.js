@@ -21,23 +21,11 @@ function prerenderPlugin() {
     },
     configureServer(server) {
       runPrerender();
-      server.watcher.add(path.join(__dirname, 'data/cv-data.json'));
-      server.watcher.add(path.join(__dirname, 'index.template.html'));
-      server.watcher.add(path.join(__dirname, 'data/sc-platform-data.json'));
-      server.watcher.add(path.join(__dirname, 'sc_platform.template.html'));
-      server.watcher.add(path.join(__dirname, 'data/noverdo-data.json'));
-      server.watcher.add(path.join(__dirname, 'data/umlaut-data.json'));
-      server.watcher.add(path.join(__dirname, 'scripts/prerender.js'));
+      for (const target of ['data', 'index.template.html', 'cv.template.html', 'sc_platform.template.html', 'scripts']) {
+        server.watcher.add(path.join(__dirname, target));
+      }
       server.watcher.on('change', (file) => {
-        if (
-          file.endsWith('cv-data.json') ||
-          file.endsWith('index.template.html') ||
-          file.endsWith('sc-platform-data.json') ||
-          file.endsWith('noverdo-data.json') ||
-          file.endsWith('umlaut-data.json') ||
-          file.endsWith('sc_platform.template.html') ||
-          file.endsWith('prerender.js')
-        ) {
+        if (/[\\/](data[\\/].*\.json|[^\\/]+\.template\.html|scripts[\\/](prerender|i18n)\.js)$/.test(file)) {
           runPrerender();
         }
       });
@@ -56,6 +44,11 @@ export default defineConfig({
         sc_platform: 'sc_platform.html',
         noverdo: 'noverdo.html',
         umlaut: 'umlaut.html',
+        main_de: 'index.de.html',
+        cv_de: 'cv.de.html',
+        sc_platform_de: 'sc_platform.de.html',
+        noverdo_de: 'noverdo.de.html',
+        umlaut_de: 'umlaut.de.html',
       },
     },
   },

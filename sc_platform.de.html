@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Dark is the default theme; only an explicit choice of light is remembered.
+        // Applied here, before first paint, so a stored choice never flashes.
+        (function () {
+            // Mobile browsers restore the last scroll offset when the tab is reopened,
+            // which drops you mid-tile instead of at the top of the page.
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            var theme = 'theme-dark';
+            try {
+                if (localStorage.getItem('theme') === 'theme-light') theme = 'theme-light';
+            } catch (e) {}
+            document.documentElement.classList.add(theme);
+        })();
+    </script>
+    <title>Fallstudie Cost Platform | Andrei Tolstykh</title>
+    <meta name="description" content="Wie ich SAP Fiori durch eine eigene ReactJS-Plattform für 20.000+ Bankmitarbeitende ersetzt habe: datenbasierte UX-Forschung, Informationsarchitektur, Design-System und mobiler Rollout.">
+    <link rel="canonical" href="https://andreiddls.github.io/about-me/sc_platform.de.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fallstudie Cost Platform | Andrei Tolstykh">
+    <meta property="og:description" content="Ablösung von SAP Fiori durch eine eigene ReactJS-Plattform für 20.000+ Bankmitarbeitende, Schritt für Schritt vom Problem zum Ergebnis.">
+    <meta property="og:url" content="https://andreiddls.github.io/about-me/sc_platform.de.html">
+    <meta property="og:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Fallstudie Cost Platform | Andrei Tolstykh">
+    <meta name="twitter:description" content="Ablösung von SAP Fiori durch eine eigene ReactJS-Plattform für 20.000+ Bankmitarbeitende, Schritt für Schritt vom Problem zum Ergebnis.">
+    <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <link rel="alternate" hreflang="en" href="https://andreiddls.github.io/about-me/sc_platform.html">
+    <link rel="alternate" hreflang="de" href="https://andreiddls.github.io/about-me/sc_platform.de.html">
+    <link rel="alternate" hreflang="x-default" href="https://andreiddls.github.io/about-me/sc_platform.html">
+    <style>
+        /* inline, so the opt-in is known as soon as the next page starts to parse */
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
+    </style>
+    <script>
+        (function () {
+            var state = null;
+            try {
+                state = JSON.parse(sessionStorage.getItem('langSwitch'));
+                sessionStorage.removeItem('langSwitch');
+            } catch (e) {}
+            if (state && state.path !== location.pathname) state = null;
+            window.langSwitchState = state;
+            if (state) document.documentElement.classList.add('lang-switched');
+            // Browsers without cross-document view transitions get a plain fade-in.
+            if (state && !('onpagereveal' in window)) document.documentElement.classList.add('lang-fade');
+            // Only language switches cross-fade; every other navigation stays instant.
+            window.addEventListener('pagereveal', function (e) {
+                if (!state && e.viewTransition) e.viewTransition.skipTransition();
+            });
+        })();
+    </script>
+                <!-- /PRERENDER_ALTERNATES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt for AI Agents">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Fallstudie Cost Platform",
+      "name": "Fallstudie Cost Platform",
+      "description": "Ablösung von SAP Fiori durch eine eigene ReactJS-Plattform für 20.000+ Bankmitarbeitende, Schritt für Schritt vom Problem zum Ergebnis.",
+      "url": "https://andreiddls.github.io/about-me/sc_platform.de.html",
+      "mainEntityOfPage": "https://andreiddls.github.io/about-me/sc_platform.de.html",
+      "image": "https://andreiddls.github.io/about-me/avatar-2026.png",
+      "about": ,,
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Andrei Tolstykh Portfolio",
+        "url": "https://andreiddls.github.io/about-me/index.de.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Andrei Tolstykh",
+        "jobTitle": "Senior Product Designer & Product Management Specialist",
+        "url": "https://andreiddls.github.io/about-me/index.de.html",
+        "sameAs": [
+          "https://linkedin.com/in/tolstykhaa",
+          "https://github.com/andreiddls"
+        ]
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://andreiddls.github.io/about-me/index.de.html" },
+          { "@type": "ListItem", "position": 2, "name": "Fallstudie Cost Platform", "item": "https://andreiddls.github.io/about-me/sc_platform.de.html" }
+        ]
+      }
+    }
+    </script>
+    <style>
+        .case-study-hero { margin-bottom: var(--space-6); }
+        .case-study-hero .hero-eyebrow { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: var(--space-2); }
+        .case-study-hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: var(--space-2); color: var(--text-primary); line-height: 1.2; }
+        .case-study-hero p { font-size: 1rem; color: var(--text-secondary); line-height: 1.6; }
+
+        .case-steps { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+
+        .step-header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
+        .step-number { flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: var(--accent-blue-light); color: var(--accent-blue); font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; }
+        .step-heading { min-width: 0; }
+        .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
+        .step-date, .step-role { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; }
+        .step-date { color: var(--text-tertiary); background: var(--bg-inset); }
+        .step-role { color: var(--accent-blue); background: var(--accent-blue-light); }
+
+        .cs-bullets { margin: 0 0 var(--space-4); padding-left: 1.1rem; }
+        .cs-bullets li { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-2); }
+
+        .cs-image-container {
+            width: 100%; height: 100%; border-radius: var(--radius-md); overflow: hidden;
+            margin-top: var(--space-4);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            background: var(--bg-tile);
+        }
+        .cs-image-container img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+
+        .cs-bare-image { display: block; width: 100%; height: auto; margin-top: var(--space-4); }
+
+        .cs-mobile-shot { height: 340px; display: flex; align-items: center; justify-content: center; }
+        .cs-mobile-shot img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+        @media (max-width: 640px) { .cs-mobile-shot { height: 280px; } }
+
+        .cs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+        .cs-grid-2 > div { display: flex; flex-direction: column; }
+        .cs-grid-2 .cs-image-container { flex: 1; margin-top: var(--space-3); }
+        @media (max-width: 640px) { .cs-grid-2 { grid-template-columns: 1fr; } }
+
+        .cs-section-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0; color: var(--text-primary); }
+        .cs-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-4); }
+        .cs-text strong { font-weight: 700; color: var(--text-primary); background: var(--accent-blue-light); border-radius: 4px; padding: 0.05em 0.35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+        .col-right { position: sticky; top: var(--space-6); height: fit-content; }
+
+        .btn-back { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-weight: 600; text-decoration: none; padding: var(--space-2) 0; transition: color var(--transition-fast); margin-bottom: var(--space-4); }
+        .btn-back:hover { color: var(--accent-blue); }
+        .btn-back svg { width: 1.2rem; height: 1.2rem; }
+
+        /* Mobile: keep "Zurück zum Portfolio" pinned while scrolling the whole page */
+        @media (max-width: 767px) {
+            .col-left:has(> .btn-back) { display: contents; }
+            .btn-back {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+                display: flex;
+                margin: 0 calc(var(--space-4) * -1);
+                padding: var(--space-3) var(--space-4);
+                background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+                -webkit-backdrop-filter: blur(12px);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--glass-border);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .step-number { width: 1.875rem; height: 1.875rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                    <circle cx="12" cy="12" r="5" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+            <nav class="lang-switch" aria-label="Sprache"><a href="sc_platform.html" lang="en" hreflang="en">EN</a><a href="sc_platform.de.html" lang="de" hreflang="de" aria-current="true">DE</a></nav>
+                <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
+        <main class="bento-layout">
+
+            <!-- LEFT COLUMN (70%) -->
+            <div class="col-left">
+                <a href="index.de.html" class="btn-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Zurück zum Portfolio
+                </a>
+
+                <!-- PRERENDER_HERO -->
+                <div class="case-study-hero">
+                    <span class="hero-eyebrow">2018 - 2022 · Sberbank Zentraler Finanzbereich · Ablösung von SAP Fiori</span>
+                    <h1>Cost Platform</h1>
+                    <p>Wie ich UX-Architektur, Nutzerforschung und Product Discovery für eine eigene ReactJS-Plattform geleitet habe, die veraltete SAP-Fiori-Workflows in zentralen Finanzprozessen für 20.000+ Bankmitarbeitende ablöste: Schritt für Schritt vom ursprünglichen Problem bis zu meiner Rolle in jeder Phase.</p>
+                </div>
+                <!-- /PRERENDER_HERO -->
+
+                <ol class="case-steps" aria-label="Schritte der Fallstudie">
+                <!-- PRERENDER_STEPS -->
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-problem" aria-labelledby="step-problem-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">01</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-date">2018-2020</span></div>
+                        <h2 class="cs-section-title" id="step-problem-title">Das Altsystem-Problem</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Die Bank legte <strong>SAP Fiori</strong> (ein rollenbasiertes Kachel-Launchpad) über das bestehende SAP-GUI-Backend, um ein jahrzehntealtes Transaktionssystem zu modernisieren. In der Praxis entstanden neue Probleme: Die Oberfläche war langsam und fror unter Last ein, sie ließ sich schwer anpassen, und weil die Kacheln direkt aus der SAP-Rolle erzeugt wurden, hatten Nutzer am Ende Dutzende irrelevanter Kacheln und keinen einfachen Weg, das Benötigte zu finden.</p>
+                <p class="cs-text">Hinzu kam, dass jede neue Funktion spezialisierte SAP-Berater und ein echtes Budget erforderte. Kleine Änderungen waren langsam und teuer.</p>
+                <p class="cs-text">Ich kannte das Problem von innen. Vor meinem Wechsel in den zentralen Finanzbereich arbeitete ich im ERP-Kompetenzzentrum der Bank, wo ich während einer großen SAP-ERP-Einführung partizipative Design-Workshops und die UX-Modernisierung leitete und wiederverwendbare Komponentenbibliotheken und Interaktionsrichtlinien als Brücke zwischen Business-Analysten und Entwicklern aufbaute.</p>
+                <div class="cs-grid-2">
+                    <div>
+                        <h3 style="font-size: 0.85rem; color: var(--text-tertiary); text-transform: uppercase;">Vorher: SAP Fiori</h3>
+                        <div class="cs-image-container">
+                            <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__before.jpeg" alt="Vorher: SAP Fiori" loading="lazy">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 0.85rem; color: var(--text-tertiary); text-transform: uppercase;">Nachher: Cost Platform (ReactJS)</h3>
+                        <div class="cs-image-container" style="background: var(--accent-blue);">
+                            <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__after.png" alt="Nachher: Cost Platform (ReactJS)" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-ux-research" aria-labelledby="step-ux-research-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">02</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: UX Researcher</span></div>
+                        <h2 class="cs-section-title" id="step-ux-research-title">Datenbasierte UX-Forschung</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Alle sechs Monate führte ich eine unternehmensweite Voice-of-the-Customer-Befragung durch, um die Zufriedenheit mit internen Tools zu messen, von der Performance bis zur Verständlichkeit der Oberfläche. Eineinhalb Jahre nach dem Fiori-Rollout machte genau dieser wiederkehrende Prozess Fiori als Problem sichtbar: Die Werte waren in fast jeder gemessenen Dimension niedrig.</p>
+                <ul class="cs-bullets">
+                    <li>SAP-Nutzungsprotokolle exportiert und nur aktive Nutzer behalten, gefiltert nach erfassten Stunden und ausgeführten Aktionen</li>
+                    <li>Diese Gruppe nach Rolle und anschließend nach Modul segmentiert</li>
+                    <li>Jedes Segment zur Befragung eingeladen und die Antworten nach Abteilung, Region, Rolle und Funktion gruppiert</li>
+                    <li>Ergebnisse mit der Top-2-/Bottom-2-Box-Methode ausgewertet, um die größten Schmerzpunkte sichtbar zu machen</li>
+                    <li>Einen Bericht veröffentlicht: Bewertungen auf einem Tab, wörtliche Nutzerkommentare auf dem zweiten</li>
+                </ul>
+                <p class="cs-text">Das Ergebnis speiste eine rollierende Roadmap: Prioritäten für die nächsten sechs Monate, dann für das Folgejahr, in jedem Zyklus aufs Neue.</p>
+                <div class="cs-image-container" style="">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__nps.png" alt="Verlauf der Top-2-/Bottom-2-Befragung" loading="lazy">
+                </div>
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-platform-decision" aria-labelledby="step-platform-decision-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">03</span>
+                    <div class="step-heading">
+                        
+                        <h2 class="cs-section-title" id="step-platform-decision-title">Die Entscheidung: eine eigene ReactJS-Plattform</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Statt Fiori weiter zu flicken, entschied die Führung, es durch eine eigene Shell auf Basis des ReactJS-Stacks zu ersetzen. Es war mein erstes Großprojekt mit einem kleinen cross-funktionalen Team: ein React-Entwickler, ein Backend-Entwickler, mehrere Analysten, ein Product Owner und ich als Designer.</p>
+
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-architecture" aria-labelledby="step-architecture-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">04</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Product Designer</span></div>
+                        <h2 class="cs-section-title" id="step-architecture-title">Informationsarchitektur</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Meine Aufgabe war es, die Navigation mühelos und die Plattform leicht erweiterbar zu machen. Laut Anforderung ging es nur um Web, doch ich entwarf die Struktur so, dass sie einen späteren Schritt auf Mobilgeräte übersteht: <strong>Abteilung → Modul → Links zu den zugrunde liegenden Systemen</strong>, nach Funktion gruppiert und an einer festen Mittelspalte ausgerichtet, um die kognitive Last zu senken und den Fokus auf eine Aufgabe zu halten.</p>
+                <p class="cs-text">Vor dieser Plattform gab es neben Fiori mehr als ein Dutzend eng zugeschnittener interner Tools. Der Plan war ein zentraler Einstiegspunkt im Marktplatz-Stil für alle Finanzabteilungen: neue Produkte nativ in dieser Shell gebaut, ältere Tools nach und nach migriert. Die Startseite blieb beim Wesentlichen: Finanznachrichten, Kalender, Benachrichtigungen.</p>
+                <ul class="cs-bullets">
+                    <li>Harte Vorgabe: Die Plattform durfte den beiden anderen großen internen Systemen der Bank (HR und Service Requests) nicht ähneln. Sie brauchte eine eigene visuelle Identität</li>
+                </ul>
+
+                <div class="cs-image-container" style="background: #fafafa;padding: var(--space-4);">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__sc-platform-pic.svg" alt="Informationsarchitektur der Plattform: Abteilungen, Module und verknüpfte Systeme" loading="lazy">
+                </div>
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-wireframing" aria-labelledby="step-wireframing-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">05</span>
+                    <div class="step-heading">
+                        
+                        <h2 class="cs-section-title" id="step-wireframing-title">Wireframing &amp; Prototyping</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Die neue Struktur habe ich in Figma als Prototyp umgesetzt, mit Mustern, die sich anderswo in der Bank bewährt hatten: klare Layouts aus HR-Systemen, Kategorienavigation aus Support-Portalen und Kartenansichten, die Fiori-Nutzern vertraut waren.</p>
+                <p class="cs-text">Den Prototyp im hellen Theme testete ich mit einer Kontrollgruppe und verdichtete mit ihrem Feedback Informationsdichte und Abstände für kleinere Desktop-Bildschirme.</p>
+                <div class="cs-grid-2" style="margin-bottom: var(--space-4);">
+                    <div class="cs-image-container" style="margin-top: 0;">
+                        <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__wireframe.png" alt="Wireframe" loading="lazy">
+                    </div>
+                    <div class="cs-image-container" style="margin-top: 0;">
+                        <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__prototype.jpg" alt="Prototyp" loading="lazy">
+                    </div>
+                </div>
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-workflows" aria-labelledby="step-workflows-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">06</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Lead Product &amp; UX Designer</span></div>
+                        <h2 class="cs-section-title" id="step-workflows-title">Planungstabellen, Freigaben &amp; Forecasting</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Der zentrale Finanzbereich lebt in Planungszyklen. Die Plattform musste also die schwersten Workflows der Bank tragen, nicht nur die Navigation darum herum. Weil ich vor dem Wechsel ins Design fünf Jahre als Analyst für Finanzplanung gearbeitet hatte, konnte ich diese Abläufe aus Nutzersicht modellieren.</p>
+                <ul class="cs-bullets">
+                    <li><strong>Datenintensive Planungstabellen.</strong> Große editierbare Tabellen so vereinfacht, dass Analysten Zahlen erfassen, vergleichen und korrigieren konnten, ohne den Kontext zu verlieren.</li>
+                    <li><strong>Mehrstufige Freigabehierarchien.</strong> Sichtbar gemacht, wer was in welcher Reihenfolge freigeben muss und was einen Antrag blockiert.</li>
+                    <li><strong>Forecasting-Werkzeuge.</strong> Eingaben, Annahmen und Ergebnisse als ein lesbarer Ablauf statt verstreuter Berichte.</li>
+                    <li><strong>Konsistente Muster.</strong> Dieselben Tabellen-, Filter- und Statuskomponenten in allen Modulen, sodass jeder neue Service wie die übrigen aussah und funktionierte.</li>
+                </ul>
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-design-system" aria-labelledby="step-design-system-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">07</span>
+                    <div class="step-heading">
+                        
+                        <h2 class="cs-section-title" id="step-design-system-title">Design-System &amp; Raster</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Als alleiniger Designer im Projekt habe ich ein Design-System (Raster, Komponenten, Farb-Tokens) aufgebaut, damit das Entwicklungsteam neue Services ausliefern konnte, ohne jedes Mal auf das Design zu warten.</p>
+                <p class="cs-text">Barrierefreiheit hatte Priorität: Aus der Markenfarbe leitete ich drei adaptive Abstufungen ab, um den Kontrast innerhalb der WCAG-Richtlinien zu halten, und CSS-Linting sorgte dafür, dass die Umsetzung zu den Design-Dateien passte. Sechs Monate nach dem Kick-off gingen die ersten Produkte auf der Plattform live.</p>
+                <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: var(--space-2); color: var(--text-primary);">Rastervarianten</h3>
+                <div class="cs-image-container" style="margin-bottom: var(--space-4);">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__cp-main-grid.png" alt="Haupt-Rastersystem" loading="lazy">
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2);">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_left-menu.png" alt="Raster mit linkem Menü" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);" loading="lazy">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_calendar.png" alt="Kalender-Raster" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);" loading="lazy">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_counter.png" alt="Zähler-Raster" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);" loading="lazy">
+                    <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__grid_favorites.png" alt="Favoriten-Raster" style="width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);" loading="lazy">
+                </div>
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-responsive" aria-labelledby="step-responsive-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">08</span>
+                    <div class="step-heading">
+                        
+                        <h2 class="cs-section-title" id="step-responsive-title">Skalierung auf Mobilgeräte</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Das Desktop-Web-Release erschien 2021, da die Kernservices in der internen Domäne lagen, doch das blockbasierte Layout ließ sich ohne Redesign erweitern. In den folgenden Etappen kamen weitere Abteilungen und Services hinzu, mehrere alte Einzeltools wurden zugunsten der Plattform abgeschaltet, und native Mobile Apps folgten derselben Informationsarchitektur im hellen und dunklen Theme.</p>
+                <div class="cs-grid-2">
+                    <div class="cs-image-container cs-mobile-shot">
+                        <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mobile_light.png" alt="Mobile App im hellen Theme" loading="lazy">
+                    </div>
+                    <div class="cs-image-container cs-mobile-shot" style="background: #111;">
+                        <img src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mobile_dark.png" alt="Mobile App im dunklen Theme" loading="lazy">
+                    </div>
+                </div>
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-collaboration" aria-labelledby="step-collaboration-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">09</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Design Lead</span></div>
+                        <h2 class="cs-section-title" id="step-collaboration-title">Testing, Design Reviews &amp; Mentoring</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Eine Plattform in einem zentralen Finanzbereich zu skalieren, hat ebenso viel mit Menschen wie mit Bildschirmen zu tun. Neben meiner eigenen Designarbeit habe ich den Prozess drumherum gesteuert:</p>
+                <ul class="cs-bullets">
+                    <li>Usability-Tests mit Finanzanalysten und Führungskräften durchgeführt und die Erkenntnisse ins nächste Release eingebracht.</li>
+                    <li>Design Reviews mit Product Ownern, Analysten und Engineering-Squads moderiert.</li>
+                    <li>Junior- und Mid-Level-Designer über mehrere Produktstränge hinweg als Mentor begleitet.</li>
+                    <li>Regel „keine Betriebsunterbrechung“ eingehalten: Änderungen wurden schrittweise neben den bereits genutzten Systemen ausgeliefert.</li>
+                </ul>
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-final-result" aria-labelledby="step-final-result-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content" style="background: linear-gradient(135deg, var(--bg-tile) 0%, var(--bg-inset) 100%);">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">10</span>
+                    <div class="step-heading">
+                        
+                        <h2 class="cs-section-title" id="step-final-result-title">Ergebnis &amp; Wirkung</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Die Plattform ging innerhalb von sechs Monaten nach dem Kick-off in Produktion. Der nächste Voice-of-the-Customer-Zyklus nach dem Launch zeigte eine Zufriedenheit deutlich über dem Ausgangswert, begleitet von einer starken Nutzung in der gesamten Bank.</p>
+                <p class="cs-text">Die Nutzung skalierte über mehr als zehn interdisziplinäre Engineering-Squads, ohne die darauf laufenden Finanzprozesse zu unterbrechen. Die Arbeit wurde über mehrere Bewertungszyklen hinweg mit Auszeichnungen als Mitarbeiter des Quartals und des Monats gewürdigt, für messbar kürzere Bearbeitungszeiten und weniger Nutzerfehler.</p>
+                <div class="cs-grid-2" style="margin-bottom: var(--space-4);">
+                    <div style="background: var(--bg-tile); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                        <div style="font-size: 3rem; font-weight: 800; color: var(--accent-blue); line-height: 1;">80 %</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: var(--space-3); font-weight: 500;">Effizienz der Workflows</div>
+                        <div id="final-score-nps" style="width: 100%; height: 180px; margin-top: var(--space-3);"></div>
+                    </div>
+                    <div style="background: var(--bg-tile); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                        <div style="font-size: 3rem; font-weight: 800; color: var(--accent-green); line-height: 1;">20.000+</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: var(--space-3); font-weight: 500;">Monatlich aktive Nutzer</div>
+                        <div id="final-score-mau" style="width: 100%; height: 180px; margin-top: var(--space-3);"></div>
+                    </div>
+                </div>
+                <img class="cs-bare-image" src="https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mockup_pic.png" alt="Finales Mockup" loading="lazy">
+                    </div>
+                </article>
+                </li>
+                <!-- /PRERENDER_STEPS -->
+                </ol>
+            </div>
+
+            <!-- RIGHT COLUMN (30%) - Sticky -->
+            <div class="col-right">
+                <article class="glass-panel animate-on-scroll">
+                    <h2 class="glass-title">Projektinfo</h2>
+                    <div id="project-info">
+                        <!-- PRERENDER_PROJECT_INFO -->
+                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <div class="pi-brand">
+                        <img class="pi-icon" src="projects/costplatform.svg" alt="" width="48" height="48">
+                        <span class="pi-name">Cost Platform</span>
+                    </div>
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 2px;">Rolle</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Lead Product &amp; UX Designer (Zentrale Finanzplattform)</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 2px;">Zeitraum</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Jun 2018 - Aug 2022 (6 Monate Aufbau 2020-2021, laufender Rollout)</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 2px;">Team</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">1 PO, 1 React-Entwickler, Backend, mehrere Analysten</div>
+                </div>
+                    <div>
+                        <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: var(--space-2);">Stack &amp; Tools</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/figma.svg" alt="" width="14" height="14" loading="lazy">Figma</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/react.svg" alt="" width="14" height="14" loading="lazy">ReactJS</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/materialdesign.svg" alt="" width="14" height="14" loading="lazy">Material Design</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- /PRERENDER_PROJECT_INFO -->
+                    </div>
+                </article>
+
+                <article class="glass-panel animate-on-scroll">
+                    <h2 class="glass-title">Wichtigste Erfolge</h2>
+                    <div id="key-achievements">
+                        <!-- PRERENDER_KEY_ACHIEVEMENTS -->
+                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">UX-Architektur, Forschung und Discovery für die Plattform geleitet, die veraltete SAP-Fiori-Workflows im zentralen Finanzbereich der Sberbank ablöste.</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">100+ Altservices in einer Plattform konsolidiert und SAP Fiori für 20.000+ Nutzer ersetzt.</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Eine IA nach dem Muster Abteilung → Modul entworfen, die ohne Redesign vom Web auf native Mobile Apps skalierte.</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">UI-Kit und Design-System als alleiniger Designer des Projekts von Grund auf aufgebaut.</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Auszeichnungen als Mitarbeiter des Quartals und Monats für kürzere Bearbeitungszeiten und weniger Nutzerfehler.</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Nutzung über 10+ Engineering-Squads skaliert, ohne Betriebsunterbrechung.</div>
+                    </div>
+                </div>
+                <!-- /PRERENDER_KEY_ACHIEVEMENTS -->
+                    </div>
+                </article>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script>
+        (function () {
+            var blocks = document.querySelectorAll('[data-tile], .project-card, .exp-item, .step-tile, .cv-header, .cv-job, .cv-layout section');
+            document.querySelectorAll('.lang-switch a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    if (link.getAttribute('aria-current')) return e.preventDefault();
+                    var state = { path: link.pathname, index: -1, top: 0 };
+                    if (window.scrollY > 0) {
+                        for (var i = 0; i < blocks.length; i++) {
+                            var rect = blocks[i].getBoundingClientRect();
+                            if (rect.bottom > 80) { state.index = i; state.top = rect.top; break; }
+                        }
+                    }
+                    try { sessionStorage.setItem('langSwitch', JSON.stringify(state)); } catch (err) {}
+                });
+            });
+
+            var saved = window.langSwitchState;
+            if (!saved || !blocks[saved.index]) return;
+            var touched = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+                window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+            });
+            function restore() {
+                if (touched) return;
+                window.scrollBy({ top: blocks[saved.index].getBoundingClientRect().top - saved.top, behavior: 'instant' });
+            }
+            restore();
+            // images above the block may still change its offset
+            window.addEventListener('load', restore);
+        })();
+    </script>
+                <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script type="module" src="/js/main.js"></script>
+    <script type="module">
+        import scPlatformData from './data/sc-platform-data.json';
+        import { renderFinalScores } from './js/FinalScoreCharts.jsx';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFinalScores('final-score-nps', 'final-score-mau', scPlatformData.finalScoreCharts);
+        });
+    </script>
+</body>
+</html>

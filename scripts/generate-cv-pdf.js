@@ -4,16 +4,22 @@
 // and llms.txt: every fact comes from the same JSON. Uses the base-14 Helvetica
 // fonts with WinAnsi encoding, so no font file has to be embedded.
 //
-// Run with: npm run cv:pdf
+// Run with: npm run cv:pdf (builds the English and the German file)
 
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
 const root = path.join(__dirname, '..');
-const startYear = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-data.json'), 'utf8')).about.experienceStartYear || 2016;
+const lang = process.argv[2] === 'de' ? 'de' : 'en';
+const dataDir = path.join(root, 'data', lang === 'en' ? '' : lang);
+const L = {
+  en: { auth: 'Work authorization', profile: 'Profile', experience: 'Experience', skills: 'Skills & Toolkit', education: 'Education', certifications: 'Certifications', languages: 'Languages', doc: 'CV', subject: 'Curriculum Vitae' },
+  de: { auth: 'Arbeitserlaubnis', profile: 'Profil', experience: 'Berufserfahrung', skills: 'Kenntnisse & Tools', education: 'Ausbildung', certifications: 'Zertifikate', languages: 'Sprachen', doc: 'Lebenslauf', subject: 'Lebenslauf' },
+}[lang];
+const startYear = JSON.parse(fs.readFileSync(path.join(dataDir, 'cv-data.json'), 'utf8')).about.experienceStartYear || 2016;
 const yearsExp = Math.max(1, new Date().getFullYear() - startYear);
-const cv = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-full.json'), 'utf8').replace(/\{yearsExp\}/g, String(yearsExp)));
+const cv = JSON.parse(fs.readFileSync(path.join(dataDir, 'cv-full.json'), 'utf8').replace(/\{yearsExp\}/g, String(yearsExp)));
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
@@ -60,7 +66,7 @@ function wrap(text, size, bold, maxWidth) {
 }
 
 // WinAnsi (cp1252) bytes for the few non-latin1 characters we actually use.
-const WINANSI = { '—': 0x97, '–': 0x96, '•': 0x95, '’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '…': 0x85 };
+const WINANSI = { '—': 0x97, '–': 0x96, '•': 0x95, '’': 0x92, '‘': 0x91, '“': 0x93, '”': 0x94, '…': 0x85, '„': 0x84 };
 
 function pdfString(text) {
   const bytes = [];
@@ -136,12 +142,12 @@ const m = cv.meta;
 draw(m.name, { size: 20, bold: true, leading: 24 });
 draw(m.title, { size: 11, gray: 0.3, leading: 16 });
 draw(`${m.location}   |   ${m.email}   |   ${m.phone}   |   ${m.site.replace(/^https:\/\//, '')}`, { size: 8.5, gray: 0.4, leading: 12 });
-draw(`Work authorization: ${cv.availability.workAuthorization}`, { size: 8.5, gray: 0.4, leading: 12 });
+draw(`${L.auth}: ${cv.availability.workAuthorization}`, { size: 8.5, gray: 0.4, leading: 12 });
 
-sectionTitle('Profile');
+sectionTitle(L.profile);
 draw(cv.summary, { size: 9, gray: 0.2, leading: 11.5 });
 
-sectionTitle('Experience');
+sectionTitle(L.experience);
 cv.experience.forEach((job, i) => {
   if (i) space(6);
   draw(job.role, { size: 10.5, bold: true, leading: 13 });
@@ -149,23 +155,23 @@ cv.experience.forEach((job, i) => {
   job.bullets.forEach(bullet);
 });
 
-sectionTitle('Skills & Toolkit');
+sectionTitle(L.skills);
 cv.skills.forEach((group) => {
   draw(`${group.group}:`, { size: 9, bold: true, leading: 11.5 });
   draw(group.items, { size: 9, gray: 0.2, leading: 11.5 });
   space(4);
 });
 
-sectionTitle('Education');
+sectionTitle(L.education);
 cv.education.forEach((e) => {
   draw(e.degree, { size: 9, bold: true, leading: 11 });
   draw(`${e.school}   |   ${e.year}`, { size: 8.5, gray: 0.4, leading: 12 });
 });
 
-sectionTitle('Certifications');
+sectionTitle(L.certifications);
 cv.certifications.forEach((c) => draw(`${c.name}   |   ${c.year}`, { size: 9, gray: 0.2, leading: 11.5 }));
 
-sectionTitle('Languages');
+sectionTitle(L.languages);
 draw(cv.languages.map((l) => `${l.name}: ${l.level}`).join('   |   '), { size: 9, gray: 0.2, leading: 11.5 });
 
 newPage();
@@ -200,8 +206,8 @@ const catalogId = addObject(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
 const now = new Date();
 const stamp = `D:${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}000000Z`;
 const infoId = addObject(
-  `<< /Title (${pdfString(`${m.name} - ${m.title} - CV`)}) /Author (${pdfString(m.name)}) ` +
-  `/Subject (${pdfString(`Curriculum Vitae - ${m.title}`)}) ` +
+  `<< /Title (${pdfString(`${m.name} - ${m.title} - ${L.doc}`)}) /Author (${pdfString(m.name)}) ` +
+  `/Subject (${pdfString(`${L.subject} - ${m.title}`)}) ` +
   `/Keywords (${pdfString('Product Design, UX Strategy, Design Systems, Design Engineering, Enterprise B2B, AI Governance, Figma, Storybook, React')}) ` +
   `/Creator (${pdfString(m.site)}) /CreationDate (${stamp}) /ModDate (${stamp}) >>`
 );
@@ -235,6 +241,6 @@ offsets.forEach((off) => {
 push(xref);
 push(`trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R /Info ${infoId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
 
-const out = path.join(root, 'public/Andrei_Tolstykh_CV.pdf');
+const out = path.join(root, 'public', m.cvPdf);
 fs.writeFileSync(out, Buffer.concat(chunks));
-console.log(`Generated public/Andrei_Tolstykh_CV.pdf (${pages.length} page(s), ${Buffer.concat(chunks).length} bytes)`);
+console.log(`Generated public/${m.cvPdf} (${pages.length} page(s), ${Buffer.concat(chunks).length} bytes)`);

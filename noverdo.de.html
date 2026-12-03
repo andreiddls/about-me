@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // Dark is the default theme; only an explicit choice of light is remembered.
+        // Applied here, before first paint, so a stored choice never flashes.
+        (function () {
+            // Mobile browsers restore the last scroll offset when the tab is reopened,
+            // which drops you mid-tile instead of at the top of the page.
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            var theme = 'theme-dark';
+            try {
+                if (localStorage.getItem('theme') === 'theme-light') theme = 'theme-light';
+            } catch (e) {}
+            document.documentElement.classList.add(theme);
+        })();
+    </script>
+    <title>Fallstudie Noverdo | Andrei Tolstykh</title>
+    <meta name="description" content="Noverdo: eine Planungs-App, die Lebensziele auf eine Aufgabe pro Tag herunterbricht, mit KI-gestütztem Backlog-Aufräumen unter menschlicher Kontrolle, Storybook-Design-System und Auslieferung für Web, iOS und Android.">
+    <link rel="canonical" href="https://andreiddls.github.io/about-me/noverdo.de.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Fallstudie Noverdo | Andrei Tolstykh">
+    <meta property="og:description" content="Noverdo: eine Planungs-App, die Lebensziele auf eine Aufgabe pro Tag herunterbricht, mit KI-gestütztem Backlog-Aufräumen unter menschlicher Kontrolle, Storybook-Design-System und Auslieferung für Web, iOS und Android.">
+    <meta property="og:url" content="https://andreiddls.github.io/about-me/noverdo.de.html">
+    <meta property="og:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Fallstudie Noverdo | Andrei Tolstykh">
+    <meta name="twitter:description" content="Noverdo: eine Planungs-App, die Lebensziele auf eine Aufgabe pro Tag herunterbricht, mit KI-gestütztem Backlog-Aufräumen unter menschlicher Kontrolle, Storybook-Design-System und Auslieferung für Web, iOS und Android.">
+    <meta name="twitter:image" content="https://andreiddls.github.io/about-me/avatar-2026.png">
+    <!-- PRERENDER_ALTERNATES -->
+    <link rel="alternate" hreflang="en" href="https://andreiddls.github.io/about-me/noverdo.html">
+    <link rel="alternate" hreflang="de" href="https://andreiddls.github.io/about-me/noverdo.de.html">
+    <link rel="alternate" hreflang="x-default" href="https://andreiddls.github.io/about-me/noverdo.html">
+    <style>
+        /* inline, so the opt-in is known as soon as the next page starts to parse */
+        @media (prefers-reduced-motion: no-preference) {
+            @view-transition { navigation: auto; }
+        }
+    </style>
+    <script>
+        (function () {
+            var state = null;
+            try {
+                state = JSON.parse(sessionStorage.getItem('langSwitch'));
+                sessionStorage.removeItem('langSwitch');
+            } catch (e) {}
+            if (state && state.path !== location.pathname) state = null;
+            window.langSwitchState = state;
+            if (state) document.documentElement.classList.add('lang-switched');
+            // Browsers without cross-document view transitions get a plain fade-in.
+            if (state && !('onpagereveal' in window)) document.documentElement.classList.add('lang-fade');
+            // Only language switches cross-fade; every other navigation stays instant.
+            window.addEventListener('pagereveal', function (e) {
+                if (!state && e.viewTransition) e.viewTransition.skipTransition();
+            });
+        })();
+    </script>
+                <!-- /PRERENDER_ALTERNATES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt for AI Agents">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Fallstudie Noverdo",
+      "name": "Fallstudie Noverdo",
+      "description": "Noverdo: eine Planungs-App, die Lebensziele auf eine Aufgabe pro Tag herunterbricht, mit KI-gestütztem Backlog-Aufräumen unter menschlicher Kontrolle, Storybook-Design-System und Auslieferung für Web, iOS und Android.",
+      "url": "https://andreiddls.github.io/about-me/noverdo.de.html",
+      "mainEntityOfPage": "https://andreiddls.github.io/about-me/noverdo.de.html",
+      "image": "https://andreiddls.github.io/about-me/avatar-2026.png",
+      "about": ["Design von Planungsprodukten","Human-in-the-Loop AI UX","Design-Systeme","Product Discovery"],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Andrei Tolstykh Portfolio",
+        "url": "https://andreiddls.github.io/about-me/index.de.html"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Andrei Tolstykh",
+        "jobTitle": "Senior Product Designer & Product Management Specialist",
+        "url": "https://andreiddls.github.io/about-me/index.de.html",
+        "sameAs": [
+          "https://linkedin.com/in/tolstykhaa",
+          "https://github.com/andreiddls"
+        ]
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://andreiddls.github.io/about-me/index.de.html" },
+          { "@type": "ListItem", "position": 2, "name": "Fallstudie Noverdo", "item": "https://andreiddls.github.io/about-me/noverdo.de.html" }
+        ]
+      }
+    }
+    </script>
+    <style>
+        .case-study-hero { margin-bottom: var(--space-6); }
+        .case-study-hero .hero-eyebrow { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-blue); margin-bottom: var(--space-2); }
+        .case-study-hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: var(--space-2); color: var(--text-primary); line-height: 1.2; }
+        .case-study-hero p { font-size: 1rem; color: var(--text-secondary); line-height: 1.6; }
+
+        .case-steps { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+
+        .step-header { display: flex; align-items: flex-start; gap: var(--space-3); margin-bottom: var(--space-3); }
+        .step-number { flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: var(--radius-sm); background: var(--accent-blue-light); color: var(--accent-blue); font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; }
+        .step-heading { min-width: 0; }
+        .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
+        .step-date, .step-role { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 999px; }
+        .step-date { color: var(--text-tertiary); background: var(--bg-inset); }
+        .step-role { color: var(--accent-blue); background: var(--accent-blue-light); }
+
+        .cs-bullets { margin: 0 0 var(--space-4); padding-left: 1.1rem; }
+        .cs-bullets li { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-2); }
+
+        .cs-image-container {
+            width: 100%; height: 100%; border-radius: var(--radius-md); overflow: hidden;
+            margin-top: var(--space-4);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-md);
+            background: var(--bg-tile);
+        }
+        .cs-image-container img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+
+        .cs-bare-image { display: block; width: 100%; height: auto; margin-top: var(--space-4); }
+
+        .cs-mobile-shot { height: 340px; display: flex; align-items: center; justify-content: center; }
+        .cs-mobile-shot img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+        @media (max-width: 640px) { .cs-mobile-shot { height: 280px; } }
+
+        .cs-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+        .cs-grid-2 > div { display: flex; flex-direction: column; }
+        .cs-grid-2 .cs-image-container { flex: 1; margin-top: var(--space-3); }
+        @media (max-width: 640px) { .cs-grid-2 { grid-template-columns: 1fr; } }
+
+        .cs-section-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0; color: var(--text-primary); }
+        .cs-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-4); }
+        .cs-text strong { font-weight: 700; color: var(--text-primary); background: var(--accent-blue-light); border-radius: 4px; padding: 0.05em 0.35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+        .col-right { position: sticky; top: var(--space-6); height: fit-content; }
+
+        .btn-back { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font-weight: 600; text-decoration: none; padding: var(--space-2) 0; transition: color var(--transition-fast); margin-bottom: var(--space-4); }
+        .btn-back:hover { color: var(--accent-blue); }
+        .btn-back svg { width: 1.2rem; height: 1.2rem; }
+
+        /* Mobile: keep "Zurück zum Portfolio" pinned while scrolling the whole page */
+        @media (max-width: 767px) {
+            .col-left:has(> .btn-back) { display: contents; }
+            .btn-back {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+                display: flex;
+                margin: 0 calc(var(--space-4) * -1);
+                padding: var(--space-3) var(--space-4);
+                background: color-mix(in srgb, var(--bg-page) 82%, transparent);
+                -webkit-backdrop-filter: blur(12px);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--glass-border);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .step-number { width: 1.875rem; height: 1.875rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="top-bar">
+            <button class="theme-toggle" id="theme-toggle" aria-label="Farbschema wechseln">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                    <circle cx="12" cy="12" r="5" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(45 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(90 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(135 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(180 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(225 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(270 12 12)" />
+                    <rect x="11" y="1.5" width="2" height="3.5" rx="1" transform="rotate(315 12 12)" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z"/>
+                </svg>
+            </button>
+        <!-- PRERENDER_LANG_SWITCH -->
+            <nav class="lang-switch" aria-label="Sprache"><a href="noverdo.html" lang="en" hreflang="en">EN</a><a href="noverdo.de.html" lang="de" hreflang="de" aria-current="true">DE</a></nav>
+                <!-- /PRERENDER_LANG_SWITCH -->
+        </div>
+        <main class="bento-layout">
+
+            <!-- LEFT COLUMN (70%) -->
+            <div class="col-left">
+                <a href="index.de.html" class="btn-back">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Zurück zum Portfolio
+                </a>
+
+                <!-- PRERENDER_HERO -->
+                <div class="case-study-hero hero-landing">
+                    <p class="hl-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.275 15.525C13.4417 15.525 14.4333 15.15 15.25 14.4C16.0667 13.65 16.475 12.7417 16.475 11.675C16.475 10.725 16.1707 9.921 15.562 9.263C14.9533 8.605 14.216 8.27567 13.35 8.275C12.5667 8.275 11.9043 8.525 11.363 9.025C10.8217 9.525 10.5507 10.1417 10.55 10.875C10.55 11.1917 10.6127 11.5 10.738 11.8C10.8633 12.1 11.0423 12.375 11.275 12.625L12.7 11.2C12.65 11.1667 12.6127 11.125 12.588 11.075C12.5633 11.025 12.5507 10.9667 12.55 10.9C12.55 10.7167 12.625 10.5707 12.775 10.462C12.925 10.3533 13.1167 10.2993 13.35 10.3C13.6833 10.3 13.9583 10.4373 14.175 10.712C14.3917 10.9867 14.5 11.316 14.5 11.7C14.5 12.2167 14.2873 12.6543 13.862 13.013C13.4367 13.3717 12.916 13.5507 12.3 13.55C11.5167 13.55 10.8543 13.2333 10.313 12.6C9.77167 11.9667 9.50067 11.1917 9.5 10.275C9.5 9.79167 9.59167 9.329 9.775 8.887C9.95833 8.445 10.2167 8.05767 10.55 7.725L9.125 6.3C8.59167 6.81667 8.18333 7.41667 7.9 8.1C7.61667 8.78333 7.475 9.5 7.475 10.25C7.475 11.7167 7.94167 12.9627 8.875 13.988C9.80833 15.0133 10.9417 15.5257 12.275 15.525ZM6 22V17.7C5.05 16.8333 4.31267 15.821 3.788 14.663C3.26333 13.505 3.00067 12.284 3 11C3 8.5 3.875 6.375 5.625 4.625C7.375 2.875 9.5 2 12 2C14.0833 2 15.9293 2.61267 17.538 3.838C19.1467 5.06333 20.1923 6.659 20.675 8.625L22.275 15H19V20H15V22H13V18H17V13H19.7L18.75 9.125C18.3667 7.60833 17.55 6.375 16.3 5.425C15.05 4.475 13.6167 4 12 4C10.0667 4 8.41667 4.675 7.05 6.025C5.68333 7.375 5 9.01667 5 10.95C5 11.95 5.20433 12.9 5.613 13.8C6.02167 14.7 6.60067 15.5 7.35 16.2L8 16.8V22H6Z"/></svg><span>2026 · Planungs-App · KI-gestützte UX</span></p>
+                    <h1 class="hl-title">Noverdo: Plane deinen <em>Tag, dein Jahr, dein Leben</em></h1>
+                    <p class="hl-sub">Eine Planungs-App, die Lebensziele mit der einen Aufgabe von heute verbindet. Ich verantworte sie komplett: Discovery, Planungsarchitektur, KI mit Human-in-the-Loop, ein Storybook-Design-System und die Auslieferung für Web, iOS und Android.</p>
+                </div>
+                <!-- /PRERENDER_HERO -->
+
+                <ol class="case-steps" aria-label="Schritte der Fallstudie">
+                <!-- PRERENDER_STEPS -->
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-challenge" aria-labelledby="step-challenge-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">01</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-date">2026</span><span class="step-role">Meine Rolle: Product Owner &amp; Designer</span></div>
+                        <h2 class="cs-section-title" id="step-challenge-title">Das Planungsproblem</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Die meisten Planer scheitern an derselben Stelle: Langfristige Ziele liegen in einem Tool, die tägliche To-do-Liste in einem anderen. Nichts verbindet ein Zehnjahresziel damit, was man <strong>heute</strong> tun sollte. Also wachsen die Listen, die Zähler für Überfälliges steigen und Menschen brennen aus.</p>
+                <p class="cs-text">Dieselbe Lücke gibt es in der Unternehmensplanung, wo strategische Ziele, Mittelfristpläne und operative Umsetzung in getrennten Ansichten liegen. Noverdo ist mein Testfeld, um diese Lücke mit einem ruhigen, meinungsstarken Produkt zu schließen.</p>
+
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-discovery" aria-labelledby="step-discovery-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">02</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Produktmanagement</span></div>
+                        <h2 class="cs-section-title" id="step-discovery-title">Product Discovery &amp; Prinzipien</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Vor dem ersten Screen habe ich eine Produktspezifikation geschrieben und als Single Source of Truth für Design, Entwicklung und KI-Kontext gepflegt. Sie übersetzt das Problem in überprüfbare Prinzipien:</p>
+                <ul class="cs-bullets">
+                    <li><strong>Eine Hauptaufgabe pro Tag.</strong> Fokus ist eine Bedingung, keine Empfehlung.</li>
+                    <li><strong>Jeden Morgen ein leeres Blatt.</strong> Unerledigte Nebenaufgaben wandern um Mitternacht zurück ins Backlog, ohne schlechtes Gewissen.</li>
+                    <li><strong>Vertikale Ausrichtung.</strong> Leben, 10 Jahre, dieses Jahr und heute bilden eine durchgehende Kette.</li>
+                    <li><strong>Positive Verstärkung.</strong> Erledigte Arbeit bringt Punkte, die man für eine Wunschliste ausgibt.</li>
+                    <li><strong>Gegen Burnout.</strong> Jeder Screen beantwortet genau eine Frage auf einer Zeitebene.</li>
+                </ul>
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-architecture" aria-labelledby="step-architecture-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">03</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Informationsarchitekt</span></div>
+                        <h2 class="cs-section-title" id="step-architecture-title">Planungsarchitektur</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Kern des Produkts ist eine Planungskaskade von der strategischen zur operativen Ebene. Jede Ebene hat einen eigenen Screen, ein eigenes Datenmodell und eine explizite Verbindung zur Ebene darunter.</p>
+                <p class="cs-text">Jahresaufgaben gibt es in drei Typen (einmalig, Marathon, Fortschrittsmetrik). Sie unterstützen Monatsplanung, Etappen mit Fristen und Meilensteine, sodass ein Plan gegen ein Ziel verfolgt wird statt nach Gefühl.</p>
+                <ul class="cs-bullets">
+                    <li>Hierarchie: Leben, 10 Jahre, Dieses Jahr, Heute, dazu das Backlog als Eingang.</li>
+                    <li>Drei Aufgabentypen für unterschiedliches Planungsverhalten: einmalig, Marathon (Tage) und Fortschritt (Metriken).</li>
+                    <li>Etappen- und Fristenpfad mit Meilensteinen, Kommentaren und einer „Du bist hier“-Markierung.</li>
+                    <li>Zieldetailansicht, die Jahresaufgaben mit Zehnjahreszielen verbindet.</li>
+                </ul>
+
+                <div class="cs-image-container cs-theme-dark" style="">
+                    <img src="projects/noverdo/desktop-dark.png" alt="Noverdo-Desktopansicht im dunklen Theme: Aufgaben, Projekte und Ziele &amp; Träume nebeneinander, mit Verbindungen zwischen Jahresprojekten und Träumen" loading="lazy">
+                </div>
+                <div class="cs-image-container cs-theme-light" style="">
+                    <img src="projects/noverdo/desktop-light.png" alt="Noverdo-Desktopansicht im hellen Theme: Aufgaben, Projekte und Ziele &amp; Träume nebeneinander, mit Verbindungen zwischen Jahresprojekten und Träumen" loading="lazy">
+                </div>
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-ai-oversight" aria-labelledby="step-ai-oversight-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">04</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: AI UX Design</span></div>
+                        <h2 class="cs-section-title" id="step-ai-oversight-title">KI-gestütztes Backlog-Aufräumen: Human in the Loop</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Im Backlog verfallen Pläne, deshalb setze ich KI dort zuerst ein. Die Designregel lautet: Die KI schlägt vor, der Mensch entscheidet. Nichts ändert sich stillschweigend.</p>
+                <p class="cs-text">Der Ablauf ist auf Kontrolle und Vertrauenskalibrierung ausgelegt, dieselben Muster, die ich bei QuantPi für Enterprise-KI-Governance entwerfe:</p>
+                <ul class="cs-bullets">
+                    <li><strong>Erst die Einwilligung.</strong> Die KI-Aktion ist ausdrücklich deaktiviert, bis der Nutzer zustimmt.</li>
+                    <li><strong>Zusammenfassung vor Aktion.</strong> Die Vorschlagskarte nennt, wie viele Einträge zusammengeführt, archiviert und getaggt würden.</li>
+                    <li><strong>Review als Diff.</strong> Jede Operation wird als Vorher/Nachher mit eigener Checkbox gezeigt, sodass jede Änderung einzeln bestätigt oder abgelehnt wird.</li>
+                    <li><strong>Standardmäßig umkehrbar.</strong> Ein angewendetes Aufräumen zeigt einen Status mit „Rückgängig“.</li>
+                    <li><strong>Gestaltete Zustände.</strong> Leerlauf, Laden, Vorschlag, Review und automatisch angewendet sind alle gestaltet und in Storybook abgedeckt.</li>
+                </ul>
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-workflow" aria-labelledby="step-workflow-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">05</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Verantwortlich für das Design-System</span></div>
+                        <h2 class="cs-section-title" id="step-workflow-title">Design-System &amp; Engineering-Workflow</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Ich behandle das Design-System als Produktinfrastruktur. Es ist im Code gebaut und in Storybook dokumentiert, damit Design und ausgelieferte App nicht auseinanderlaufen.</p>
+                <p class="cs-text">Die Auslieferung durchläuft dieselben Quality Gates wie in einem Team, und ich orchestriere KI-Coding-Agenten darum herum für schnelles Prototyping.</p>
+                <ul class="cs-bullets">
+                    <li>86 React-Komponenten und Primitives in Storybook dokumentiert, mit Barrierefreiheitsprüfungen.</li>
+                    <li>Design Tokens mit Style Dictionary erzeugt; automatisierte Audits für Farbkontrast und Texte.</li>
+                    <li>Story-basierte Interaktionstests und Playwright-Smoke-Tests in der CI.</li>
+                    <li>Conventional Commits, semantische Releases und eine CI/CD-Pipeline vom Pull Request bis zum Deployment.</li>
+                    <li>Multi-Agenten-Workflows mit KI-Coding-Agenten für Implementierung, Review und Release.</li>
+                </ul>
+
+                <div class="cs-image-container" style="">
+                    <img src="projects/noverdo/storybook.png" alt="Noverdo-Storybook: Produktscreens und Zustände in der Seitenleiste, im Canvas das geöffnete Panel „Guthaben und Belohnungen“" loading="lazy">
+                </div>
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-phones" aria-labelledby="step-phones-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">06</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Product Designer &amp; Developer</span></div>
+                        <h2 class="cs-section-title" id="step-phones-title">Responsive, plattformübergreifend &amp; mehrsprachig</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Eine Codebasis bedient eine responsive Web-App (untere Tab-Leiste mobil, Seitenleiste am Desktop), eine installierbare PWA und native iOS- und Android-Hüllen über Capacitor.</p>
+                <p class="cs-text">Die Oberfläche ist in neun Sprachen lokalisiert (EN, DE, FR, ES, PT-BR, RU, JA, KO, ZH-CN). Die Texte folgen einem schriftlichen Tone-of-Voice-Leitfaden und einem Glossar nach dem Prinzip „ein Ding, ein Name“, damit Begriffe sprachübergreifend konsistent bleiben.</p>
+                <p class="cs-text">Lokale Erinnerungen und Push-Benachrichtigungen für geplante Aufgaben, helles und dunkles Theme sowie Fehlermonitoring mit Sentry runden das mobile Erlebnis ab.</p>
+                <div class="cs-phones">
+                    <img class="cs-phone cs-phone-dark" src="projects/noverdo/phone-today-dark.png" alt="Noverdo mobil, Ansicht „Heute“: Erfolg des Tages und Nebenaufgaben" loading="lazy">
+                    <img class="cs-phone cs-phone-light" src="projects/noverdo/phone-today-light.png" alt="Noverdo mobil, Ansicht „Heute“: Erfolg des Tages und Nebenaufgaben" loading="lazy">
+                    <img class="cs-phone cs-phone-dark" src="projects/noverdo/phone-year-dark.png" alt="Noverdo mobil, Ansicht „Projekte“: Jahresprojekte mit Fristen, Fortschritt und Planstatus" loading="lazy">
+                    <img class="cs-phone cs-phone-light" src="projects/noverdo/phone-year-light.png" alt="Noverdo mobil, Ansicht „Projekte“: Jahresprojekte mit Fristen, Fortschritt und Planstatus" loading="lazy">
+                    <img class="cs-phone cs-phone-dark" src="projects/noverdo/phone-life-dark.png" alt="Noverdo mobil, Ansicht „Ziele &amp; Träume“: Träume mit Fotos und verknüpften Projekten" loading="lazy">
+                    <img class="cs-phone cs-phone-light" src="projects/noverdo/phone-life-light.png" alt="Noverdo mobil, Ansicht „Ziele &amp; Träume“: Träume mit Fotos und verknüpften Projekten" loading="lazy">
+                </div>
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-status" aria-labelledby="step-status-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">07</span>
+                    <div class="step-heading">
+                        
+                        <h2 class="cs-section-title" id="step-status-title">Launch &amp; nächste Schritte</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Noverdo startet am <strong>1. Januar 2027</strong> gleichzeitig auf drei Plattformen: Web, App Store und Google Play. Das Produkt befindet sich in der Release-Vorbereitung: mehr als 1.100 Commits seit August 2026, eine Landingpage und eine Launch-Checkliste mit Tests auf echten Geräten, Rechtsseiten und Zahlungen.</p>
+                <p class="cs-text">Nach dem Launch ist das erste Ziel zu messen, ob die Regel „eine Aufgabe pro Tag“ Erledigungsquote und Nutzerbindung verändert. Auf dieser Hypothese ruht das ganze Produkt.</p>
+
+
+
+
+                    </div>
+                </article>
+                </li>
+                <!-- /PRERENDER_STEPS -->
+                </ol>
+            </div>
+
+            <!-- RIGHT COLUMN (30%) - Sticky -->
+            <div class="col-right">
+                <article class="glass-panel animate-on-scroll">
+                    <h2 class="glass-title">Projektinfo</h2>
+                    <div id="project-info">
+                        <!-- PRERENDER_PROJECT_INFO -->
+                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <div class="pi-brand">
+                        <img class="pi-icon" src="projects/noverdo.png" alt="" width="48" height="48">
+                        <span class="pi-name">Noverdo</span>
+                    </div>
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 2px;">Rolle</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Product Owner &amp; Product Designer</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 2px;">Zeitraum</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Aug 2026 - heute (Launch am 1. Jan. 2027)</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 2px;">Team</div>
+                    <div style="font-size: 0.85rem; font-weight: 600;">Solo, KI-gestützter Workflow</div>
+                </div>
+                    <div>
+                        <div style="font-size: 0.7rem; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: var(--space-2);">Stack &amp; Tools</div>
+                        <div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/react.svg" alt="" width="14" height="14" loading="lazy">React</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/typescript.svg" alt="" width="14" height="14" loading="lazy">TypeScript</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/storybook.svg" alt="" width="14" height="14" loading="lazy">Storybook</span>
+                            <span class="project-tag">Style Dictionary</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/firebase.svg" alt="" width="14" height="14" loading="lazy">Firebase</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/capacitor.svg" alt="" width="14" height="14" loading="lazy">Capacitor</span>
+                            <span class="project-tag">Playwright</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/githubactions.svg" alt="" width="14" height="14" loading="lazy">GitHub Actions</span>
+                        </div>
+                    </div>
+                    <a class="project-site-link" href="https://noverdo.com/" target="_blank" rel="noopener noreferrer">noverdo.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>
+                </div>
+                <!-- /PRERENDER_PROJECT_INFO -->
+                    </div>
+                </article>
+
+                <article class="glass-panel animate-on-scroll">
+                    <h2 class="glass-title">Wichtigste Erfolge</h2>
+                    <div id="key-achievements">
+                        <!-- PRERENDER_KEY_ACHIEVEMENTS -->
+                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Planungskaskade von Lebenszielen bis zur Aufgabe von heute</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Human-in-the-Loop-KI mit Einwilligung, Diff-Review und Rückgängig</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Storybook-Design-System mit 86 Komponenten und automatisierten Audits</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Web, iOS und Android aus einer Codebasis in 9 Sprachen</div>
+                    </div>
+                </div>
+                <!-- /PRERENDER_KEY_ACHIEVEMENTS -->
+                    </div>
+                </article>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script>
+        (function () {
+            var blocks = document.querySelectorAll('[data-tile], .project-card, .exp-item, .step-tile, .cv-header, .cv-job, .cv-layout section');
+            document.querySelectorAll('.lang-switch a').forEach(function (link) {
+                link.addEventListener('click', function (e) {
+                    if (link.getAttribute('aria-current')) return e.preventDefault();
+                    var state = { path: link.pathname, index: -1, top: 0 };
+                    if (window.scrollY > 0) {
+                        for (var i = 0; i < blocks.length; i++) {
+                            var rect = blocks[i].getBoundingClientRect();
+                            if (rect.bottom > 80) { state.index = i; state.top = rect.top; break; }
+                        }
+                    }
+                    try { sessionStorage.setItem('langSwitch', JSON.stringify(state)); } catch (err) {}
+                });
+            });
+
+            var saved = window.langSwitchState;
+            if (!saved || !blocks[saved.index]) return;
+            var touched = false;
+            ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+                window.addEventListener(type, function () { touched = true; }, { once: true, passive: true });
+            });
+            function restore() {
+                if (touched) return;
+                window.scrollBy({ top: blocks[saved.index].getBoundingClientRect().top - saved.top, behavior: 'instant' });
+            }
+            restore();
+            // images above the block may still change its offset
+            window.addEventListener('load', restore);
+        })();
+    </script>
+                <!-- /PRERENDER_LANG_SWITCH_SCRIPT -->
+    <script type="module" src="/js/main.js"></script>
+</body>
+</html>

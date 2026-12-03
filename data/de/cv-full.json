@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "name": "Andrei Tolstykh",
+    "title": "Senior Product Designer & Product Management Specialist",
+    "location": "Saarbrücken, Deutschland",
+    "email": "tolstykhandrew@gmail.com",
+    "phone": "+49 17653480027",
+    "site": "https://andreiddls.github.io/about-me/",
+    "linkedin": "https://linkedin.com/in/tolstykhaa",
+    "github": "https://github.com/andreiddls",
+    "cvPdf": "Andrei_Tolstykh_CV_de.pdf"
+  },
+  "availability": {
+    "workAuthorization": "EU-Arbeitserlaubnis, wohnhaft in Deutschland · kein Visa-Sponsoring erforderlich",
+    "basedIn": "Saarbrücken, Deutschland · offen für Positionen in der gesamten EU"
+  },
+  "summary": "Hybrider Product Designer und Product-Management-Spezialist ({yearsExp}+ Jahre in der Entwicklung digitaler Produkte; Hintergrund in Wirtschaftsinformatik) mit fundierter Expertise in Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systemen. Aktuell Leitung von Produktdesign und Discovery bei QuantPi (Saarbrücken) für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit, mit Schwerpunkt auf Human-in-the-Loop-Kontrolle, Konfidenz-Scoring, Audit-Trails und Vertrauenskalibrierung. Nachweisliche Erfolge bei der Vereinfachung komplexer Unternehmenssysteme, darunter die Konzeption einer Bankplattform der nächsten Generation in der Zentrale der Sberbank, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste. Builder-Mentalität mit praktischer Erfahrung in Multi-Agenten-Orchestrierung, schnellem interaktivem Prototyping, CI/CD-Workflows und skalierbaren React/Storybook-Komponentenbibliotheken.",
+  "experience": [
+    {
+      "role": "Lead Product Designer & Product Specialist (AI Governance)",
+      "company": "QuantPi",
+      "location": "Saarbrücken, Deutschland",
+      "period": "September 2022 – heute",
+      "bullets": [
+        "Verantwortlich für UI/UX-Strategie und Umsetzung der Enterprise-Plattform von QuantPi für KI-Testing und KI-Governance; Vereinfachung komplexer Workflows rund um ML-Risiken und Compliance",
+        "Gestaltung durchgängiger B2B-SaaS-Produkterlebnisse: komplexe Daten und agentische Abläufe werden zu intuitiven Wireframes, Interfaces und interaktiven Prototypen",
+        "Aufbau und Pflege von zwei umfangreichen Design-Systemen in Storybook als einheitliche Grundlage für Design und Frontend-Entwicklung",
+        "Einsatz KI-gestützter CLI-Tools wie Claude Code und Codex, um Storybook-Komponenten zu entwickeln und daraus funktionsfähige High-Fidelity-Prototypen zu bauen",
+        "Enge Zusammenarbeit mit Engineering- und Produktteams, um Produktanforderungen in skalierbare, produktionsreife Lösungen zu übersetzen",
+        "Konzeption und Umsetzung der Unternehmenswebsite in Webflow, inklusive Struktur, visuellem Design und Interaktionen",
+        "Erstellung von Vertriebs-, Investoren- und Produktpräsentationen für technische und nicht-technische Zielgruppen",
+        "Mentoring von Junior-Designern und Design-Studierenden zur Förderung ihrer fachlichen Entwicklung und Eigenverantwortung",
+        "Als Top Performer (Mitarbeiter des Quartals) für Produktklarheit und teamübergreifende Umsetzung ausgezeichnet"
+      ]
+    },
+    {
+      "role": "Lead Product & UX Designer (Zentrale Finanzplattform)",
+      "company": "Sberbank, Zentraler Finanzbereich, Zentrale",
+      "location": "Moskau",
+      "period": "Juni 2018 – August 2022",
+      "bullets": [
+        "Leitung von UX-Architektur, Nutzerforschung und Product Discovery für eine eigenentwickelte Enterprise-Plattform, die veraltete SAP-Fiori-Workflows im zentralen Finanzbereich der Sberbank ablöste.",
+        "Vereinfachung datenintensiver Planungstabellen, mehrstufiger Freigabehierarchien und Forecasting-Werkzeuge; Rollout über 10+ interdisziplinäre Engineering-Squads ohne Betriebsunterbrechung.",
+        "Moderation von Design Reviews, Usability-Tests mit Finanzanalysten und Führungskräften sowie Mentoring von Junior- und Mid-Level-Designern über mehrere Produktstränge.",
+        "Wiederholt als Mitarbeiter des Quartals bzw. Monats ausgezeichnet für messbar kürzere Bearbeitungszeiten und weniger Nutzerfehler."
+      ]
+    },
+    {
+      "role": "UI/UX Designer (ERP-Kompetenzzentrum)",
+      "company": "Sberbank",
+      "location": "Jekaterinburg",
+      "period": "Juni 2016 – Juni 2018",
+      "bullets": [
+        "Leitung partizipativer Design-Workshops und UX-Modernisierung während einer groß angelegten SAP-ERP-Einführung und weiterer Rollouts von Unternehmenssoftware.",
+        "Aufbau wiederverwendbarer Komponentenbibliotheken, Interaktionsrichtlinien und Dokumentation als Brücke zwischen Business-Analysten und Softwareentwicklern."
+      ]
+    },
+    {
+      "role": "Lead Economist & Analyst für Finanzplanung",
+      "company": "Sberbank",
+      "location": "Jekaterinburg",
+      "period": "Januar 2011 – Juni 2016",
+      "bullets": [
+        "Steuerung von Unternehmensfinanzplanung, Forecasting-Modellen und Prozessoptimierung; dabei tiefes Fachwissen zu Planungszyklen, KPIs und datenbasierten Entscheidungsprozessen aufgebaut.",
+        "Konzeption und Automatisierung von Reporting-Pipelines für volumenstarke operative Prozesse; Durchlaufzeiten um über 40 % verkürzt (Auszeichnung als Top Performer)."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Noverdo (eigenes Produkt)",
+      "summary": "Planungs-App, die Lebensträume mit der einen Aufgabe von heute verbindet. Allein konzipiert und gebaut: Produktkonzept, Storybook-Design-System, React-Web-App, Landingpage, iOS/Android-Hüllen. Start am 1. Januar 2027 im Web, im App Store und bei Google Play.",
+      "url": "https://andreiddls.github.io/about-me/noverdo.de.html"
+    },
+    {
+      "name": "Umlaut (eigenes Produkt)",
+      "summary": "App zur Vorbereitung auf die Deutschprüfung B1 mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Allein konzipiert und gebaut. Start am 1. Februar 2027.",
+      "url": "https://andreiddls.github.io/about-me/umlaut.de.html"
+    },
+    {
+      "name": "QuantPi-Plattform (Enterprise-KI-Testing & Governance)",
+      "summary": "Durchgängiges UX/UI für ein KI-Testsystem, das von 5+ Enterprise-Kunden genutzt wird. Aufbau von 10+ KI-Evaluationsmodulen und Modell-Pipelines in 3 Kernservices."
+    },
+    {
+      "name": "CostPlatform (Ablösung von SAP Fiori)",
+      "summary": "Ablösung von SAP Fiori für 20.000+ interne Banknutzer durch die Zusammenführung von 100+ fragmentierten Services in ein skalierbares Produkt. Als alleiniger Designer von der Discovery bis zum Release in 6 Monaten. NPS von 54 % in Richtung des Ziels von 80 % verbessert.",
+      "url": "https://andreiddls.github.io/about-me/sc_platform.de.html"
+    },
+    {
+      "name": "AI Hub",
+      "summary": "Enterprise-Plattform für KI-Governance zur Bewertung von LLM-Systemen anhand regulatorischer Vorgaben und Vertrauens-Frameworks (Trust-Profile, Risikomatrizen, automatisierte Bewertungs-Pipelines)."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Agentic & AI-Native UX",
+      "items": "Human-in-the-Loop-Kontrolle, Erklärbare KI (XAI), Vertrauenskalibrierung, Konfidenz-Scoring, Audit-Trails, Eskalationsdesign, Multi-Agenten-Orchestrierung"
+    },
+    {
+      "group": "Produktmanagement & UX-Strategie",
+      "items": "End-to-End Discovery & Delivery, Kundenforschung, Hypothesentests, Informationsarchitektur, Enterprise-Planungs- & ERP-Workflows, Design-Moderation"
+    },
+    {
+      "group": "Design-Systeme & technisches Verständnis",
+      "items": "Figma, Storybook, Design Tokens, Barrierefreiheit (WCAG), React, TypeScript, Schnelles KI-Prototyping, Git / CI/CD Workflows, Jira/Confluence"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Studium der Wirtschaftsinformatik (Informatik in der Wirtschaft)",
+      "school": "Humanitäre Universität, Jekaterinburg",
+      "year": "2004 - 2009"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Zertifikat Frontend-Entwicklung, Yandex Practicum",
+      "year": "2021"
+    },
+    {
+      "name": "C++-Programmierkurs, Staatliche Technische Universität Moskau (Bauman)",
+      "year": "2020"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Englisch",
+      "level": "Fließend"
+    },
+    {
+      "name": "Deutsch",
+      "level": "B1"
+    },
+    {
+      "name": "Russisch",
+      "level": "Muttersprache"
+    }
+  ]
+}

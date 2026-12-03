@@ -19,17 +19,21 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 ## Core Competencies & Skills
 - **Agentic & AI-Native UX:** Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration.
 - **Product Management & UX Strategy:** End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation.
-- **Design Systems & Engineering Fluency:** Figma, Storybook, Design Tokens, React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence.
+- **Design Systems & Engineering Fluency:** Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence.
 
 ## Work Experience
 
 ### Lead Product Designer & Product Specialist (AI Governance) · QuantPi
 *Location: Saarbrücken, Germany | Period: September 2022 – Present*
-- Lead end-to-end discovery, UX strategy, and functional delivery for an enterprise AI testing and governance platform, translating complex ML evaluation, compliance, and risk metrics into intuitive workflows.
-- Architect core agentic and AI-native UX patterns: human-in-the-loop oversight, model explainability, confidence scoring, trust calibration, audit trails, and graceful failure/escalation flows.
-- Partner continuously with enterprise customers, product managers, and ML engineers to frame problems, test interactive prototypes, and validate product increments with qualitative and quantitative evidence.
-- Own and govern scalable Figma and Storybook design systems synchronized with React codebases, utilizing AI agent orchestration, CLI workflows, and automated CI/CD pipelines to accelerate prototyping.
-- Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team execution.
+- Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows
+- Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes
+- Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development
+- Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes
+- Work closely with engineers and product teams to translate product requirements into scalable, production-ready solutions
+- Designed and built the company website in Webflow, including its structure, visual design, and interactions
+- Create sales, investor, and product presentations for both technical and non-technical audiences
+- Mentor junior designers and design students, supporting their professional development and ownership
+- Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team delivery
 
 ### Lead Product & UX Designer (Central Finance Platform) · Sberbank Central Finance Dept, HQ
 *Location: Moscow | Period: June 2018 – August 2022*
@@ -56,11 +60,11 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
 
 ## Education
-- **Degree in Computer Science (C++ Programming)**, University of Humanities, Yekaterinburg (2020)
-- **Specialist Degree in Applied Informatics in Economics (Wirtschaftsinformatik)**, Ural College of Economics and Management (2009)
+- **Degree in Computer Science in Economics (Wirtschaftsinformatik)**, University of Humanities, Yekaterinburg (2004 - 2009)
 
 ## Certifications
 - **Frontend Developer Certification, Yandex Practicum** (2021)
+- **C++ Programming Course, Bauman Moscow State Technical University** (2020)
 
 ## Languages
 - English: Fluent

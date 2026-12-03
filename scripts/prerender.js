@@ -1,16 +1,23 @@
 const fs = require('fs');
 const path = require('path');
 
+const { SWITCH_HEAD, SWITCH_BODY, SITE, LANGS, PAGES, UI, pageFile, pageUrl, localizeTemplate, localizeLinks, renderLangSwitch, renderAlternates } = require('./i18n');
+
 const root = path.join(__dirname, '..');
-const data = JSON.parse(fs.readFileSync(path.join(root, 'data/cv-data.json'), 'utf8'));
+// set per language by the build loop below
+let lang = 'en';
+let t = UI.en;
+let data = null;
+// English data lives in data/, translations in data/<lang>/ under the same file names.
+const readData = (file) => fs.readFileSync(path.join(root, 'data', lang === 'en' ? '' : lang, file), 'utf8');
 const template = fs.readFileSync(path.join(root, 'index.template.html'), 'utf8');
 let scData = null;
 const scTemplate = fs.readFileSync(path.join(root, 'sc_platform.template.html'), 'utf8');
 
 const SKILL_CATEGORIES = [
-  { key: 'ai', label: 'Agentic & AI-Native UX' },
-  { key: 'product', label: 'Product Management & UX Strategy' },
-  { key: 'systems', label: 'Design Systems & Engineering Fluency' },
+  { key: 'ai', label: 'skillAi' },
+  { key: 'product', label: 'skillProduct' },
+  { key: 'systems', label: 'skillSystems' },
 ];
 
 function escapeHtml(text) {
@@ -25,7 +32,7 @@ function escapeHtml(text) {
 function periodToDatetime(period) {
   const years = String(period).match(/\d{4}/g);
   if (!years) return '';
-  const isPresent = /present/i.test(period);
+  const isPresent = /present|heute/i.test(period);
   if (isPresent) return years[0];
   if (years.length >= 2) return `${years[0]}/${years[1]}`;
   return years[0];
@@ -33,8 +40,11 @@ function periodToDatetime(period) {
 
 function formatAchievementText(text) {
   const escaped = escapeHtml(text);
+  const leadingNumber = lang === 'de'
+    ? /^(\d+(?:\.\d{3})*(?:\s?%|\s+Monate|[Kk]?\+?))(.*)$/
+    : /^(\d+(?:[Kk]?\+?|%|(?:\s+(?:months|core)))?)(.*)$/;
   return escaped.replace(
-    /^(\d+(?:[Kk]?\+?|%|(?:\s+(?:months|core)))?)(.*)$/,
+    leadingNumber,
     '<strong>$1</strong>$2'
   );
 }
@@ -81,16 +91,16 @@ function renderAbout() {
         new RegExp(`(${yearsExp}\\+)`, 'g'),
         `<span class="exp-years-count" data-start-year="${startYear}">$1</span>`
       );
-      const withTypography = formatTypography(withSpan);
+      const withTypography = lang === 'en' ? formatTypography(withSpan) : withSpan;
       return `                            <p class="about-text">${withTypography}</p>`;
     })
     .join('\n');
 
   const availability = about.availability;
   const availabilityHtml = availability
-    ? `                            <ul class="about-facts" aria-label="Availability">
-                                <li><strong>Work authorization:</strong> ${escapeHtml(availability.workAuthorization)}</li>
-                                <li><strong>Based in:</strong> ${escapeHtml(availability.basedIn)}</li>
+    ? `                            <ul class="about-facts" aria-label="${t.availability}">
+                                <li><strong>${t.workAuthorization}:</strong> ${escapeHtml(availability.workAuthorization)}</li>
+                                <li><strong>${t.basedIn}:</strong> ${escapeHtml(availability.basedIn)}</li>
                             </ul>`
     : '';
 
@@ -107,7 +117,7 @@ function renderAbout() {
                                     <h1>${escapeHtml(about.name)}</h1>
                                     <p class="subtitle"><span class="subtitle-role">${escapeHtml(about.subtitle)}</span> <span class="subtitle-loc">${escapeHtml(about.locationEmoji || '📍')} ${escapeHtml(about.location)}</span></p>
                                 </div>
-                                <nav class="about-links" aria-label="Contact links">
+                                <nav class="about-links" aria-label="${t.contactLinks}">
                                     <a href="${escapeHtml(about.links.linkedin)}" target="_blank" rel="noopener" class="link-chip">
                                         <svg class="icon" viewBox="-2 -2 28 28" fill="currentColor" aria-hidden="true">
                                             <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -127,21 +137,21 @@ function renderAbout() {
                                             </svg>
                                             <span>CV</span>
                                         </a>
-                                        <button type="button" class="link-chip link-cv cv-split-toggle" aria-haspopup="true" aria-expanded="false" aria-label="CV options">
+                                        <button type="button" class="link-chip link-cv cv-split-toggle" aria-haspopup="true" aria-expanded="false" aria-label="${t.cvOptions}">
                                             <svg class="icon cv-split-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
                                             </svg>
                                         </button>
                                         <div class="cv-menu" role="menu" hidden>
-                                            <a role="menuitem" href="${escapeHtml(about.links.cvPdf)}" target="_blank" rel="noopener">Download PDF</a>
-                                            <a role="menuitem" href="${escapeHtml(about.links.cvPage || 'cv.html')}">Open as web page</a>
+                                            <a role="menuitem" href="${escapeHtml(about.links.cvPdf)}" target="_blank" rel="noopener">${t.downloadPdf}</a>
+                                            <a role="menuitem" href="${escapeHtml(about.links.cvPage || 'cv.html')}">${t.openAsPage}</a>
                                         </div>
                                     </div>
                                 </nav>
                             </div>
                         </header>
                         <section aria-labelledby="about-title">
-                            <h2 id="about-title">About</h2>
+                            <h2 id="about-title">${t.about}</h2>
                             <div class="about-paragraphs">
 ${paragraphHtml}
                             </div>
@@ -153,7 +163,7 @@ ${availabilityHtml}
 
 function renderProjects() {
   return data.projects.map((project) => {
-    const isNda = project.status === 'Under NDA';
+    const isNda = /NDA/.test(project.status);
     const hasLink = !!project.link;
     const statusClass = isNda ? 'project-status status-nda' : 'project-status';
     const lockIcon = isNda
@@ -184,12 +194,12 @@ ${project.achievements.map((ach) => `                                <li class="
 
     const clientsHtml = project.clients?.length
       ? `
-                            <p class="project-clients"><span class="project-clients-label">Customers &amp; partners</span> ${project.clients.map((c) => escapeHtml(c)).join(' · ')}</p>`
+                            <p class="project-clients"><span class="project-clients-label">${t.clients}</span> ${project.clients.map((c) => escapeHtml(c)).join(' · ')}</p>`
       : '';
 
     const tagsHtml = project.tags?.length
       ? `
-                            <ul class="project-tags" aria-label="Project tags">
+                            <ul class="project-tags" aria-label="${t.projectTags}">
 ${project.tags.map((tag) => `                                <li><span class="project-tag">${escapeHtml(tag)}</span></li>`).join('\n')}
                             </ul>`
       : '';
@@ -198,8 +208,8 @@ ${project.tags.map((tag) => `                                <li><span class="pr
     if (isNda) {
       contentHtml = `
                             <div class="project-nda-expand-wrap">
-                                <button type="button" class="project-expand-btn" aria-expanded="false" aria-label="Toggle project details">
-                                    <span class="expand-btn-text">Show details</span>
+                                <button type="button" class="project-expand-btn" aria-expanded="false" aria-label="${t.toggleDetails}">
+                                    <span class="expand-btn-text">${t.showDetails}</span>
                                     <svg class="expand-btn-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                         <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
                                     </svg>
@@ -248,7 +258,7 @@ ${exp.highlights.map((h) => `                                    <li>${escapeHtm
 
     return `                            <article class="exp-item">
                                 <header class="exp-header">
-                                    <h3 class="exp-heading">${escapeHtml(exp.role)} at ${escapeHtml(exp.company)}</h3>
+                                    <h3 class="exp-heading">${escapeHtml(exp.role)} ${t.at} ${escapeHtml(exp.company)}</h3>
                                     <time class="exp-period" datetime="${escapeHtml(periodToDatetime(exp.period))}">${escapeHtml(exp.period)}</time>
                                 </header>${locationHtml}
 ${descriptionHtml}${highlightsHtml}
@@ -262,7 +272,7 @@ function renderSkills() {
     if (!items?.length) return '';
 
     return `                            <div class="skill-category">
-                                <h3 class="skill-category-title">${escapeHtml(cat.label)}</h3>
+                                <h3 class="skill-category-title">${escapeHtml(t[cat.label])}</h3>
                                 <ul class="skill-tags">
 ${items.map((skill) => `                                    <li><span class="skill-tag${stackIconsHtml(skill) ? ' has-icon' : ''}">${stackIconsHtml(skill)}${escapeHtml(skill)}</span></li>`).join('\n')}
                                 </ul>
@@ -289,7 +299,7 @@ function renderEducation() {
     if (data.education?.length) {
       html += '<div class="section-divider" aria-hidden="true"></div>';
     }
-    html += '<h3 class="cert-heading">Certifications</h3>';
+    html += `<h3 class="cert-heading">${t.certifications}</h3>`;
     html += '<ul class="cert-list">';
     html += data.certifications.map((cert) => `
                             <li class="cert-item">
@@ -335,10 +345,24 @@ function replaceBlock(source, name, content) {
   return source.replace(regex, `<!-- PRERENDER_${name} -->\n${content}\n                <!-- /PRERENDER_${name} -->`);
 }
 
-let output = template;
+// Localizes links, then adds the language switch and hreflang tags.
+function writePage(page, html) {
+  let out = localizeLinks(html, lang);
+  out = replaceBlock(out, 'LANG_SWITCH', renderLangSwitch(page, lang));
+  out = replaceBlock(out, 'ALTERNATES', `${renderAlternates(page)}\n${SWITCH_HEAD}`);
+  out = replaceBlock(out, 'LANG_SWITCH_SCRIPT', SWITCH_BODY);
+  fs.writeFileSync(path.join(root, pageFile(page, lang)), out);
+}
+
+for (lang of LANGS) {
+t = UI[lang];
+data = JSON.parse(readData('cv-data.json'));
+
+let output = localizeTemplate(template, 'index', lang);
 const expStartYear = data.about.experienceStartYear || 2016;
 const currentYearsExp = Math.max(1, new Date().getFullYear() - expStartYear);
 output = output.replace(/\b\d+\+\s+years of (digital product )?experience\b/gi, (_, kind) => `${currentYearsExp}+ years of ${kind || ''}experience`);
+output = output.replace(/\b\d+\+\s+Jahren\b/g, `${currentYearsExp}+ Jahren`);
 output = replaceBlock(output, 'ABOUT', renderAbout());
 output = replaceBlock(output, 'PROJECTS', renderProjects());
 output = replaceBlock(output, 'EXPERIENCE', renderExperience());
@@ -346,8 +370,8 @@ output = replaceBlock(output, 'SKILLS', renderSkills());
 output = replaceBlock(output, 'EDUCATION', renderEducation());
 output = replaceBlock(output, 'LANGUAGES', renderLanguages());
 
-fs.writeFileSync(path.join(root, 'index.html'), output);
-console.log('Prerendered index.html from cv-data.json');
+writePage('index', output);
+console.log(`Prerendered ${pageFile('index', lang)}`);
 
 // ── Cost Platform case study ──────────────────────────────────────────
 
@@ -566,6 +590,10 @@ function renderScProjectInfo() {
                     </div>
 `
     : '';
+  const siteHtml = info.site
+    ? `
+                    <a class="project-site-link" href="${escapeHtml(info.site.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(info.site.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>`
+    : '';
   return `                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
 ${brandHtml}${renderScProjectInfoField(info.role)}
 ${renderScProjectInfoField(info.timeline)}
@@ -575,7 +603,7 @@ ${renderScProjectInfoField(info.team)}
                         <div style="display: flex; flex-wrap: wrap; gap: var(--space-1);">
 ${info.stack.items.map(renderStackTag).join('\n')}
                         </div>
-                    </div>
+                    </div>${siteHtml}
                 </div>`;
 }
 
@@ -606,37 +634,36 @@ const SC_BASE = {
 };
 
 for (const cs of CASE_STUDIES) {
-  scData = JSON.parse(fs.readFileSync(path.join(root, cs.data), 'utf8'));
+  scData = JSON.parse(readData(path.basename(cs.data)));
+  const page = cs.out.replace('.html', '');
   let out = scTemplate;
-  if (!cs.charts) {
+  if (!cs.charts || lang !== 'en') {
     const m = scData.meta;
     const swap = (from, to) => { out = out.split(from).join(to); };
-    swap(SC_BASE.ldDescription, escapeHtml(m.description));
-    swap(SC_BASE.ogDescription, escapeHtml(m.description));
+    swap(SC_BASE.ldDescription, escapeHtml(m.ogDescription || m.description));
+    swap(SC_BASE.ogDescription, escapeHtml(m.ogDescription || m.description));
     swap(SC_BASE.description, escapeHtml(m.description));
     swap(SC_BASE.title, escapeHtml(m.title));
     swap(SC_BASE.headline, escapeHtml(m.headline));
-    swap(SC_BASE.url, m.canonical);
+    swap(SC_BASE.url, pageUrl(page, 'en'));
     swap(SC_BASE.about, JSON.stringify(m.about));
-    out = out.replace(/\n    <script type="module">\s*import scPlatformData[\s\S]*?<\/script>/, '');
   }
+  if (!cs.charts) out = out.replace(/\n    <script type="module">\s*import scPlatformData[\s\S]*?<\/script>/, '');
+  out = localizeTemplate(out, 'caseStudy', lang);
   out = replaceBlock(out, 'HERO', renderScHero());
   out = replaceBlock(out, 'STEPS', renderScSteps());
   out = replaceBlock(out, 'PROJECT_INFO', renderScProjectInfo());
   out = replaceBlock(out, 'KEY_ACHIEVEMENTS', renderScKeyAchievements());
-  fs.writeFileSync(path.join(root, cs.out), out);
-  console.log(`Prerendered ${cs.out} from ${path.basename(cs.data)}`);
+  writePage(page, out);
+  console.log(`Prerendered ${pageFile(page, lang)}`);
 }
 
 // ── Full CV page + llms.txt (both generated from data/cv-full.json) ───
 // One source of truth, so the visible page, the agent-facing text file and
 // the structured data can never drift apart on facts like headcount or dates.
 
-const cv = JSON.parse(
-  fs.readFileSync(path.join(root, 'data/cv-full.json'), 'utf8').replace(/\{yearsExp\}/g, String(currentYearsExp))
-);
+const cv = JSON.parse(readData('cv-full.json').replace(/\{yearsExp\}/g, String(currentYearsExp)));
 const cvTemplate = fs.readFileSync(path.join(root, 'cv.template.html'), 'utf8');
-const SITE = 'https://andreiddls.github.io/about-me/';
 
 function renderCvJsonLd() {
   const ld = {
@@ -741,58 +768,58 @@ ${job.bullets.map((b) => `                                <li>${escapeHtml(b)}</
   return `            <article class="bento-tile">
                 <div class="tile-content">
                     <div class="cv-topbar">
-                        <nav class="cv-breadcrumb" aria-label="Breadcrumb">
+                        <nav class="cv-breadcrumb" aria-label="${t.breadcrumb}">
                             <a href="index.html">← Portfolio</a>
                         </nav>
-                        <a class="link-chip link-cv" href="${escapeHtml(m.cvPdf)}" target="_blank" rel="noopener">Download CV as PDF</a>
+                        <a class="link-chip link-cv" href="${escapeHtml(m.cvPdf)}" target="_blank" rel="noopener">${t.downloadCv}</a>
                     </div>
                     <header class="cv-header">
                         <h1>${escapeHtml(m.name)}</h1>
                         <p class="subtitle">${escapeHtml(m.title)} · ${escapeHtml(m.location)}</p>
                         <ul class="cv-facts">
-                            <li><strong>Work authorization:</strong> ${escapeHtml(cv.availability.workAuthorization)}</li>
-                            <li><strong>Based in:</strong> ${escapeHtml(cv.availability.basedIn)}</li>
-                            <li><strong>Contact:</strong> <a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a> · <a href="${escapeHtml(m.linkedin)}" rel="noopener">LinkedIn</a> · <a href="${escapeHtml(m.github)}" rel="noopener">GitHub</a></li>
+                            <li><strong>${t.workAuthorization}:</strong> ${escapeHtml(cv.availability.workAuthorization)}</li>
+                            <li><strong>${t.basedIn}:</strong> ${escapeHtml(cv.availability.basedIn)}</li>
+                            <li><strong>${t.contact}:</strong> <a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a> · <a href="${escapeHtml(m.linkedin)}" rel="noopener">LinkedIn</a> · <a href="${escapeHtml(m.github)}" rel="noopener">GitHub</a></li>
                         </ul>
                     </header>
 
                     <section aria-labelledby="cv-summary-title">
-                        <h2 id="cv-summary-title">Profile</h2>
+                        <h2 id="cv-summary-title">${t.profile}</h2>
                         <p class="cv-text">${escapeHtml(cv.summary)}</p>
                     </section>
 
                     <section aria-labelledby="cv-experience-title">
-                        <h2 id="cv-experience-title">Experience</h2>
+                        <h2 id="cv-experience-title">${t.experience}</h2>
 ${experienceHtml}
                     </section>
 
                     <section aria-labelledby="cv-projects-title">
-                        <h2 id="cv-projects-title">Selected Projects</h2>
+                        <h2 id="cv-projects-title">${t.projects}</h2>
                         <ul class="cv-projects">
 ${projectsHtml}
                         </ul>
                     </section>
 
                     <section aria-labelledby="cv-skills-title">
-                        <h2 id="cv-skills-title">Skills &amp; Toolkit</h2>
+                        <h2 id="cv-skills-title">${t.skills}</h2>
                         <div class="cv-skills">
 ${skillsHtml}
                         </div>
                     </section>
 
                     <section aria-labelledby="cv-education-title">
-                        <h2 id="cv-education-title">Education</h2>
+                        <h2 id="cv-education-title">${t.education}</h2>
                         <ul class="cv-edu-list">
 ${educationHtml}
                         </ul>
-                        <h2 id="cv-certifications-title">Certifications</h2>
+                        <h2 id="cv-certifications-title">${t.certifications}</h2>
                         <ul class="cv-edu-list">
 ${certsHtml}
                         </ul>
                     </section>
 
                     <section aria-labelledby="cv-languages-title">
-                        <h2 id="cv-languages-title">Languages</h2>
+                        <h2 id="cv-languages-title">${t.languages}</h2>
                         <ul class="cv-languages">
 ${languagesHtml}
                         </ul>
@@ -801,11 +828,11 @@ ${languagesHtml}
             </article>`;
 }
 
-let cvOutput = cvTemplate;
+let cvOutput = localizeTemplate(cvTemplate, 'cv', lang);
 cvOutput = replaceBlock(cvOutput, 'CV_JSONLD', renderCvJsonLd());
 cvOutput = replaceBlock(cvOutput, 'CV', renderCvBody());
-fs.writeFileSync(path.join(root, 'cv.html'), cvOutput);
-console.log('Prerendered cv.html from cv-full.json');
+writePage('cv', cvOutput);
+console.log(`Prerendered ${pageFile('cv', lang)}`);
 
 function renderLlmsTxt() {
   const m = cv.meta;
@@ -856,16 +883,15 @@ function renderLlmsTxt() {
   return lines.join('\n');
 }
 
-fs.writeFileSync(path.join(root, 'public/llms.txt'), renderLlmsTxt());
-console.log('Generated public/llms.txt from cv-full.json');
+// llms.txt is for agents and stays English only
+if (lang === 'en') {
+  fs.writeFileSync(path.join(root, 'public/llms.txt'), renderLlmsTxt());
+  console.log('Generated public/llms.txt from cv-full.json');
+}
+} // end of the per-language loop
 
-const SITEMAP_URLS = [
-  { loc: SITE, priority: '1.0' },
-  { loc: `${SITE}cv.html`, priority: '0.9' },
-  { loc: `${SITE}sc_platform.html`, priority: '0.8' },
-  { loc: `${SITE}noverdo.html`, priority: '0.8' },
-  { loc: `${SITE}umlaut.html`, priority: '0.8' },
-];
+const SITEMAP_PRIORITY = { index: '1.0', cv: '0.9' };
+const SITEMAP_URLS = LANGS.flatMap((l) => PAGES.map((page) => ({ loc: pageUrl(page, l), priority: SITEMAP_PRIORITY[page] || '0.8' })));
 
 fs.writeFileSync(
   path.join(root, 'public/sitemap.xml'),

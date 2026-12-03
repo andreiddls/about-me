@@ -10,7 +10,7 @@
     "prebuild": "node scripts/prerender.js",
     "dev": "vite",
     "build": "vite build",
-    "cv:pdf": "node scripts/generate-cv-pdf.js"
+    "cv:pdf": "node scripts/generate-cv-pdf.js && node scripts/generate-cv-pdf.js de"
   },
   "keywords": [],
   "author": "",
