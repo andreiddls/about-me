@@ -7,6 +7,7 @@ const STRINGS = {
         showDetails: 'Show details',
         hideDetails: 'Hide details',
         viewProject: 'View Project Details',
+        openImage: 'Open full size',
         highlights: 'Key Highlights',
         metrics: { beforeNPS: 'NPS Before', targetNPS: 'NPS Target', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback Messages', pilotUsers: 'Pilot Users', timeline: 'Timeline' },
     },
@@ -16,6 +17,7 @@ const STRINGS = {
         showDetails: 'Details anzeigen',
         hideDetails: 'Details ausblenden',
         viewProject: 'Projektdetails ansehen',
+        openImage: 'In voller Größe öffnen',
         highlights: 'Highlights',
         metrics: { beforeNPS: 'NPS vorher', targetNPS: 'NPS-Ziel', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback-Nachrichten', pilotUsers: 'Pilotnutzer', timeline: 'Zeitraum' },
     },
@@ -271,6 +273,17 @@ function openProjectModal(project) {
         </div>
     ` : '';
 
+    // diagrams are too detailed for a phone-sized modal, so they open full size on tap
+    const imageHtml = project.image ? `
+        <figure class="modal-figure">
+            <a href="${escapeHtml(project.image.src)}" target="_blank" rel="noopener">
+                <img src="${escapeHtml(project.image.src)}" alt="${escapeHtml(project.image.alt)}" width="${Number(project.image.width)}" height="${Number(project.image.height)}">
+            </a>
+            <figcaption><a href="${escapeHtml(project.image.src)}" target="_blank" rel="noopener">${t.openImage}</a></figcaption>
+        </figure>
+    ` : '';
+    overlay.querySelector('.modal-content')?.classList.toggle('has-image', Boolean(project.image));
+
     body.innerHTML = `
         <h2>${escapeHtml(project.name)}</h2>
         <div style="display: flex; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4);">
@@ -279,6 +292,7 @@ function openProjectModal(project) {
             <span class="project-status">${escapeHtml(project.status)}</span>
         </div>
         <p>${escapeHtml(project.description)}</p>
+        ${imageHtml}
         ${project.highlights ? `
             <h3>${t.highlights}</h3>
             <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: var(--space-5);">

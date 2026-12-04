@@ -53,10 +53,10 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 - Designed and automated reporting pipelines across high-volume operational streams, reducing cycle times by over 40% (recognized as Top Performer).
 
 ## Key Projects & Impact
-1. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play. Case study: https://andreiddls.github.io/about-me/noverdo.html
-2. **Umlaut (personal product):** German B1 exam prep app with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo. Launching 1 February 2027. Case study: https://andreiddls.github.io/about-me/umlaut.html
-3. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
-4. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
+1. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
+2. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
+3. **Umlaut (personal product):** German B1 exam prep app with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo. Launching 1 February 2027. Case study: https://andreiddls.github.io/about-me/umlaut.html
+4. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play. Case study: https://andreiddls.github.io/about-me/noverdo.html
 5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
 
 ## Education

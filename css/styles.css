@@ -1658,6 +1658,40 @@ h3 {
     margin-bottom: var(--space-4);
 }
 
+.modal-content.has-image {
+    max-width: 64rem;
+    max-height: 92vh;
+}
+
+.modal-figure {
+    margin: 0 0 var(--space-4);
+}
+
+.modal-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    /* the diagram is drawn on black, also in the light theme */
+    background: #000;
+}
+
+.modal-figure figcaption {
+    margin-top: var(--space-2);
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+.modal-figure figcaption a {
+    color: var(--accent-blue);
+}
+
+@media (max-width: 639px) {
+    .modal-overlay {
+        padding: var(--space-3);
+    }
+}
+
 .modal-metrics {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

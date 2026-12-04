@@ -121,54 +121,6 @@
   },
   "projects": [
     {
-      "id": "noverdo",
-      "name": "Noverdo",
-      "company": "Personal product",
-      "period": "2026 - Present",
-      "status": "Launching Jan 2027",
-      "description": "A planning product that cascades life goals into the one task of today. I own it end to end: discovery, planning architecture, human-in-the-loop AI cleanup, a Storybook design system and delivery to web, iOS and Android.",
-      "tags": [
-        "Agentic UX",
-        "Planning Workflows",
-        "Design System",
-        "Product Discovery"
-      ],
-      "achievements": [
-        "Planning cascade from life goals to today",
-        "Human-in-the-loop AI: consent, diff review, undo",
-        "86-component Storybook design system",
-        "Web, iOS and Android from one codebase"
-      ],
-      "icon": "projects/noverdo.png",
-      "link": "noverdo.html",
-      "site": {
-        "url": "https://noverdo.com/",
-        "label": "noverdo.com"
-      }
-    },
-    {
-      "id": "umlaut",
-      "name": "Umlaut",
-      "company": "Personal product",
-      "period": "2026 - Present",
-      "status": "Launching Feb 2027",
-      "description": "A German exam-prep product with an AI coach, spaced-repetition cards and a 16-week plan. A hands-on study of explainable AI: reasons instead of verdicts, protected human edits, rate limits and graceful failure.",
-      "tags": [
-        "Explainable AI",
-        "AI-Native UX",
-        "Product Discovery",
-        "Firebase"
-      ],
-      "achievements": [
-        "Explainable AI coach with follow-up questions",
-        "Rules for what AI may change and what stays human",
-        "Quota handling and graceful degradation",
-        "16-week plan, spaced repetition, 6 UI languages"
-      ],
-      "icon": "projects/umlaut.png",
-      "link": "umlaut.html"
-    },
-    {
       "id": "quantpi",
       "name": "QuantPi Platform",
       "company": "QuantPi",
@@ -187,6 +139,12 @@
         "5+ enterprise clients supported",
         "End to end platform ownership"
       ],
+      "image": {
+        "src": "projects/quantpi/platform.jpg",
+        "alt": "QuantPi Platform overview: upstream systems connect via MCP to the validation engine, which tests any dataset or AI model and passes results such as audit trails and model cards to downstream systems",
+        "width": 2400,
+        "height": 1263
+      },
       "icon": "projects/quantpi.svg",
       "site": {
         "url": "https://quantpi.com",
@@ -199,30 +157,6 @@
         "StepStone",
         "10+ more"
       ]
-    },
-    {
-      "id": "sc_platform",
-      "name": "AI Hub",
-      "company": "QuantPi",
-      "period": "2023",
-      "status": "Under NDA",
-      "description": "Design of an enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks. Designed Trust Profiles, risk matrices, and automated assessment workflows.",
-      "tags": [
-        "Enterprise",
-        "React",
-        "Material Design"
-      ],
-      "achievements": [
-        "50+ compliance checks automated",
-        "Risk evaluation workflows simplified",
-        "Multi framework AI governance",
-        "Trust assessment automation"
-      ],
-      "icon": "projects/quantpi.svg",
-      "site": {
-        "url": "https://quantpi.com",
-        "label": "quantpi.com"
-      }
     },
     {
       "id": "costplatform",
@@ -254,6 +188,78 @@
         "6 months from concept to launch"
       ],
       "icon": "projects/costplatform.svg"
+    },
+    {
+      "id": "umlaut",
+      "name": "Umlaut",
+      "company": "Personal product",
+      "period": "2026 - Present",
+      "status": "Launching Feb 2027",
+      "description": "A German exam-prep product with an AI coach, spaced-repetition cards and a 16-week plan. A hands-on study of explainable AI: reasons instead of verdicts, protected human edits, rate limits and graceful failure.",
+      "tags": [
+        "Explainable AI",
+        "AI-Native UX",
+        "Product Discovery",
+        "Firebase"
+      ],
+      "achievements": [
+        "Explainable AI coach with follow-up questions",
+        "Rules for what AI may change and what stays human",
+        "Quota handling and graceful degradation",
+        "16-week plan, spaced repetition, 6 UI languages"
+      ],
+      "icon": "projects/umlaut.png",
+      "link": "umlaut.html"
+    },
+    {
+      "id": "noverdo",
+      "name": "Noverdo",
+      "company": "Personal product",
+      "period": "2026 - Present",
+      "status": "Launching Jan 2027",
+      "description": "A planning product that cascades life goals into the one task of today. I own it end to end: discovery, planning architecture, human-in-the-loop AI cleanup, a Storybook design system and delivery to web, iOS and Android.",
+      "tags": [
+        "Agentic UX",
+        "Planning Workflows",
+        "Design System",
+        "Product Discovery"
+      ],
+      "achievements": [
+        "Planning cascade from life goals to today",
+        "Human-in-the-loop AI: consent, diff review, undo",
+        "86-component Storybook design system",
+        "Web, iOS and Android from one codebase"
+      ],
+      "icon": "projects/noverdo.png",
+      "link": "noverdo.html",
+      "site": {
+        "url": "https://noverdo.com/",
+        "label": "noverdo.com"
+      }
+    },
+    {
+      "id": "sc_platform",
+      "name": "AI Hub",
+      "company": "QuantPi",
+      "period": "2023",
+      "status": "Under NDA",
+      "description": "Design of an enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks. Designed Trust Profiles, risk matrices, and automated assessment workflows.",
+      "tags": [
+        "Enterprise",
+        "React",
+        "Material Design"
+      ],
+      "achievements": [
+        "50+ compliance checks automated",
+        "Risk evaluation workflows simplified",
+        "Multi framework AI governance",
+        "Trust assessment automation"
+      ],
+      "icon": "projects/quantpi.svg",
+      "site": {
+        "url": "https://quantpi.com",
+        "label": "quantpi.com"
+      }
     }
   ],
   "education": [

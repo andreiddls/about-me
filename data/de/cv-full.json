@@ -68,16 +68,6 @@
   ],
   "projects": [
     {
-      "name": "Noverdo (eigenes Produkt)",
-      "summary": "Planungs-App, die Lebensträume mit der einen Aufgabe von heute verbindet. Allein konzipiert und gebaut: Produktkonzept, Storybook-Design-System, React-Web-App, Landingpage, iOS/Android-Hüllen. Start am 1. Januar 2027 im Web, im App Store und bei Google Play.",
-      "url": "https://andreiddls.github.io/about-me/noverdo.de.html"
-    },
-    {
-      "name": "Umlaut (eigenes Produkt)",
-      "summary": "App zur Vorbereitung auf die Deutschprüfung B1 mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Allein konzipiert und gebaut. Start am 1. Februar 2027.",
-      "url": "https://andreiddls.github.io/about-me/umlaut.de.html"
-    },
-    {
       "name": "QuantPi-Plattform (Enterprise-KI-Testing & Governance)",
       "summary": "Durchgängiges UX/UI für ein KI-Testsystem, das von 5+ Enterprise-Kunden genutzt wird. Aufbau von 10+ KI-Evaluationsmodulen und Modell-Pipelines in 3 Kernservices."
     },
@@ -85,6 +75,16 @@
       "name": "CostPlatform (Ablösung von SAP Fiori)",
       "summary": "Ablösung von SAP Fiori für 20.000+ interne Banknutzer durch die Zusammenführung von 100+ fragmentierten Services in ein skalierbares Produkt. Als alleiniger Designer von der Discovery bis zum Release in 6 Monaten. NPS von 54 % in Richtung des Ziels von 80 % verbessert.",
       "url": "https://andreiddls.github.io/about-me/sc_platform.de.html"
+    },
+    {
+      "name": "Umlaut (eigenes Produkt)",
+      "summary": "App zur Vorbereitung auf die Deutschprüfung B1 mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Allein konzipiert und gebaut. Start am 1. Februar 2027.",
+      "url": "https://andreiddls.github.io/about-me/umlaut.de.html"
+    },
+    {
+      "name": "Noverdo (eigenes Produkt)",
+      "summary": "Planungs-App, die Lebensträume mit der einen Aufgabe von heute verbindet. Allein konzipiert und gebaut: Produktkonzept, Storybook-Design-System, React-Web-App, Landingpage, iOS/Android-Hüllen. Start am 1. Januar 2027 im Web, im App Store und bei Google Play.",
+      "url": "https://andreiddls.github.io/about-me/noverdo.de.html"
     },
     {
       "name": "AI Hub",

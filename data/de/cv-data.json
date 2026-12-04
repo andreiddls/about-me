@@ -121,54 +121,6 @@
   },
   "projects": [
     {
-      "id": "noverdo",
-      "name": "Noverdo",
-      "company": "Eigenes Produkt",
-      "period": "2026 - heute",
-      "status": "Start Jan. 2027",
-      "description": "Eine Planungs-App, die Lebensziele bis zur einen Aufgabe von heute herunterbricht. Ich verantworte sie komplett: Discovery, Planungsarchitektur, KI-Aufräumen mit Human-in-the-Loop, ein Storybook-Design-System und die Auslieferung für Web, iOS und Android.",
-      "tags": [
-        "Agentic UX",
-        "Planungsworkflows",
-        "Design-System",
-        "Product Discovery"
-      ],
-      "achievements": [
-        "Planungskaskade von Lebenszielen bis heute",
-        "Human-in-the-Loop-KI: Einwilligung, Diff-Review, Rückgängig",
-        "86 Komponenten im Storybook-Design-System",
-        "Web, iOS und Android aus einer Codebasis"
-      ],
-      "icon": "projects/noverdo.png",
-      "link": "noverdo.html",
-      "site": {
-        "url": "https://noverdo.com/",
-        "label": "noverdo.com"
-      }
-    },
-    {
-      "id": "umlaut",
-      "name": "Umlaut",
-      "company": "Eigenes Produkt",
-      "period": "2026 - heute",
-      "status": "Start Feb. 2027",
-      "description": "Eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, Karteikarten mit Spaced Repetition und 16-Wochen-Plan. Eine praktische Studie zu erklärbarer KI: Begründungen statt Urteile, geschützte manuelle Änderungen, Rate Limits und Graceful Failure.",
-      "tags": [
-        "Erklärbare KI",
-        "AI-Native UX",
-        "Product Discovery",
-        "Firebase"
-      ],
-      "achievements": [
-        "Erklärbarer KI-Coach mit Rückfragen",
-        "Regeln, was KI ändern darf und was beim Menschen bleibt",
-        "Umgang mit Kontingenten und Graceful Degradation",
-        "16-Wochen-Plan, Spaced Repetition, 6 UI-Sprachen"
-      ],
-      "icon": "projects/umlaut.png",
-      "link": "umlaut.html"
-    },
-    {
       "id": "quantpi",
       "name": "QuantPi-Plattform",
       "company": "QuantPi",
@@ -187,6 +139,12 @@
         "5+ Enterprise-Kunden betreut",
         "Durchgängige Plattformverantwortung"
       ],
+      "image": {
+        "src": "projects/quantpi/platform.jpg",
+        "alt": "Überblick über die QuantPi-Plattform: Vorgelagerte Systeme sind per MCP an die Validation Engine angebunden, die beliebige Datensätze oder KI-Modelle testet und Ergebnisse wie Audit Trails und Model Cards an nachgelagerte Systeme übergibt",
+        "width": 2400,
+        "height": 1263
+      },
       "icon": "projects/quantpi.svg",
       "site": {
         "url": "https://quantpi.com",
@@ -199,30 +157,6 @@
         "StepStone",
         "10+ weitere"
       ]
-    },
-    {
-      "id": "sc_platform",
-      "name": "AI Hub",
-      "company": "QuantPi",
-      "period": "2023",
-      "status": "Unter NDA",
-      "description": "Design einer Enterprise-Plattform für KI-Governance zur Bewertung von LLM-Systemen anhand regulatorischer Vorgaben und Vertrauens-Frameworks. Entwurf von Trust-Profilen, Risikomatrizen und automatisierten Bewertungsworkflows.",
-      "tags": [
-        "Enterprise",
-        "React",
-        "Material Design"
-      ],
-      "achievements": [
-        "50+ Compliance-Checks automatisiert",
-        "Workflows zur Risikobewertung vereinfacht",
-        "KI-Governance über mehrere Frameworks",
-        "Automatisierte Vertrauensbewertung"
-      ],
-      "icon": "projects/quantpi.svg",
-      "site": {
-        "url": "https://quantpi.com",
-        "label": "quantpi.com"
-      }
     },
     {
       "id": "costplatform",
@@ -254,6 +188,78 @@
         "6 Monate vom Konzept bis zum Launch"
       ],
       "icon": "projects/costplatform.svg"
+    },
+    {
+      "id": "umlaut",
+      "name": "Umlaut",
+      "company": "Eigenes Produkt",
+      "period": "2026 - heute",
+      "status": "Start Feb. 2027",
+      "description": "Eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, Karteikarten mit Spaced Repetition und 16-Wochen-Plan. Eine praktische Studie zu erklärbarer KI: Begründungen statt Urteile, geschützte manuelle Änderungen, Rate Limits und Graceful Failure.",
+      "tags": [
+        "Erklärbare KI",
+        "AI-Native UX",
+        "Product Discovery",
+        "Firebase"
+      ],
+      "achievements": [
+        "Erklärbarer KI-Coach mit Rückfragen",
+        "Regeln, was KI ändern darf und was beim Menschen bleibt",
+        "Umgang mit Kontingenten und Graceful Degradation",
+        "16-Wochen-Plan, Spaced Repetition, 6 UI-Sprachen"
+      ],
+      "icon": "projects/umlaut.png",
+      "link": "umlaut.html"
+    },
+    {
+      "id": "noverdo",
+      "name": "Noverdo",
+      "company": "Eigenes Produkt",
+      "period": "2026 - heute",
+      "status": "Start Jan. 2027",
+      "description": "Eine Planungs-App, die Lebensziele bis zur einen Aufgabe von heute herunterbricht. Ich verantworte sie komplett: Discovery, Planungsarchitektur, KI-Aufräumen mit Human-in-the-Loop, ein Storybook-Design-System und die Auslieferung für Web, iOS und Android.",
+      "tags": [
+        "Agentic UX",
+        "Planungsworkflows",
+        "Design-System",
+        "Product Discovery"
+      ],
+      "achievements": [
+        "Planungskaskade von Lebenszielen bis heute",
+        "Human-in-the-Loop-KI: Einwilligung, Diff-Review, Rückgängig",
+        "86 Komponenten im Storybook-Design-System",
+        "Web, iOS und Android aus einer Codebasis"
+      ],
+      "icon": "projects/noverdo.png",
+      "link": "noverdo.html",
+      "site": {
+        "url": "https://noverdo.com/",
+        "label": "noverdo.com"
+      }
+    },
+    {
+      "id": "sc_platform",
+      "name": "AI Hub",
+      "company": "QuantPi",
+      "period": "2023",
+      "status": "Unter NDA",
+      "description": "Design einer Enterprise-Plattform für KI-Governance zur Bewertung von LLM-Systemen anhand regulatorischer Vorgaben und Vertrauens-Frameworks. Entwurf von Trust-Profilen, Risikomatrizen und automatisierten Bewertungsworkflows.",
+      "tags": [
+        "Enterprise",
+        "React",
+        "Material Design"
+      ],
+      "achievements": [
+        "50+ Compliance-Checks automatisiert",
+        "Workflows zur Risikobewertung vereinfacht",
+        "KI-Governance über mehrere Frameworks",
+        "Automatisierte Vertrauensbewertung"
+      ],
+      "icon": "projects/quantpi.svg",
+      "site": {
+        "url": "https://quantpi.com",
+        "label": "quantpi.com"
+      }
     }
   ],
   "education": [
