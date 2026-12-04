@@ -16,7 +16,7 @@
       "cvPage": "cv.html"
     },
     "paragraphs": [
-      "Ich bin hybrider Product Designer und Product-Management-Spezialist mit {yearsExp}+ Jahren Erfahrung in der Entwicklung digitaler Produkte, spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systeme. Aktuell leite ich bei QuantPi das Produktdesign und die Discovery für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit. Zuvor habe ich in der Zentrale der Sberbank eine Plattform konzipiert, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste.",
+      "Ich bin hybrider Product Designer und Product-Management-Spezialist mit {yearsExp}+ Jahren Erfahrung in der Entwicklung digitaler Produkte, spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systeme. Aktuell leite ich bei QuantPi das Produktdesign und die Discovery für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit. Dort übernehme ich außerdem Frontend-Entwicklung und bringe Code in Produktion. Zuvor habe ich in der Zentrale der Sberbank eine Plattform konzipiert, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste.",
       "Ich vereinfache komplexe Unternehmenssysteme und arbeite eng mit Kunden, Produktmanagern und Entwicklern zusammen, um Probleme zu schärfen, Prototypen zu testen und Produktinkremente anhand von Belegen zu validieren. Ich verantworte skalierbare Storybook-Design-Systeme, die mit React-Codebasen synchronisiert sind.",
       "Ich denke wie ein Builder: Multi-Agenten-Orchestrierung, schnelles interaktives Prototyping und CI/CD-Workflows mit Tools wie Claude Code und Codex."
     ],
@@ -47,6 +47,7 @@
       "description": "Verantwortlich für UI/UX-Strategie und Umsetzung der Enterprise-Plattform von QuantPi für KI-Testing und KI-Governance; Vereinfachung komplexer Workflows rund um ML-Risiken und Compliance",
       "highlights": [
         "Gestaltung durchgängiger B2B-SaaS-Produkterlebnisse: komplexe Daten und agentische Abläufe werden zu intuitiven Wireframes, Interfaces und interaktiven Prototypen",
+        "Zusätzlich Frontend-Entwicklung: Umsetzung von UI-Code und Auslieferung in Produktion",
         "Aufbau und Pflege von zwei umfangreichen Design-Systemen in Storybook als einheitliche Grundlage für Design und Frontend-Entwicklung",
         "Einsatz KI-gestützter CLI-Tools wie Claude Code und Codex, um Storybook-Komponenten zu entwickeln und daraus funktionsfähige High-Fidelity-Prototypen zu bauen",
         "Enge Zusammenarbeit mit Engineering- und Produktteams, um Produktanforderungen in skalierbare, produktionsreife Lösungen zu übersetzen",

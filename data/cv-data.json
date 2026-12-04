@@ -16,7 +16,7 @@
       "cvPage": "cv.html"
     },
     "paragraphs": [
-      "I'm a hybrid Product Designer and Product Management Specialist with {yearsExp}+ years of experience in digital product delivery, specializing in agentic AI UX, enterprise planning workflows and design systems. Currently, I lead product design and discovery at QuantPi for an enterprise AI testing, risk governance and explainability platform. Previously, at Sberbank HQ, I architected a platform that replaced legacy SAP Fiori workflows across central finance divisions.",
+      "I'm a hybrid Product Designer and Product Management Specialist with {yearsExp}+ years of experience in digital product delivery, specializing in agentic AI UX, enterprise planning workflows and design systems. Currently, I lead product design and discovery at QuantPi for an enterprise AI testing, risk governance and explainability platform. I also work there as a frontend developer and ship code to production. Previously, at Sberbank HQ, I architected a platform that replaced legacy SAP Fiori workflows across central finance divisions.",
       "I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Storybook design systems synchronized with React codebases.",
       "I have a builder mindset: multi-agent AI orchestration, rapid interactive prototyping and CI/CD workflows with tools such as Claude Code and Codex."
     ],
@@ -47,6 +47,7 @@
       "description": "Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows",
       "highlights": [
         "Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes",
+        "Take on frontend development as well: build UI code and ship it to production",
         "Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development",
         "Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes",
         "Work closely with engineers and product teams to translate product requirements into scalable, production-ready solutions",

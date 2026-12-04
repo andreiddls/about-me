@@ -14,7 +14,7 @@
 > GitHub: https://github.com/andreiddls
 
 ## Professional Summary
-Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries.
+Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries.
 
 ## Core Competencies & Skills
 - **Agentic & AI-Native UX:** Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration.
@@ -26,6 +26,7 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 ### Lead Product Designer & Product Specialist (AI Governance) · QuantPi
 *Location: Saarbrücken, Germany | Period: September 2022 – Present*
 - Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows
+- Take on frontend development as well: build UI code and ship it to production
 - Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes
 - Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development
 - Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes
