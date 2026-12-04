@@ -175,10 +175,9 @@ function renderProjects() {
     const lockIcon = isNda
       ? '<svg class="nda-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>'
       : '';
-    const arrowIcon = hasLink
-      ? '<svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>'
-      : '';
-    const cardClasses = `project-card${hasLink ? ' has-link' : ''}`;
+    // every card is clickable: it opens its case study or, without one, a modal
+    const arrowIcon = '<svg class="project-card-arrow" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>';
+    const cardClasses = `project-card ${hasLink ? 'has-link' : 'has-modal'}`;
     const linkAttr = hasLink ? ` data-link="${escapeHtml(project.link)}"` : '';
 
     const iconHtml = project.icon
@@ -239,7 +238,7 @@ ${achievementsHtml}${clientsHtml}${tagsHtml}
                                 <span class="${statusClass}">${lockIcon}${escapeHtml(project.status)}</span>
                                 <time class="project-period" datetime="${escapeHtml(periodToDatetime(project.period))}">${escapeHtml(project.period)}</time>
                             </header>
-                            <h3>${hasLink ? `<a href="${escapeHtml(project.link)}">${escapeHtml(project.name)}</a>` : escapeHtml(project.name)}</h3>
+                            <h3>${hasLink ? `<a href="${escapeHtml(project.link)}">${escapeHtml(project.name)}</a>` : `<button type="button" class="project-title-btn" aria-haspopup="dialog">${escapeHtml(project.name)}</button>`}</h3>
                             <p>${escapeHtml(project.description)}</p>${contentHtml}${siteHtml}
                         </article>`;
   }).join('\n');

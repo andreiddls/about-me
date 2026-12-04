@@ -1217,12 +1217,14 @@ h3 {
     }
 }
 
-.project-card.has-link {
+.project-card.has-link,
+.project-card.has-modal {
     cursor: pointer;
     transition: all var(--transition-base);
 }
 
-.project-card.has-link:hover {
+.project-card.has-link:hover,
+.project-card.has-modal:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
 }
@@ -2291,6 +2293,22 @@ h3 {
 .cv-menu a:hover,
 .cv-menu a:focus-visible {
     background: var(--accent-blue-light);
+    color: var(--accent-blue);
+}
+
+/* Cards without a case study: the title is a button so the modal opens by keyboard too */
+.project-title-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.project-title-btn:hover {
     color: var(--accent-blue);
 }
 
