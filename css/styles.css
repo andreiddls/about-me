@@ -1190,9 +1190,10 @@ h3 {
     }
 }
 
+/* Cards carry long descriptions, so two columns read better than three */
 @media (min-width: 1024px) {
     .projects-list {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
