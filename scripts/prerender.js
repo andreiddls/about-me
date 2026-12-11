@@ -825,7 +825,7 @@ const SC_BASE = {
   ogDescription: 'Replacing SAP Fiori with a custom ReactJS platform for 20,000+ bank employees, told step by step from problem to outcome.',
   ldDescription: 'How I replaced SAP Fiori with a custom ReactJS platform for 20,000+ bank employees.',
   headline: 'Cost Platform Case Study',
-  url: 'https://andreiddls.github.io/about-me/sc_platform.html',
+  url: 'https://tolstykh.uk/sc_platform.html',
   about: '["Enterprise UX", "SAP Fiori replacement", "Design Systems", "B2B SaaS"]',
 };
 

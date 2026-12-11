@@ -5,7 +5,7 @@
     "location": "Saarbrücken, Germany",
     "email": "tolstykhandrew@gmail.com",
     "phone": "+49 17653480027",
-    "site": "https://andreiddls.github.io/about-me/",
+    "site": "https://tolstykh.uk/",
     "linkedin": "https://linkedin.com/in/tolstykhaa",
     "github": "https://github.com/andreiddls",
     "cvPdf": "Andrei_Tolstykh_CV.pdf"
@@ -75,12 +75,12 @@
     {
       "name": "CostPlatform (SAP Fiori Replacement)",
       "summary": "Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target.",
-      "url": "https://andreiddls.github.io/about-me/sc_platform.html"
+      "url": "https://tolstykh.uk/sc_platform.html"
     },
     {
       "name": "Tatevi (personal product)",
       "summary": "German learning app (formerly Umlaut) with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo; paywall funnel tracked in Amplitude with consent. Web app live as an invite-only beta.",
-      "url": "https://andreiddls.github.io/about-me/tatevi.html",
+      "url": "https://tolstykh.uk/tatevi.html",
       "links": [
         {
           "url": "https://app.tatevi.com/",
@@ -95,7 +95,7 @@
     {
       "name": "Noverdo (personal product)",
       "summary": "Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027.",
-      "url": "https://andreiddls.github.io/about-me/noverdo.html",
+      "url": "https://tolstykh.uk/noverdo.html",
       "links": [
         {
           "url": "https://app.noverdo.com/",

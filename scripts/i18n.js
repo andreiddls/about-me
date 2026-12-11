@@ -3,7 +3,7 @@
 // and the link rewriting for the German pages (index.de.html, cv.de.html, ...).
 // English is the default language and keeps the unsuffixed file names.
 
-const SITE = 'https://andreiddls.github.io/about-me/';
+const SITE = 'https://tolstykh.uk/';
 const LANGS = ['en', 'de'];
 const PAGES = ['index', 'cv', 'sc_platform', 'noverdo', 'tatevi'];
 

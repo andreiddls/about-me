@@ -1,11 +1,11 @@
 # Andrei Tolstykh · Senior Product Designer & Product Management Specialist
 
-> Portfolio: https://andreiddls.github.io/about-me/
-> Full CV (HTML): https://andreiddls.github.io/about-me/cv.html
-> Full CV (PDF): https://andreiddls.github.io/about-me/Andrei_Tolstykh_CV.pdf
-> Case study · CostPlatform: https://andreiddls.github.io/about-me/sc_platform.html
-> Case study · Noverdo: https://andreiddls.github.io/about-me/noverdo.html
-> Case study · Tatevi: https://andreiddls.github.io/about-me/tatevi.html
+> Portfolio: https://tolstykh.uk/
+> Full CV (HTML): https://tolstykh.uk/cv.html
+> Full CV (PDF): https://tolstykh.uk/Andrei_Tolstykh_CV.pdf
+> Case study · CostPlatform: https://tolstykh.uk/sc_platform.html
+> Case study · Noverdo: https://tolstykh.uk/noverdo.html
+> Case study · Tatevi: https://tolstykh.uk/tatevi.html
 > Location: Saarbrücken, Germany
 > Work authorization: EU work permit, Germany-based · no visa sponsorship required
 > Email: tolstykhandrew@gmail.com
@@ -27,7 +27,7 @@
 - Tatevi (personal product): https://app.tatevi.com/ , https://tatevi.com/
 - Noverdo (personal product): https://app.noverdo.com/ , https://noverdo.com/
 
-> Full text of all case studies for agents: https://andreiddls.github.io/about-me/llms-full.txt
+> Full text of all case studies for agents: https://tolstykh.uk/llms-full.txt
 
 ## Professional Summary
 Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries. Runs the full loop on two own products, Noverdo and Tatevi, from discovery to release, including consent-first product analytics in Amplitude, Sentry monitoring and App Store / Google Play releases.
@@ -76,9 +76,9 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 
 ## Key Projects & Impact
 1. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
-2. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
-3. **Tatevi (personal product):** German learning app (formerly Umlaut) with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo; paywall funnel tracked in Amplitude with consent. Web app live as an invite-only beta. Case study: https://andreiddls.github.io/about-me/tatevi.html Live: https://app.tatevi.com/, https://tatevi.com/
-4. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027. Case study: https://andreiddls.github.io/about-me/noverdo.html Live: https://app.noverdo.com/, https://noverdo.com/
+2. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://tolstykh.uk/sc_platform.html
+3. **Tatevi (personal product):** German learning app (formerly Umlaut) with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo; paywall funnel tracked in Amplitude with consent. Web app live as an invite-only beta. Case study: https://tolstykh.uk/tatevi.html Live: https://app.tatevi.com/, https://tatevi.com/
+4. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027. Case study: https://tolstykh.uk/noverdo.html Live: https://app.noverdo.com/, https://noverdo.com/
 5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
 
 ## Education
@@ -98,7 +98,7 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 # Case studies (full text)
 
 ## Cost Platform
-URL: https://andreiddls.github.io/about-me/sc_platform.html
+URL: https://tolstykh.uk/sc_platform.html
 
 How I led UX architecture, user research and product discovery for a custom ReactJS platform that replaced legacy SAP Fiori workflows across core financial processes for 20,000+ bank employees, told step by step from the original problem to my role at each stage.
 
@@ -174,7 +174,7 @@ Adoption scaled across more than ten multidisciplinary engineering squads with n
 - Adoption scaled across 10+ engineering squads with zero operational disruption.
 
 ## Noverdo: plan your day, year and life
-URL: https://andreiddls.github.io/about-me/noverdo.html
+URL: https://tolstykh.uk/noverdo.html
 
 A planner that connects life goals to the single task of today. I own it end to end: discovery, planning architecture, human-in-the-loop AI, a Storybook design system and delivery to web, iOS and Android.
 
@@ -265,7 +265,7 @@ After launch the first goal is to measure, in Amplitude, whether the one-task-a-
 - Consent-first analytics in Amplitude and 40 releases in eight days
 
 ## Tatevi: learn German with an AI coach you can trust
-URL: https://andreiddls.github.io/about-me/tatevi.html
+URL: https://tolstykh.uk/tatevi.html
 
 A German exam-prep app with a 16-week sprint plan, spaced-repetition flashcards and an AI coach. A hands-on study of explainability, trust calibration and graceful failure in an AI product I design, build and operate myself.
 

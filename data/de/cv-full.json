@@ -5,7 +5,7 @@
     "location": "Saarbrücken, Deutschland",
     "email": "tolstykhandrew@gmail.com",
     "phone": "+49 17653480027",
-    "site": "https://andreiddls.github.io/about-me/",
+    "site": "https://tolstykh.uk/",
     "linkedin": "https://linkedin.com/in/tolstykhaa",
     "github": "https://github.com/andreiddls",
     "cvPdf": "Andrei_Tolstykh_CV_de.pdf"
@@ -75,12 +75,12 @@
     {
       "name": "CostPlatform (Ablösung von SAP Fiori)",
       "summary": "Ablösung von SAP Fiori für 20.000+ interne Banknutzer durch die Zusammenführung von 100+ fragmentierten Services in ein skalierbares Produkt. Als alleiniger Designer von der Discovery bis zum Release in 6 Monaten. NPS von 54 % in Richtung des Ziels von 80 % verbessert.",
-      "url": "https://andreiddls.github.io/about-me/sc_platform.de.html"
+      "url": "https://tolstykh.uk/sc_platform.de.html"
     },
     {
       "name": "Tatevi (eigenes Produkt)",
       "summary": "App zum Deutschlernen (früher Umlaut) mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Allein gestaltet und entwickelt; Paywall-Funnel in Amplitude mit Einwilligung. Web-App live als Beta mit Einladung.",
-      "url": "https://andreiddls.github.io/about-me/tatevi.de.html",
+      "url": "https://tolstykh.uk/tatevi.de.html",
       "links": [
         {
           "url": "https://app.tatevi.com/",
@@ -95,7 +95,7 @@
     {
       "name": "Noverdo (eigenes Produkt)",
       "summary": "Planer, der Lebensträume mit der einen Aufgabe von heute verbindet. Allein gestaltet und entwickelt: Produktkonzept, Storybook-Design-System, React-Web-App, iOS-/Android-Shells, Produktanalyse in Amplitude mit Einwilligung und Monitoring in Sentry. 240 Releases seit August 2026; Web-App live, Start in App Store und Google Play am 1. Januar 2027.",
-      "url": "https://andreiddls.github.io/about-me/noverdo.de.html",
+      "url": "https://tolstykh.uk/noverdo.de.html",
       "links": [
         {
           "url": "https://app.noverdo.com/",
