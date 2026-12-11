@@ -1032,8 +1032,7 @@ h3 {
 
 /* Collapsed behind a toggle only when JS is there to open it again. */
 @media (max-width: 767px) and (scripting: enabled) {
-    .exp-toggle,
-    .about-toggle {
+    .exp-toggle {
         display: inline-flex;
         align-items: center;
         gap: var(--space-1);
@@ -1048,15 +1047,13 @@ h3 {
         cursor: pointer;
     }
 
-    .exp-toggle-icon,
-    .about-toggle-icon {
+    .exp-toggle-icon {
         width: 1rem;
         height: 1rem;
         transition: transform var(--transition-fast);
     }
 
-    .exp-toggle.is-open .exp-toggle-icon,
-    .about-toggle.is-open .about-toggle-icon {
+    .exp-toggle.is-open .exp-toggle-icon {
         transform: rotate(180deg);
     }
 
@@ -1067,8 +1064,36 @@ h3 {
     .exp-item.is-expanded .exp-highlights {
         display: flex;
     }
+}
 
-    /* About: a four-line teaser; availability stays visible underneath. */
+/* About: a four-line teaser on every screen size. Collapsed only when JS can open it again;
+   the full text stays in the HTML, so crawlers and screen readers still get all of it. */
+@media (scripting: enabled) {
+    .about-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-1);
+        min-height: 2.75rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--accent-blue);
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .about-toggle-icon {
+        width: 1rem;
+        height: 1rem;
+        transition: transform var(--transition-fast);
+    }
+
+    .about-toggle.is-open .about-toggle-icon {
+        transform: rotate(180deg);
+    }
+
     .about-body section:not(.is-expanded) .about-text:not(:first-child) {
         display: none;
     }
@@ -2840,12 +2865,28 @@ h3 {
 .tile-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
 .tile-head h2 { margin-bottom: 0; }
 
-.seg-toggle { display: inline-flex; padding: 3px; border-radius: 100px; background: var(--bg-inset); }
+.seg-toggle { display: inline-flex; padding: 2px; border-radius: 100px; background: var(--bg-inset); }
 .seg-toggle button {
-    border: 0; border-radius: 100px; padding: 5px 12px;
-    font: inherit; font-size: 0.75rem; font-weight: 500;
+    border: 0; border-radius: 100px; padding: 3px 10px;
+    font: inherit; font-size: 0.7rem; font-weight: 500;
     background: transparent; color: var(--text-tertiary); cursor: pointer;
     transition: background var(--transition-fast), color var(--transition-fast);
 }
-.seg-toggle button:hover { color: var(--text-primary); }
-.seg-toggle button[aria-pressed="true"] { background: var(--accent-blue); color: #fff; }
+.seg-toggle button:hover { color: var(--text-secondary); }
+/* the selected option is marked by a soft chip, not a call-to-action colour */
+.seg-toggle button[aria-pressed="true"] { background: rgba(128, 128, 128, 0.22); color: var(--text-primary); }
+
+/* Small icon before each availability line */
+.about-facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.fact-icon {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.05rem;
+    color: var(--text-tertiary);
+}
