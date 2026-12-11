@@ -18,7 +18,7 @@
     "paragraphs": [
       "Ich bin hybrider Product Designer und Product-Management-Spezialist mit {yearsExp}+ Jahren Erfahrung in der Entwicklung digitaler Produkte, spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systeme. Aktuell leite ich bei QuantPi das Produktdesign und die Discovery für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit. Dort übernehme ich außerdem Frontend-Entwicklung und bringe Code in Produktion. Zuvor habe ich in der Zentrale der Sberbank eine Plattform konzipiert, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste.",
       "Ich vereinfache komplexe Unternehmenssysteme und arbeite eng mit Kunden, Produktmanagern und Entwicklern zusammen, um Probleme zu schärfen, Prototypen zu testen und Produktinkremente anhand von Belegen zu validieren. Ich verantworte skalierbare Storybook-Design-Systeme, die mit React-Codebasen synchronisiert sind.",
-      "Ich denke wie ein Builder: Multi-Agenten-Orchestrierung, schnelles interaktives Prototyping und CI/CD-Workflows mit Tools wie Claude Code und Codex."
+      "Ich denke wie ein Builder: Multi-Agenten-Orchestrierung, schnelles interaktives Prototyping und CI/CD-Workflows mit Tools wie Claude Code und Codex. In meinen eigenen Produkten, Noverdo und Tatevi, betreibe ich den ganzen Kreislauf: Produktanalyse in Amplitude, Fehler-Monitoring in Sentry, Zahlungen und Releases über TestFlight und Google Play."
     ],
     "availability": {
       "workAuthorization": "EU-Arbeitserlaubnis, wohnhaft in Deutschland · kein Visa-Sponsoring erforderlich",
@@ -106,7 +106,9 @@
       "Hypothesentests",
       "Informationsarchitektur",
       "Enterprise-Planungs- & ERP-Workflows",
-      "Design-Moderation"
+      "Design-Moderation",
+      "Produktanalyse (Amplitude)",
+      "Funnel- & Event-Design"
     ],
     "systems": [
       "Figma",
@@ -117,7 +119,9 @@
       "TypeScript",
       "Schnelles KI-Prototyping",
       "Git / CI/CD Workflows",
-      "Jira/Confluence"
+      "Jira/Confluence",
+      "Sentry",
+      "TestFlight / Google Play"
     ]
   },
   "projects": [
@@ -185,18 +189,32 @@
       "achievements": [
         "20.000+ aktive Nutzer vereint",
         "100+ Services konsolidiert",
-        "80 % Effizienz bei der Aufgabenerledigung",
+        "Zufriedenheit von 37 % auf 78 % gestiegen",
         "6 Monate vom Konzept bis zum Launch"
       ],
-      "icon": "projects/costplatform.svg"
+      "icon": "projects/costplatform.svg",
+      "product": [
+        {
+          "label": "Problem",
+          "text": "SAP Fiori zeigte jedem Nutzer Dutzende irrelevante Kacheln, hing unter Last und brauchte für jede Änderung bezahlte Berater."
+        },
+        {
+          "label": "Entscheidung",
+          "text": "Aktive Nutzer zweimal im Jahr befragt, dann eine Oberfläche Abteilung → Modul mit eigenem Design-System gebaut, damit Teams Services ohne Warten auf das Design ergänzen."
+        },
+        {
+          "label": "Ergebnis",
+          "text": "Zufriedenheit 37 % → 78 % in zwei Jahren; erste Produkte 6 Monate nach dem Kick-off live."
+        }
+      ]
     },
     {
-      "id": "umlaut",
-      "name": "Umlaut",
+      "id": "tatevi",
+      "name": "Tatevi",
       "company": "Eigenes Produkt",
       "period": "2026 - heute",
-      "status": "Start Feb. 2027",
-      "description": "Eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, Karteikarten mit Spaced Repetition und 16-Wochen-Plan. Eine praktische Studie zu erklärbarer KI: Begründungen statt Urteile, geschützte manuelle Änderungen, Rate Limits und Graceful Failure.",
+      "status": "Beta mit Einladung",
+      "description": "Eine App zum Deutschlernen mit KI-Coach, Karteikarten mit Spaced Repetition und 16-Wochen-Plan (früher Umlaut). Eine praktische Studie zu erklärbarer KI: Begründungen statt Urteile, geschützte manuelle Änderungen, Rate Limits und Graceful Failure.",
       "tags": [
         "Erklärbare KI",
         "AI-Native UX",
@@ -207,10 +225,23 @@
         "Erklärbarer KI-Coach mit Rückfragen",
         "Regeln, was KI ändern darf und was beim Menschen bleibt",
         "Umgang mit Kontingenten und Graceful Degradation",
-        "16-Wochen-Plan, Spaced Repetition, 6 UI-Sprachen"
+        "16-Wochen-Plan, Spaced Repetition, 6 UI-Sprachen",
+        "Paywall-Funnel in Amplitude, nur mit Einwilligung"
       ],
-      "icon": "projects/umlaut.png",
-      "link": "umlaut.html"
+      "icon": "projects/tatevi.png",
+      "link": "tatevi.html",
+      "links": [
+        {
+          "url": "https://app.tatevi.com/",
+          "label": "App öffnen",
+          "kind": "app",
+          "note": "Beta mit Einladung"
+        },
+        {
+          "url": "https://tatevi.com/",
+          "label": "tatevi.com"
+        }
+      ]
     },
     {
       "id": "noverdo",
@@ -229,14 +260,22 @@
         "Planungskaskade von Lebenszielen bis heute",
         "Human-in-the-Loop-KI: Einwilligung, Diff-Review, Rückgängig",
         "86 Komponenten im Storybook-Design-System",
-        "Web, iOS und Android aus einer Codebasis"
+        "Web, iOS und Android aus einer Codebasis",
+        "Produktanalyse in Amplitude nur mit Einwilligung"
       ],
       "icon": "projects/noverdo.png",
       "link": "noverdo.html",
-      "site": {
-        "url": "https://noverdo.com/",
-        "label": "noverdo.com"
-      }
+      "links": [
+        {
+          "url": "https://app.noverdo.com/",
+          "label": "App öffnen",
+          "kind": "app"
+        },
+        {
+          "url": "https://noverdo.com/",
+          "label": "noverdo.com"
+        }
+      ]
     },
     {
       "id": "sc_platform",
@@ -308,5 +347,105 @@
       "value": 1.1,
       "color": "var(--bar-after, #2563eb)"
     }
-  ]
+  ],
+  "cases": {
+    "title": "Produkt-Cases",
+    "intro": "Drei Entscheidungen als Problem, Entscheidung und Ergebnis, mit den Zahlen dahinter.",
+    "items": [
+      {
+        "id": "costplatform",
+        "eyebrow": "Sberbank · 2019 – 2021",
+        "title": "Ein Einstiegspunkt statt SAP Fiori für 20.000+ Finanznutzer",
+        "problem": "SAP Fiori baute jedem Nutzer ein Launchpad aus seiner SAP-Rolle: Dutzende irrelevante Kacheln, Hänger unter Last und bezahlte SAP-Berater für jede kleine Änderung. Meine regelmäßige Voice-of-the-Customer-Umfrage bewertete es in fast allen Dimensionen schlecht.",
+        "decision": "Ich habe aktive Nutzer aus SAP-Logs segmentiert, ihre Schmerzpunkte mit der Top-2-/Bottom-2-Box-Methode bewertet und daraus eine Struktur Abteilung → Modul gemacht: eine Oberfläche, in der neue Services nativ entstehen und alte Tools nach und nach einziehen. Ein Design-System erlaubte den Entwicklern, neue Module ohne Warten auf das Design auszuliefern.",
+        "result": "Die ersten Produkte gingen sechs Monate nach dem Kickoff live. Im nächsten Umfragezyklus hatte sich die Zufriedenheit mehr als verdoppelt, und mehr als 100 verstreute Services waren unter einem Dach.",
+        "metrics": [
+          {
+            "value": "37 → 78",
+            "label": "Zufriedenheitswert, 2019 → 2021"
+          },
+          {
+            "value": "100+ → 1",
+            "label": "Services in einem Einstiegspunkt vereint"
+          },
+          {
+            "value": "20.000+",
+            "label": "monatlich aktive Nutzer"
+          }
+        ],
+        "systems": [
+          "Figma",
+          "ReactJS",
+          "SAP"
+        ],
+        "link": {
+          "url": "sc_platform.html",
+          "label": "Zur Fallstudie"
+        }
+      },
+      {
+        "id": "analytics",
+        "eyebrow": "Noverdo & Tatevi · Dez. 2026",
+        "title": "Produktanalyse mit Amplitude, die man ablehnen kann",
+        "problem": "Beide Apps starten Anfang 2027, und ich muss sehen, wo Menschen zwischen ihrem ersten Plan und ihrer ersten Zahlung abspringen. Standard-Setups zeichnen Klicktexte und URLs auf, in einem Planer also private Aufgaben, und nach § 25 TDDDG gilt schon eine Besuchs-ID im Arbeitsspeicher als Speicherung auf dem Gerät.",
+        "decision": "Den Tracking-Plan habe ich um die entscheidenden Wege gebaut: Traum → Ziel → Aufgabe geplant → Aufgabe erledigt in Noverdo und Paywall → Checkout → Abo in beiden Apps. Events enthalten nur Zahlen und feste Werte, nie Text der Nutzer. Amplitude startet erst nach einer Einwilligung in den Einstellungen, läuft im EU-Rechenzentrum ohne IP, Nutzer-ID und Autocapture, und jede Einwilligung wird mit der Version ihres Wortlauts protokolliert.",
+        "result": "Im Live-Betrieb geprüft: vor der Einwilligung keine Anfragen, danach erscheinen die Events sofort in Amplitude Live Events, ohne IP und Standort. Der Start beginnt mit einer sauberen Baseline für Aktivierung und Paywall-Conversion, und diese Daten entscheiden, was ich zuerst ändere.",
+        "metrics": [
+          {
+            "value": "9",
+            "label": "Kern-Events im Tracking-Plan von Noverdo"
+          },
+          {
+            "value": "3 Schritte",
+            "label": "Funnel Paywall → Checkout → Abo"
+          },
+          {
+            "value": "0",
+            "label": "Anfragen vor der Einwilligung"
+          }
+        ],
+        "systems": [
+          "Amplitude",
+          "RevenueCat",
+          "Paddle"
+        ],
+        "link": {
+          "url": "noverdo.html#step-analytics",
+          "label": "In der Noverdo-Fallstudie ansehen"
+        }
+      },
+      {
+        "id": "release",
+        "eyebrow": "Noverdo · Dez. 2026",
+        "title": "Echte Geräte, schnelle Fixes: Release-Qualität als Produktentscheidung",
+        "problem": "Simulatoren verbargen die wichtigen Fehler: Auf einem echten iPhone mit offener Tastatur sprangen Bottom Sheets aus dem Bild. Apples erstes App Review verlangte außerdem eine Möglichkeit, Inhalte anderer Personen zu melden (Guideline 1.2), bevor Noverdo erscheinen durfte.",
+        "decision": "Jeder Build geht über TestFlight und den internen Test in Google Play auf echte Geräte. Ich debugge live mit dem Safari Web Inspector und schicke Fehler mit der Release-Version an Sentry. Für Apples Anforderung habe ich eine Melden-Aktion für geteilte Aufgaben und Kontakte gestaltet, statt zu diskutieren.",
+        "result": "Die Lösung für Apples Anforderung war am nächsten Tag in einem neuen iOS-Build. Kleine, nachvollziehbare Releases wurden zur Regel: 40 Releases in acht Tagen, von v1.124 bis v1.144, jedes mit seinen Fehlern in Sentry verknüpft.",
+        "metrics": [
+          {
+            "value": "40",
+            "label": "Releases in 8 Tagen (v1.124 → v1.144)"
+          },
+          {
+            "value": "< 1 Tag",
+            "label": "von Apples Review-Brief bis zum Build mit Fix"
+          },
+          {
+            "value": "3",
+            "label": "Plattformen aus einer Codebasis: Web, iOS, Android"
+          }
+        ],
+        "systems": [
+          "TestFlight",
+          "Google Play Console",
+          "Safari Web Inspector",
+          "Sentry"
+        ],
+        "link": {
+          "url": "noverdo.html#step-operations",
+          "label": "Release-Setup ansehen"
+        }
+      }
+    ]
+  }
 }

@@ -18,7 +18,7 @@
     "paragraphs": [
       "I'm a hybrid Product Designer and Product Management Specialist with {yearsExp}+ years of experience in digital product delivery, specializing in agentic AI UX, enterprise planning workflows and design systems. Currently, I lead product design and discovery at QuantPi for an enterprise AI testing, risk governance and explainability platform. I also work there as a frontend developer and ship code to production. Previously, at Sberbank HQ, I architected a platform that replaced legacy SAP Fiori workflows across central finance divisions.",
       "I simplify complex enterprise ecosystems and work closely with customers, product managers and engineers to frame problems, test prototypes and validate product increments with evidence. I own scalable Storybook design systems synchronized with React codebases.",
-      "I have a builder mindset: multi-agent AI orchestration, rapid interactive prototyping and CI/CD workflows with tools such as Claude Code and Codex."
+      "I have a builder mindset: multi-agent AI orchestration, rapid interactive prototyping and CI/CD workflows with tools such as Claude Code and Codex. On my own products, Noverdo and Tatevi, I run the whole loop: product analytics in Amplitude, error monitoring in Sentry, payments, and releases through TestFlight and Google Play."
     ],
     "availability": {
       "workAuthorization": "EU work permit, Germany-based · no visa sponsorship required",
@@ -106,7 +106,9 @@
       "Hypothesis Testing",
       "Information Architecture",
       "Enterprise Planning & ERP Workflows",
-      "Design Facilitation"
+      "Design Facilitation",
+      "Product Analytics (Amplitude)",
+      "Funnel & Event Design"
     ],
     "systems": [
       "Figma",
@@ -117,7 +119,9 @@
       "TypeScript",
       "Rapid AI Prototyping",
       "Git / CI/CD Workflows",
-      "Jira/Confluence"
+      "Jira/Confluence",
+      "Sentry",
+      "TestFlight / Google Play"
     ]
   },
   "projects": [
@@ -185,18 +189,32 @@
       "achievements": [
         "20K+ active users unified",
         "100+ services consolidated",
-        "80% task completion efficiency",
+        "Satisfaction up from 37% to 78%",
         "6 months from concept to launch"
       ],
-      "icon": "projects/costplatform.svg"
+      "icon": "projects/costplatform.svg",
+      "product": [
+        {
+          "label": "Problem",
+          "text": "SAP Fiori gave every user dozens of irrelevant tiles, froze under load and needed paid consultants for each change."
+        },
+        {
+          "label": "Decision",
+          "text": "Surveyed active users twice a year, then built one Department → Module shell with its own design system, so teams add services without waiting for design."
+        },
+        {
+          "label": "Result",
+          "text": "Satisfaction 37% → 78% in two years; first products live 6 months after kickoff."
+        }
+      ]
     },
     {
-      "id": "umlaut",
-      "name": "Umlaut",
+      "id": "tatevi",
+      "name": "Tatevi",
       "company": "Personal product",
       "period": "2026 - Present",
-      "status": "Launching Feb 2027",
-      "description": "A German exam-prep product with an AI coach, spaced-repetition cards and a 16-week plan. A hands-on study of explainable AI: reasons instead of verdicts, protected human edits, rate limits and graceful failure.",
+      "status": "Invite-only beta",
+      "description": "A German learning app with an AI coach, spaced-repetition cards and a 16-week plan (formerly Umlaut). A hands-on study of explainable AI: reasons instead of verdicts, protected human edits, rate limits and graceful failure.",
       "tags": [
         "Explainable AI",
         "AI-Native UX",
@@ -207,10 +225,23 @@
         "Explainable AI coach with follow-up questions",
         "Rules for what AI may change and what stays human",
         "Quota handling and graceful degradation",
-        "16-week plan, spaced repetition, 6 UI languages"
+        "16-week plan, spaced repetition, 6 UI languages",
+        "Paywall funnel in Amplitude, only with consent"
       ],
-      "icon": "projects/umlaut.png",
-      "link": "umlaut.html"
+      "icon": "projects/tatevi.png",
+      "link": "tatevi.html",
+      "links": [
+        {
+          "url": "https://app.tatevi.com/",
+          "label": "Open the app",
+          "kind": "app",
+          "note": "invite-only beta"
+        },
+        {
+          "url": "https://tatevi.com/",
+          "label": "tatevi.com"
+        }
+      ]
     },
     {
       "id": "noverdo",
@@ -229,14 +260,22 @@
         "Planning cascade from life goals to today",
         "Human-in-the-loop AI: consent, diff review, undo",
         "86-component Storybook design system",
-        "Web, iOS and Android from one codebase"
+        "Web, iOS and Android from one codebase",
+        "Consent-first product analytics in Amplitude"
       ],
       "icon": "projects/noverdo.png",
       "link": "noverdo.html",
-      "site": {
-        "url": "https://noverdo.com/",
-        "label": "noverdo.com"
-      }
+      "links": [
+        {
+          "url": "https://app.noverdo.com/",
+          "label": "Open the app",
+          "kind": "app"
+        },
+        {
+          "url": "https://noverdo.com/",
+          "label": "noverdo.com"
+        }
+      ]
     },
     {
       "id": "sc_platform",
@@ -308,5 +347,105 @@
       "value": 1.1,
       "color": "var(--bar-after, #2563eb)"
     }
-  ]
+  ],
+  "cases": {
+    "title": "Product Cases",
+    "intro": "Three decisions told as problem, decision and result, with the numbers behind them.",
+    "items": [
+      {
+        "id": "costplatform",
+        "eyebrow": "Sberbank · 2019 – 2021",
+        "title": "One entry point instead of SAP Fiori for 20K+ finance users",
+        "problem": "SAP Fiori built each user a launchpad from their SAP role: dozens of irrelevant tiles, freezes under load, and paid SAP consultants for every small change. My recurring Voice-of-the-Customer survey ranked it low on almost every dimension.",
+        "decision": "I segmented active users from SAP logs, scored their pain points with a Top-2 / Bottom-2 box method and turned them into a Department → Module structure: one shell where new services are built natively and old tools move in. A design system let engineers ship new modules without waiting for design.",
+        "result": "The first products went live six months after kickoff. The next survey cycle showed satisfaction more than doubling, while more than 100 fragmented services moved under one roof.",
+        "metrics": [
+          {
+            "value": "37 → 78",
+            "label": "satisfaction score, 2019 → 2021"
+          },
+          {
+            "value": "100+ → 1",
+            "label": "services merged into one entry point"
+          },
+          {
+            "value": "20K+",
+            "label": "monthly active users"
+          }
+        ],
+        "systems": [
+          "Figma",
+          "ReactJS",
+          "SAP"
+        ],
+        "link": {
+          "url": "sc_platform.html",
+          "label": "Read the case study"
+        }
+      },
+      {
+        "id": "analytics",
+        "eyebrow": "Noverdo & Tatevi · Dec 2026",
+        "title": "Product analytics in Amplitude that people can say no to",
+        "problem": "Both apps go live in early 2027, and I need to see where people drop off between their first plan and their first payment. Default analytics setups record click text and URLs, which in a planner means private tasks, and German law (§25 TDDDG) counts even an in-memory visit ID as storage on the device.",
+        "decision": "I wrote the tracking plan around the journeys that matter: dream → goal → task planned → task done in Noverdo, and paywall → checkout → subscription in both apps. Events carry only counts and enums, never user text. Amplitude starts only after an opt-in in Settings, runs in the EU data centre without IP, user ID or autocapture, and every consent is logged with the version of its wording.",
+        "result": "Checked on production: no requests before consent, events show up in Amplitude Live Events right after opt-in, with IP and location empty. Launch starts with a clean baseline for activation and paywall conversion, and that data will decide what I change first.",
+        "metrics": [
+          {
+            "value": "9",
+            "label": "core events in the Noverdo tracking plan"
+          },
+          {
+            "value": "3 steps",
+            "label": "paywall → checkout → subscription funnel"
+          },
+          {
+            "value": "0",
+            "label": "requests sent before consent"
+          }
+        ],
+        "systems": [
+          "Amplitude",
+          "RevenueCat",
+          "Paddle"
+        ],
+        "link": {
+          "url": "noverdo.html#step-analytics",
+          "label": "See it in the Noverdo case study"
+        }
+      },
+      {
+        "id": "release",
+        "eyebrow": "Noverdo · Dec 2026",
+        "title": "Real phones, fast fixes: release quality as a product decision",
+        "problem": "Simulators hid the bugs that matter: on a real iPhone with the keyboard open, bottom sheets jumped off screen. Apple’s first App Review also asked for a way to report other people’s content (Guideline 1.2) before Noverdo could be published.",
+        "decision": "Every build goes to real devices through TestFlight and Google Play internal testing. I debug them live with Safari Web Inspector and send errors to Sentry tagged with the release version. For Apple’s request I designed a Report action for shared tasks and contacts instead of arguing the case.",
+        "result": "The fix for Apple’s request was in a new iOS build the next day. Small, traceable releases became the norm: 40 production releases in eight days, from v1.124 to v1.144, each one linked to its errors in Sentry.",
+        "metrics": [
+          {
+            "value": "40",
+            "label": "releases in 8 days (v1.124 → v1.144)"
+          },
+          {
+            "value": "< 1 day",
+            "label": "from Apple’s review letter to a build with the fix"
+          },
+          {
+            "value": "3",
+            "label": "platforms from one codebase: web, iOS, Android"
+          }
+        ],
+        "systems": [
+          "TestFlight",
+          "Google Play Console",
+          "Safari Web Inspector",
+          "Sentry"
+        ],
+        "link": {
+          "url": "noverdo.html#step-operations",
+          "label": "See the release setup"
+        }
+      }
+    ]
+  }
 }

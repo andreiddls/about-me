@@ -234,6 +234,8 @@
 
 
 
+
+
                     </div>
                 </article>
                 </li>
@@ -255,6 +257,8 @@
                     <li><strong>Positive Verstärkung.</strong> Erledigte Arbeit bringt Punkte, die man für eine Wunschliste ausgibt.</li>
                     <li><strong>Gegen Burnout.</strong> Jeder Screen beantwortet genau eine Frage auf einer Zeitebene.</li>
                 </ul>
+
+
 
 
 
@@ -280,12 +284,14 @@
                     <li>Zieldetailansicht, die Jahresaufgaben mit Zehnjahreszielen verbindet.</li>
                 </ul>
 
+
                 <div class="cs-image-container cs-theme-dark" style="">
                     <img src="projects/noverdo/desktop-dark.png" alt="Noverdo-Desktopansicht im dunklen Theme: Aufgaben, Projekte und Ziele &amp; Träume nebeneinander, mit Verbindungen zwischen Jahresprojekten und Träumen" loading="lazy">
                 </div>
                 <div class="cs-image-container cs-theme-light" style="">
                     <img src="projects/noverdo/desktop-light.png" alt="Noverdo-Desktopansicht im hellen Theme: Aufgaben, Projekte und Ziele &amp; Träume nebeneinander, mit Verbindungen zwischen Jahresprojekten und Träumen" loading="lazy">
                 </div>
+
 
                     </div>
                 </article>
@@ -312,6 +318,8 @@
 
 
 
+
+
                     </div>
                 </article>
                 </li>
@@ -335,9 +343,11 @@
                     <li>Multi-Agenten-Workflows mit KI-Coding-Agenten für Implementierung, Review und Release.</li>
                 </ul>
 
+
                 <div class="cs-image-container" style="">
                     <img src="projects/noverdo/storybook.png" alt="Noverdo-Storybook: Produktscreens und Zustände in der Seitenleiste, im Canvas das geöffnete Panel „Guthaben und Belohnungen“" loading="lazy">
                 </div>
+
 
                     </div>
                 </article>
@@ -367,17 +377,107 @@
                 </article>
                 </li>
                 <li>
-                <article class="bento-tile step-tile animate-on-scroll" id="step-status" aria-labelledby="step-status-title" style="margin-bottom: var(--space-4);">
+                <article class="bento-tile step-tile animate-on-scroll" id="step-analytics" aria-labelledby="step-analytics-title" style="margin-bottom: var(--space-4);">
                     <div class="tile-content">
                 <div class="step-header">
                     <span class="step-number" aria-hidden="true">07</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Produktmanagement &amp; Analytics</span></div>
+                        <h2 class="cs-section-title" id="step-analytics-title">Produktanalyse mit Einwilligung: Amplitude</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Noverdo beruht auf einer Hypothese: Eine einzige Hauptaufgabe pro Tag verbessert Erledigung und Bindung. Um das nach dem Start zu prüfen, braucht es Zahlen, doch ein Planer enthält private Ziele und Aufgaben. Deshalb habe ich die Analyse wie jedes andere Feature gestaltet.</p>
+                <p class="cs-text">Den Tracking-Plan habe ich vor dem Code geschrieben. Die Events folgen der Planungskaskade und dem Geschäfts-Funnel, sodass jedes eine Produktfrage beantwortet:</p>
+                <ul class="cs-bullets">
+                    <li><strong>Aktivierung.</strong> dream_created → goal_created → task_created → task_toggled zeigt, ob Menschen vom Lebensziel zu einer geplanten und erledigten Aufgabe kommen.</li>
+                    <li><strong>Monetarisierung.</strong> paywall_viewed → subscription_started zeigt, wo das Pro-Angebot wirkt und wo es Menschen verliert. Tatevi ergänzt dazwischen checkout_started.</li>
+                    <li><strong>Einwilligung zuerst.</strong> Amplitude wird erst initialisiert, wenn die Person in den Einstellungen die Nutzungsstatistik einschaltet; standardmäßig ist sie aus. Jede Änderung landet mit der Version des Wortlauts in einem Einwilligungsprotokoll.</li>
+                    <li><strong>Datenschutz by Design.</strong> EU-Rechenzentrum, kein Autocapture, keine Seitenaufrufe, keine IP, keine Nutzer-ID und nichts auf dem Gerät gespeichert. Event-Eigenschaften sind Zahlen und feste Werte, nie Text der Nutzer.</li>
+                    <li><strong>Im Live-Betrieb geprüft.</strong> Vor der Einwilligung keine Anfragen an Amplitude, direkt danach Events in Live Events, nach dem Widerruf keine mehr, und die Wahl wird zwischen den Geräten einer Person synchronisiert.</li>
+                </ul>
+                <ul class="project-tags cs-systems" aria-label="Eingesetzte Systeme">
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/amplitude.svg" alt="" width="14" height="14" loading="lazy">Amplitude</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/firebase.svg" alt="" width="14" height="14" loading="lazy">Firebase</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/revenuecat.svg" alt="" width="14" height="14" loading="lazy">RevenueCat</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/paddle.svg" alt="" width="14" height="14" loading="lazy">Paddle</span></li>
+                </ul>
+
+
+
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-operations" aria-labelledby="step-operations-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">08</span>
+                    <div class="step-heading">
+                        <div class="step-meta"><span class="step-role">Meine Rolle: Product Owner &amp; Release Manager</span></div>
+                        <h2 class="cs-section-title" id="step-operations-title">Release-Betrieb: Die Systeme, die ich betreibe</h2>
+                    </div>
+                </div>
+                <p class="cs-text">Drei Plattformen auszuliefern heißt, alles nach dem Merge zu verantworten: Store-Konsolen, Tests auf echten Geräten, Fehler-Monitoring, Zahlungen und Analyse. Diesen Stack betreibe ich selbst und gebe Deploys und Prüfungen mit einem schriftlichen Briefing an KI-Coding-Agenten als Worker.</p>
+                <p class="cs-text">Fehler, die es nur auf echter Hardware gibt, etwa Bottom Sheets, die bei offener iOS-Tastatur aus dem Bild springen, finde ich auf echten iPhones und Android-Geräten und debugge sie live mit dem Safari Web Inspector. Fehler landen mit der Release-Version in Sentry, sodass jeder Bericht auf den verursachenden Build zeigt.</p>
+                <ul class="cs-bullets">
+                    <li><strong>40 Releases in acht Tagen</strong> (3.–10. Dezember 2026, v1.124 → v1.144), 240 seit August.</li>
+                    <li>Feedback aus dem App Review (Guideline 1.2) wurde zu einer Melden-Aktion für geteilte Aufgaben und Kontakte, am nächsten Tag in einem neuen iOS-Build.</li>
+                    <li>iOS-Builds über Xcode und TestFlight, Android-Bundles über den internen Test in Google Play.</li>
+                    <li>Abos über RevenueCat in den Stores und Paddle im Web, mit regionalen Preisstufen.</li>
+                </ul>
+                <ul class="project-tags cs-systems" aria-label="Eingesetzte Systeme">
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/appstore.svg" alt="" width="14" height="14" loading="lazy">App Store Connect</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/appstore.svg" alt="" width="14" height="14" loading="lazy">TestFlight</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/xcode.svg" alt="" width="14" height="14" loading="lazy">Xcode</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/googleplay.svg" alt="" width="14" height="14" loading="lazy">Google Play Console</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/safari.svg" alt="" width="14" height="14" loading="lazy">Safari Web Inspector</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/sentry.svg" alt="" width="14" height="14" loading="lazy">Sentry</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/amplitude.svg" alt="" width="14" height="14" loading="lazy">Amplitude</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/revenuecat.svg" alt="" width="14" height="14" loading="lazy">RevenueCat</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/paddle.svg" alt="" width="14" height="14" loading="lazy">Paddle</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/firebase.svg" alt="" width="14" height="14" loading="lazy">Firebase</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/capacitor.svg" alt="" width="14" height="14" loading="lazy">Capacitor</span></li>
+                    <li><span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/githubactions.svg" alt="" width="14" height="14" loading="lazy">GitHub Actions</span></li>
+                </ul>
+
+
+                <div class="cs-gallery">
+                    <figure class="cs-gallery-item">
+                        <img src="projects/noverdo/ops-device-testing.jpg" alt="Test von Noverdo auf zwei echten iPhones, die an einem Laptop hängen" loading="lazy">
+                        <figcaption>Fehlersuche auf echten iPhones</figcaption>
+                    </figure>
+                    <figure class="cs-gallery-item">
+                        <img src="projects/noverdo/ops-web-inspector.png" alt="Safari Web Inspector, verbunden mit Noverdo auf einem iPhone, mit geöffneter Konsole" loading="lazy">
+                        <figcaption>Live-Debugging mit dem Safari Web Inspector</figcaption>
+                    </figure>
+                    <figure class="cs-gallery-item">
+                        <img src="projects/noverdo/ops-testflight.png" alt="App Store Connect: iOS-Builds von Noverdo in TestFlight, Version 1.144.0 bereit zur Einreichung" loading="lazy">
+                        <figcaption>iOS-Builds in TestFlight</figcaption>
+                    </figure>
+                    <figure class="cs-gallery-item is-tall">
+                        <img src="projects/noverdo/ops-sentry.png" alt="Sentry-Benachrichtigung über einen neuen JavaScript-Fehler im Live-Betrieb" loading="lazy">
+                        <figcaption>Sentry-Alerts je Release</figcaption>
+                    </figure>
+                </div>
+
+                    </div>
+                </article>
+                </li>
+                <li>
+                <article class="bento-tile step-tile animate-on-scroll" id="step-status" aria-labelledby="step-status-title" style="margin-bottom: var(--space-4);">
+                    <div class="tile-content">
+                <div class="step-header">
+                    <span class="step-number" aria-hidden="true">09</span>
                     <div class="step-heading">
                         
                         <h2 class="cs-section-title" id="step-status-title">Launch &amp; nächste Schritte</h2>
                     </div>
                 </div>
-                <p class="cs-text">Noverdo startet am <strong>1. Januar 2027</strong> gleichzeitig auf drei Plattformen: Web, App Store und Google Play. Das Produkt befindet sich in der Release-Vorbereitung: mehr als 1.100 Commits seit August 2026, eine Landingpage und eine Launch-Checkliste mit Tests auf echten Geräten, Rechtsseiten und Zahlungen.</p>
-                <p class="cs-text">Nach dem Launch ist das erste Ziel zu messen, ob die Regel „eine Aufgabe pro Tag“ Erledigungsquote und Nutzerbindung verändert. Auf dieser Hypothese ruht das ganze Produkt.</p>
+                <p class="cs-text">Noverdo startet am <strong>1. Januar 2027</strong> gleichzeitig auf drei Plattformen: Web, App Store und Google Play. Die Web-App ist bereits unter <a href="https://app.noverdo.com/" target="_blank" rel="noopener">app.noverdo.com</a> live. Dahinter stehen mehr als 1.380 Commits und 240 Releases seit August 2026, eine Landingpage und eine Launch-Checkliste mit Tests auf echten Geräten, Rechtstexten und Zahlungen.</p>
+                <p class="cs-text">Nach dem Start will ich zuerst in Amplitude messen, ob die Regel „eine Aufgabe pro Tag“ Erledigung und Bindung verändert. Auf dieser Hypothese ist das ganze Produkt aufgebaut.</p>
+
+
 
 
 
@@ -423,9 +523,15 @@
                             <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/capacitor.svg" alt="" width="14" height="14" loading="lazy">Capacitor</span>
                             <span class="project-tag">Playwright</span>
                             <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/githubactions.svg" alt="" width="14" height="14" loading="lazy">GitHub Actions</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/amplitude.svg" alt="" width="14" height="14" loading="lazy">Amplitude</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/sentry.svg" alt="" width="14" height="14" loading="lazy">Sentry</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/revenuecat.svg" alt="" width="14" height="14" loading="lazy">RevenueCat</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/paddle.svg" alt="" width="14" height="14" loading="lazy">Paddle</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/appstore.svg" alt="" width="14" height="14" loading="lazy">App Store Connect</span>
+                            <span class="project-tag has-icon"><img class="stack-icon" src="icons/stack/googleplay.svg" alt="" width="14" height="14" loading="lazy">Google Play Console</span>
                         </div>
                     </div>
-                    <a class="project-site-link" href="https://noverdo.com/" target="_blank" rel="noopener noreferrer">noverdo.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>
+                    <div class="project-links"><a class="project-site-link is-app" href="https://app.noverdo.com/" target="_blank" rel="noopener noreferrer">App öffnen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a><a class="project-site-link" href="https://noverdo.com/" target="_blank" rel="noopener noreferrer">noverdo.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a></div>
                 </div>
                 <!-- /PRERENDER_PROJECT_INFO -->
                     </div>
@@ -459,6 +565,12 @@
                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                         </svg>
                         <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Web, iOS und Android aus einer Codebasis in 9 Sprachen</div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: var(--space-2);">
+                        <svg class="achievement-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Produktanalyse in Amplitude mit Einwilligung und 40 Releases in acht Tagen</div>
                     </div>
                 </div>
                 <!-- /PRERENDER_KEY_ACHIEVEMENTS -->

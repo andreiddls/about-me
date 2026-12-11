@@ -167,8 +167,63 @@ ${availabilityHtml}
                 </article>`;
 }
 
+const ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg>';
+
+// Live links of a project: `links` (an app link is shown as a button) or a single `site`.
+function renderLinks(item, indent = '                            ') {
+  const links = item.links || (item.site ? [item.site] : []);
+  if (!links.length) return '';
+  const html = links.map((l) => {
+    const isApp = l.kind === 'app';
+    const note = l.note ? `<span class="project-link-note">${escapeHtml(l.note)}</span>` : '';
+    return `<a class="project-site-link${isApp ? ' is-app' : ''}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}${ARROW_SVG}</a>${note}`;
+  }).join('');
+  return `
+${indent}<div class="project-links">${html}</div>`;
+}
+
+function renderCases() {
+  const cases = data.cases;
+  if (!cases?.items?.length) return '';
+  const part = (cls, label, text) => `                                <div class="case-part case-${cls}">
+                                    <h4>${label}</h4>
+                                    <p>${escapeHtml(text)}</p>
+                                </div>`;
+  const items = cases.items.map((c) => `                        <article class="case-card" id="case-${escapeHtml(c.id)}">
+                            <p class="case-eyebrow">${escapeHtml(c.eyebrow)}</p>
+                            <h3>${escapeHtml(c.title)}</h3>
+                            <ul class="case-metrics">
+${c.metrics.map((m) => `                                <li><strong>${escapeHtml(m.value)}</strong><span>${escapeHtml(m.label)}</span></li>`).join('\n')}
+                            </ul>
+                            <div class="case-parts">
+${part('problem', t.caseProblem, c.problem)}
+${part('decision', t.caseDecision, c.decision)}
+${part('result', t.caseResult, c.result)}
+                            </div>
+                            <footer class="case-footer">
+                                <ul class="project-tags case-systems" aria-label="${t.caseSystems}">
+${c.systems.map((s) => `                                    <li>${renderStackTag(s).trim()}</li>`).join('\n')}
+                                </ul>${c.link ? `
+                                <a class="project-site-link case-link" href="${escapeHtml(c.link.url)}">${escapeHtml(c.link.label)}${ARROW_SVG}</a>` : ''}
+                            </footer>
+                        </article>`).join('\n');
+  return `                <section class="bento-tile tile-cases" data-tile="cases" aria-labelledby="cases-title">
+                    <div class="tile-content">
+                        <h2 id="cases-title">${escapeHtml(cases.title)}</h2>
+                        <p class="cases-intro">${escapeHtml(cases.intro)}</p>
+                        <div class="cases-list">
+${items}
+                        </div>
+                    </div>
+                </section>`;
+}
+
 function renderProjects() {
-  return data.projects.map((project) => {
+  return data.projects.map((project, order) => {
+    // sort keys for the "By date" toggle: newest end year first, then newest start
+    const years = (String(project.period).match(/\d{4}/g) || []).map(Number);
+    const start = years[0] || 0;
+    const end = /present|heute/i.test(project.period) ? 9999 : (years[1] || start);
     const isNda = /NDA/.test(project.status);
     const hasLink = !!project.link;
     const statusClass = isNda ? 'project-status status-nda' : 'project-status';
@@ -227,19 +282,22 @@ ${achievementsHtml}${clientsHtml}${tagsHtml}
       contentHtml = `${achievementsHtml}${clientsHtml}${tagsHtml}`;
     }
 
-    const siteHtml = project.site
+    const productHtml = project.product?.length
       ? `
-                            <a class="project-site-link" href="${escapeHtml(project.site.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.site.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>`
+                            <dl class="project-product">
+${project.product.map((x) => `                                <dt>${escapeHtml(x.label)}</dt><dd>${escapeHtml(x.text)}</dd>`).join('\n')}
+                            </dl>`
       : '';
+    const siteHtml = renderLinks(project);
 
-    return `                        <article class="${cardClasses}" data-project="${escapeHtml(project.id)}"${linkAttr}>
+    return `                        <article class="${cardClasses}" data-project="${escapeHtml(project.id)}" data-order="${order}" data-start="${start}" data-end="${end}"${linkAttr}>
                             ${arrowIcon}${iconHtml}
                             <header class="project-card-header">
                                 <span class="${statusClass}">${lockIcon}${escapeHtml(project.status)}</span>
                                 <time class="project-period" datetime="${escapeHtml(periodToDatetime(project.period))}">${escapeHtml(project.period)}</time>
                             </header>
                             <h3>${hasLink ? `<a href="${escapeHtml(project.link)}">${escapeHtml(project.name)}</a>` : `<button type="button" class="project-title-btn" aria-haspopup="dialog">${escapeHtml(project.name)}</button>`}</h3>
-                            <p>${escapeHtml(project.description)}</p>${contentHtml}${siteHtml}
+                            <p>${escapeHtml(project.description)}</p>${productHtml}${contentHtml}${siteHtml}
                         </article>`;
   }).join('\n');
 }
@@ -338,6 +396,10 @@ const STACK_ICONS = {
   'cloud functions': 'googlecloud', 'gemini api': 'googlegemini', vitest: 'vitest', 'github actions': 'githubactions',
   storybook: 'storybook', capacitor: 'capacitor', figma: 'figma', 'material design': 'materialdesign',
   git: 'git', 'git / ci/cd workflows': 'git', 'jira/confluence': ['jira', 'confluence'], jira: 'jira', confluence: 'confluence',
+  amplitude: 'amplitude', 'product analytics (amplitude)': 'amplitude', 'produktanalyse (amplitude)': 'amplitude',
+  sentry: 'sentry', revenuecat: 'revenuecat', paddle: 'paddle', cloudflare: 'cloudflare', xcode: 'xcode',
+  'app store connect': 'appstore', testflight: 'appstore', 'google play console': 'googleplay', 'google play': 'googleplay',
+  'testflight / google play': ['appstore', 'googleplay'], 'safari web inspector': 'safari',
 };
 
 function stackIconsHtml(name) {
@@ -366,6 +428,102 @@ function writePage(page, html) {
   fs.writeFileSync(path.join(root, pageFile(page, lang)), out);
 }
 
+
+// Structured data for the home page: the person, their products and case studies.
+// Built from the same JSON as the visible page, so crawlers and agents see exactly what readers see.
+function renderIndexJsonLd() {
+  const years = Math.max(1, new Date().getFullYear() - (data.about.experienceStartYear || 2016));
+  const full = JSON.parse(readData('cv-full.json').replace(/\{yearsExp\}/g, String(years)));
+  const m = full.meta;
+  const personId = `${SITE}#person`;
+  const byId = (id) => data.projects.find((p) => p.id === id);
+  const live = (id) => (byId(id)?.links || []).find((l) => l.kind === 'app')?.url;
+  const graph = [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE}#profile`,
+      url: pageUrl('index', lang),
+      inLanguage: lang,
+      dateModified: new Date().toISOString().slice(0, 10),
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: m.name,
+      jobTitle: m.title,
+      description: full.summary,
+      disambiguatingDescription: full.keyFacts.join('. ') + '.',
+      url: SITE,
+      image: `${SITE}avatar-2026.png`,
+      email: `mailto:${m.email}`,
+      telephone: m.phone.replace(/\s/g, ''),
+      address: { '@type': 'PostalAddress', addressLocality: 'Saarbrücken', addressRegion: 'Saarland', addressCountry: 'DE' },
+      sameAs: [m.linkedin, m.github],
+      worksFor: { '@type': 'Organization', name: 'QuantPi', url: 'https://quantpi.com', location: 'Saarbrücken, Germany' },
+      alumniOf: full.education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+      award: [
+        'Employee of the Quarter, QuantPi',
+        'Employee of the Quarter and Employee of the Month, Sberbank',
+      ],
+      knowsLanguage: full.languages.map((l) => ({ '@type': 'Language', name: l.name, alternateName: l.level })),
+      knowsAbout: [
+        'Product Design', 'Product Management', 'UX Strategy', 'Enterprise UX', 'B2B SaaS', 'Agentic AI UX',
+        'Human-in-the-Loop AI', 'Explainable AI', 'AI Governance', 'Design Systems', 'Design Tokens', 'Storybook',
+        'Accessibility (WCAG)', 'Information Architecture', 'Product Analytics', 'Amplitude', 'Funnel Design',
+        'Product Discovery', 'Customer Research', 'React', 'TypeScript', 'Figma', 'Frontend Development', 'Claude Code', 'Codex',
+      ],
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: m.title,
+        occupationLocation: { '@type': 'Country', name: 'Germany' },
+        skills: full.skills.map((x) => x.items).join(', '),
+      },
+      hasCredential: full.certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, dateCreated: c.year })),
+      workExample: [
+        { '@id': `${SITE}#noverdo` },
+        { '@id': `${SITE}#tatevi` },
+        { '@id': `${SITE}#costplatform` },
+      ],
+      mainEntityOfPage: pageUrl('cv', lang),
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE}#noverdo`,
+      name: 'Noverdo',
+      description: byId('noverdo').description,
+      applicationCategory: 'ProductivityApplication',
+      operatingSystem: 'Web, iOS, Android',
+      url: live('noverdo') || 'https://noverdo.com/',
+      sameAs: pageUrl('noverdo', lang),
+      creator: { '@id': personId },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE}#tatevi`,
+      name: 'Tatevi',
+      description: byId('tatevi').description,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      url: live('tatevi') || 'https://tatevi.com/',
+      sameAs: pageUrl('tatevi', lang),
+      creator: { '@id': personId },
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${SITE}#costplatform`,
+      name: 'CostPlatform',
+      description: byId('costplatform').description,
+      url: pageUrl('sc_platform', lang),
+      creator: { '@id': personId },
+      dateCreated: '2019',
+    },
+  ];
+  return `    <script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).split('\n').map((l) => `    ${l}`).join('\n')}
+    </script>`;
+}
+
 for (lang of LANGS) {
 t = UI[lang];
 data = JSON.parse(readData('cv-data.json'));
@@ -376,6 +534,8 @@ const currentYearsExp = Math.max(1, new Date().getFullYear() - expStartYear);
 output = output.replace(/\b\d+\+\s+years of (digital product )?experience\b/gi, (_, kind) => `${currentYearsExp}+ years of ${kind || ''}experience`);
 output = output.replace(/\b\d+\+\s+Jahren\b/g, `${currentYearsExp}+ Jahren`);
 output = replaceBlock(output, 'ABOUT', renderAbout());
+output = replaceBlock(output, 'INDEX_JSONLD', renderIndexJsonLd());
+output = replaceBlock(output, 'CASES', renderCases());
 output = replaceBlock(output, 'PROJECTS', renderProjects());
 output = replaceBlock(output, 'EXPERIENCE', renderExperience());
 output = replaceBlock(output, 'SKILLS', renderSkills());
@@ -491,12 +651,33 @@ ${step.imagePair.map((img) => `                    <div class="cs-image-containe
   return { phones, pair };
 }
 
+// Systems a step relies on, as icon chips
+function renderSystems(step) {
+  if (!step.systems?.length) return '';
+  return `                <ul class="project-tags cs-systems" aria-label="${t.caseSystems}">
+${step.systems.map((s) => `                    <li>${renderStackTag(s).trim()}</li>`).join('\n')}
+                </ul>`;
+}
+
+// Captioned screenshots in a two-column grid; tall ones (phone captures) stay narrow
+function renderGallery(step) {
+  if (!step.gallery?.length) return '';
+  return `                <div class="cs-gallery">
+${step.gallery.map((img) => `                    <figure class="cs-gallery-item${img.tall ? ' is-tall' : ''}">
+                        <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy">
+                        <figcaption>${escapeHtml(img.caption)}</figcaption>
+                    </figure>`).join('\n')}
+                </div>`;
+}
+
 function renderDefaultStep(step) {
   const { phones, pair } = renderShotRow(step);
   const inner = `${renderParagraphs(step.paragraphs)}
 ${renderBullets(step.bullets)}
+${renderSystems(step)}
 ${phones}
 ${(step.images || []).map(renderScImage).join('\n')}
+${renderGallery(step)}
 ${pair}`;
   return renderStepShell(step, inner);
 }
@@ -555,13 +736,19 @@ ${step.images.map((img) => `                    <img class="cs-phone cs-phone-${
 
 function renderFinalResultStep(step) {
   const inner = `${renderParagraphs(step.paragraphs)}
-                <div class="cs-grid-2" style="margin-bottom: var(--space-4);">
-${step.metrics.map((m) => `                    <div style="background: var(--bg-tile); padding: var(--space-4); border-radius: var(--radius-md); text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                        <div style="font-size: 3rem; font-weight: 800; color: ${m.color === 'blue' ? 'var(--accent-blue)' : 'var(--accent-green)'}; line-height: 1;">${escapeHtml(m.value)}</div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: var(--space-3); font-weight: 500;">${escapeHtml(m.label)}</div>
-                        ${m.chartId ? `<div id="${escapeHtml(m.chartId)}" style="width: 100%; height: 180px; margin-top: var(--space-3);"></div>` : ''}
+                <div class="cs-grid-2 cs-kpis">
+${step.metrics.map((m) => `                    <div class="cs-kpi cs-kpi--${escapeHtml(m.color)}">
+                        <div class="cs-kpi-label">${escapeHtml(m.label)}</div>
+                        <div class="cs-kpi-question">${escapeHtml(m.question)}</div>
+                        <div class="cs-kpi-main"><span class="cs-kpi-value">${escapeHtml(m.value)}</span><span class="cs-kpi-delta">${escapeHtml(m.delta)}</span></div>
+                        ${m.chartId ? `<div id="${escapeHtml(m.chartId)}" class="cs-kpi-chart"></div>` : ''}
+                        <p class="cs-kpi-measure">${escapeHtml(m.measure)}</p>
                     </div>`).join('\n')}
                 </div>
+                <h3 class="cs-support-title">${escapeHtml(step.supportTitle)}</h3>
+                <ul class="cs-support">
+${step.support.map((x) => `                    <li><strong>${escapeHtml(x.value)}</strong><span>${escapeHtml(x.label)}</span></li>`).join('\n')}
+                </ul>
                 <img class="cs-bare-image" src="${escapeHtml(step.mockupImage.src)}" alt="${escapeHtml(step.mockupImage.alt)}" loading="lazy">`;
   return renderStepShell(step, inner).replace(
     '<div class="tile-content">',
@@ -602,10 +789,7 @@ function renderScProjectInfo() {
                     </div>
 `
     : '';
-  const siteHtml = info.site
-    ? `
-                    <a class="project-site-link" href="${escapeHtml(info.site.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(info.site.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.636 18.364l12.728-12.728M18.364 5.636H8.464M18.364 5.636v9.9"/></svg></a>`
-    : '';
+  const siteHtml = renderLinks(info, '                    ');
   return `                <div class="inner-card" style="display: flex; flex-direction: column; gap: var(--space-3);">
 ${brandHtml}${renderScProjectInfoField(info.role)}
 ${renderScProjectInfoField(info.timeline)}
@@ -633,7 +817,7 @@ ${scData.keyAchievements.map((ach) => `                    <div style="display: 
 const CASE_STUDIES = [
   { data: 'data/sc-platform-data.json', out: 'sc_platform.html', charts: true },
   { data: 'data/noverdo-data.json', out: 'noverdo.html' },
-  { data: 'data/umlaut-data.json', out: 'umlaut.html' },
+  { data: 'data/tatevi-data.json', out: 'tatevi.html' },
 ];
 const SC_BASE = {
   title: 'Cost Platform Case Study | Andrei Tolstykh',
@@ -754,7 +938,14 @@ ${job.bullets.map((b) => `                                <li>${escapeHtml(b)}</
 
   const projectsHtml = cv.projects.map((p) => `                            <li class="cv-project">
                                 <strong>${p.url ? `<a href="${escapeHtml(p.url)}">${escapeHtml(p.name)}</a>` : escapeHtml(p.name)}</strong>
-                                <span>${escapeHtml(p.summary)}</span>
+                                <span>${escapeHtml(p.summary)}</span>${p.links?.length ? `
+                                <span class="cv-project-links">${t.liveAt} ${p.links.map((l) => `<a href="${escapeHtml(l.url)}" rel="noopener">${escapeHtml(l.label)}</a>`).join(' · ')}</span>` : ''}
+                            </li>`).join('\n');
+
+  const casesHtml = (cv.cases || []).map((c) => `                            <li class="cv-project">
+                                <strong>${escapeHtml(c.title)}</strong> <span class="cv-case-context">${escapeHtml(c.context)}</span>
+                                <span>${escapeHtml(c.summary)}</span>
+                                <span class="cv-case-metrics">${escapeHtml(c.metrics)}</span>
                             </li>`).join('\n');
 
   const skillsHtml = cv.skills.map((s) => `                            <div class="cv-skill-group">
@@ -800,7 +991,14 @@ ${job.bullets.map((b) => `                                <li>${escapeHtml(b)}</
                         <p class="cv-text">${escapeHtml(cv.summary)}</p>
                     </section>
 
-                    <section aria-labelledby="cv-experience-title">
+${casesHtml ? `                    <section aria-labelledby="cv-cases-title">
+                        <h2 id="cv-cases-title">${t.cases}</h2>
+                        <ul class="cv-projects">
+${casesHtml}
+                        </ul>
+                    </section>
+
+` : ''}                    <section aria-labelledby="cv-experience-title">
                         <h2 id="cv-experience-title">${t.experience}</h2>
 ${experienceHtml}
                     </section>
@@ -856,7 +1054,7 @@ function renderLlmsTxt() {
   lines.push(`> Full CV (PDF): ${m.site}${m.cvPdf}`);
   lines.push(`> Case study · CostPlatform: ${m.site}sc_platform.html`);
   lines.push(`> Case study · Noverdo: ${m.site}noverdo.html`);
-  lines.push(`> Case study · Umlaut: ${m.site}umlaut.html`);
+  lines.push(`> Case study · Tatevi: ${m.site}tatevi.html`);
   lines.push(`> Location: ${m.location}`);
   lines.push(`> Work authorization: ${cv.availability.workAuthorization}`);
   lines.push(`> Email: ${m.email}`);
@@ -864,9 +1062,24 @@ function renderLlmsTxt() {
   lines.push(`> LinkedIn: ${m.linkedin}`);
   lines.push(`> GitHub: ${m.github}`);
   lines.push('');
+  lines.push('## Key facts');
+  cv.keyFacts.forEach((f) => lines.push(`- ${f}`));
+  lines.push('');
+  lines.push('## Live products');
+  cv.projects.filter((p) => p.links?.length).forEach((p) => lines.push(`- ${p.name}: ${p.links.map((l) => l.url).join(' , ')}`));
+  lines.push('');
+  lines.push(`> Full text of all case studies for agents: ${m.site}llms-full.txt`);
+  lines.push('');
   lines.push('## Professional Summary');
   lines.push(cv.summary);
   lines.push('');
+  if (cv.cases?.length) {
+    lines.push('## Product Cases');
+    cv.cases.forEach((c) => {
+      lines.push(`- **${c.title}** (${c.context}). ${c.summary} Metrics: ${c.metrics}.`);
+    });
+    lines.push('');
+  }
   lines.push('## Core Competencies & Skills');
   cv.skills.forEach((s) => lines.push(`- **${s.group}:** ${s.items}.`));
   lines.push('');
@@ -880,7 +1093,7 @@ function renderLlmsTxt() {
   lines.push('');
   lines.push('## Key Projects & Impact');
   cv.projects.forEach((p, i) => {
-    lines.push(`${i + 1}. **${p.name}:** ${p.summary}${p.url ? ` Case study: ${p.url}` : ''}`);
+    lines.push(`${i + 1}. **${p.name}:** ${p.summary}${p.url ? ` Case study: ${p.url}` : ''}${p.links?.length ? ` Live: ${p.links.map((l) => l.url).join(', ')}` : ''}`);
   });
   lines.push('');
   lines.push('## Education');
@@ -895,8 +1108,29 @@ function renderLlmsTxt() {
   return lines.join('\n');
 }
 
+// The case studies as plain markdown, so an agent gets the whole story from one file
+function renderLlmsFullTxt() {
+  const strip = (h) => String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  const lines = [renderLlmsTxt().trimEnd(), '', '---', '', '# Case studies (full text)', ''];
+  for (const cs of CASE_STUDIES) {
+    const d = JSON.parse(readData(path.basename(cs.data)));
+    lines.push(`## ${d.hero.title}${d.hero.titleEm ? ` ${d.hero.titleEm}` : ''}`, `URL: ${SITE}${cs.out}`, '', strip(d.hero.description), '');
+    d.steps.forEach((st) => {
+      lines.push(`### ${st.number}. ${st.title}${st.role ? ` (${st.role})` : ''}`);
+      (st.paragraphs || []).forEach((x) => lines.push(strip(x), ''));
+      (st.bullets || []).forEach((x) => lines.push(`- ${strip(x)}`));
+      if (st.bullets?.length) lines.push('');
+      (st.metrics || []).forEach((x) => lines.push(`- ${x.label}: ${x.value}${x.delta ? ` (${x.delta})` : ''}. ${x.measure || ''}`));
+      if (st.metrics?.length) lines.push('');
+    });
+    lines.push('**Key achievements**', ...d.keyAchievements.map((x) => `- ${strip(x)}`), '');
+  }
+  return lines.join('\n');
+}
+
 // llms.txt is for agents and stays English only
 if (lang === 'en') {
+  fs.writeFileSync(path.join(root, 'public/llms-full.txt'), renderLlmsFullTxt());
   fs.writeFileSync(path.join(root, 'public/llms.txt'), renderLlmsTxt());
   console.log('Generated public/llms.txt from cv-full.json');
 }

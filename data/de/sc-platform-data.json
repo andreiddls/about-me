@@ -195,14 +195,20 @@
       ],
       "metrics": [
         {
-          "value": "80 %",
-          "label": "Effizienz der Workflows",
+          "value": "78 %",
+          "delta": "+41 Pkt.",
+          "label": "Zufriedenheit",
+          "question": "Erledigen Finanznutzer ihre Arbeit ohne Reibung?",
+          "measure": "Top-2-Box-Wert, unternehmensweite Voice-of-the-Customer-Umfrage, alle 6 Monate",
           "color": "blue",
           "chartId": "final-score-nps"
         },
         {
-          "value": "20.000+",
-          "label": "Monatlich aktive Nutzer",
+          "value": "79 %",
+          "delta": "+34 Pkt.",
+          "label": "Nutzung",
+          "question": "Wählen Menschen die Plattform statt der alten Tools?",
+          "measure": "Anteil der Zielgruppe, der monatlich aktiv ist, 20.000+ Nutzer",
           "color": "green",
           "chartId": "final-score-mau"
         }
@@ -210,7 +216,30 @@
       "mockupImage": {
         "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mockup_pic.png",
         "alt": "Finales Mockup"
-      }
+      },
+      "support": [
+        {
+          "value": "6 Monate",
+          "label": "vom Kick-off bis zu den ersten Live-Produkten"
+        },
+        {
+          "value": "20.000+",
+          "label": "monatlich aktive Nutzer"
+        },
+        {
+          "value": "2K",
+          "label": "täglich aktive Nutzer"
+        },
+        {
+          "value": "2.000+",
+          "label": "gesammelte Feedback-Nachrichten"
+        },
+        {
+          "value": "267",
+          "label": "Pilotnutzer vor dem Rollout"
+        }
+      ],
+      "supportTitle": "Was das belegt"
     }
   ],
   "projectInfo": {

@@ -71,12 +71,13 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt for AI Agents">
+    <link rel="alternate" type="text/plain" href="llms-full.txt" title="Full portfolio text for AI Agents">
     <!-- PRERENDER_CV_JSONLD -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "dateModified": "2026-12-04",
+      "dateModified": "2026-12-11",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -98,7 +99,7 @@
         "@type": "Person",
         "name": "Andrei Tolstykh",
         "jobTitle": "Senior Product Designer & Product Management Specialist",
-        "description": "Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries.",
+        "description": "Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries. Runs the full loop on two own products, Noverdo and Tatevi, from discovery to release, including consent-first product analytics in Amplitude, Sentry monitoring and App Store / Google Play releases.",
         "url": "https://andreiddls.github.io/about-me/cv.html",
         "image": "https://andreiddls.github.io/about-me/avatar-2026.png",
         "email": "mailto:tolstykhandrew@gmail.com",
@@ -137,7 +138,7 @@
             "@type": "Country",
             "name": "Germany"
           },
-          "skills": "Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration, End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation, Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence"
+          "skills": "Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration, End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation, Product Analytics (Amplitude), Funnel & Event Design, Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence, Sentry, TestFlight / Google Play"
         },
         "hasCredential": [
           {
@@ -217,7 +218,28 @@
 
                     <section aria-labelledby="cv-summary-title">
                         <h2 id="cv-summary-title">Profile</h2>
-                        <p class="cv-text">Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries.</p>
+                        <p class="cv-text">Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries. Runs the full loop on two own products, Noverdo and Tatevi, from discovery to release, including consent-first product analytics in Amplitude, Sentry monitoring and App Store / Google Play releases.</p>
+                    </section>
+
+                    <section aria-labelledby="cv-cases-title">
+                        <h2 id="cv-cases-title">Product Cases</h2>
+                        <ul class="cv-projects">
+                            <li class="cv-project">
+                                <strong>One entry point instead of SAP Fiori for 20K+ finance users</strong> <span class="cv-case-context">Sberbank · 2019 – 2021</span>
+                                <span>Problem: SAP Fiori overloaded users with irrelevant tiles, froze under load and needed consultants for every change. Decision: segmented active users from SAP logs, scored pain points (Top-2 / Bottom-2 box) and designed a Department → Module platform with its own design system. Result: first products live in 6 months.</span>
+                                <span class="cv-case-metrics">37 → 78 satisfaction score, 2019 → 2021 · 100+ → 1 services merged into one entry point · 20K+ monthly active users</span>
+                            </li>
+                            <li class="cv-project">
+                                <strong>Product analytics in Amplitude that people can say no to</strong> <span class="cv-case-context">Noverdo &amp; Tatevi · Dec 2026</span>
+                                <span>Problem: needed to see where users drop off before paying, without tracking private task text and in line with §25 TDDDG. Decision: tracking plan around dream → goal → task and paywall → checkout → subscription; counts and enums only; Amplitude starts only after opt-in, EU region, no IP or user ID, consent log. Result: verified on production, clean baseline for activation and paywall conversion at launch.</span>
+                                <span class="cv-case-metrics">9 core events in the Noverdo tracking plan · 3 steps paywall → checkout → subscription funnel · 0 requests sent before consent</span>
+                            </li>
+                            <li class="cv-project">
+                                <strong>Real phones, fast fixes: release quality as a product decision</strong> <span class="cv-case-context">Noverdo · Dec 2026</span>
+                                <span>Problem: real-device bugs (bottom sheets with the iOS keyboard) and an App Review request for content reporting (Guideline 1.2). Decision: every build tested on real phones via TestFlight and Google Play internal testing, Safari Web Inspector debugging, Sentry errors tagged by release; designed a Report action. Result: fix in a new iOS build the next day.</span>
+                                <span class="cv-case-metrics">40 releases in 8 days (v1.124 → v1.144) · &lt; 1 day from Apple’s review letter to a build with the fix · 3 platforms from one codebase: web, iOS, Android</span>
+                            </li>
+                        </ul>
                     </section>
 
                     <section aria-labelledby="cv-experience-title">
@@ -290,12 +312,14 @@
                                 <span>Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target.</span>
                             </li>
                             <li class="cv-project">
-                                <strong><a href="https://andreiddls.github.io/about-me/umlaut.html">Umlaut (personal product)</a></strong>
-                                <span>German B1 exam prep app with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo. Launching 1 February 2027.</span>
+                                <strong><a href="https://andreiddls.github.io/about-me/tatevi.html">Tatevi (personal product)</a></strong>
+                                <span>German learning app (formerly Umlaut) with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo; paywall funnel tracked in Amplitude with consent. Web app live as an invite-only beta.</span>
+                                <span class="cv-project-links">Live: <a href="https://app.tatevi.com/" rel="noopener">app.tatevi.com</a> · <a href="https://tatevi.com/" rel="noopener">tatevi.com</a></span>
                             </li>
                             <li class="cv-project">
                                 <strong><a href="https://andreiddls.github.io/about-me/noverdo.html">Noverdo (personal product)</a></strong>
-                                <span>Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play.</span>
+                                <span>Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027.</span>
+                                <span class="cv-project-links">Live: <a href="https://app.noverdo.com/" rel="noopener">app.noverdo.com</a> · <a href="https://noverdo.com/" rel="noopener">noverdo.com</a></span>
                             </li>
                             <li class="cv-project">
                                 <strong>AI Hub</strong>
@@ -313,11 +337,11 @@
                             </div>
                             <div class="cv-skill-group">
                                 <h3>Product Management &amp; UX Strategy</h3>
-                                <p>End-to-End Discovery &amp; Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning &amp; ERP Workflows, Design Facilitation</p>
+                                <p>End-to-End Discovery &amp; Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning &amp; ERP Workflows, Design Facilitation, Product Analytics (Amplitude), Funnel &amp; Event Design</p>
                             </div>
                             <div class="cv-skill-group">
                                 <h3>Design Systems &amp; Engineering Fluency</h3>
-                                <p>Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence</p>
+                                <p>Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence, Sentry, TestFlight / Google Play</p>
                             </div>
                         </div>
                     </section>

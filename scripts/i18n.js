@@ -5,7 +5,7 @@
 
 const SITE = 'https://andreiddls.github.io/about-me/';
 const LANGS = ['en', 'de'];
-const PAGES = ['index', 'cv', 'sc_platform', 'noverdo', 'umlaut'];
+const PAGES = ['index', 'cv', 'sc_platform', 'noverdo', 'tatevi'];
 
 const pageFile = (page, lang) => (lang === 'en' ? `${page}.html` : `${page}.${lang}.html`);
 const pageUrl = (page, lang) => (page === 'index' && lang === 'en' ? SITE : `${SITE}${pageFile(page, lang)}`);
@@ -43,6 +43,12 @@ const UI = {
     education: 'Education',
     languages: 'Languages',
     language: 'Language',
+    cases: 'Product Cases',
+    caseProblem: 'Problem',
+    caseDecision: 'Decision',
+    caseResult: 'Result',
+    caseSystems: 'Systems used',
+    liveAt: 'Live:',
   },
   de: {
     skillAi: 'Agentic & AI-Native UX',
@@ -76,6 +82,12 @@ const UI = {
     education: 'Ausbildung',
     languages: 'Sprachen',
     language: 'Sprache',
+    cases: 'Produkt-Cases',
+    caseProblem: 'Problem',
+    caseDecision: 'Entscheidung',
+    caseResult: 'Ergebnis',
+    caseSystems: 'Eingesetzte Systeme',
+    liveAt: 'Live:',
   },
 };
 
@@ -89,11 +101,12 @@ const TEMPLATE_DE = {
       `${TITLE} mit 10+ Jahren Erfahrung in der Entwicklung digitaler Produkte für Enterprise-Plattformen und KI-Start-ups. Spezialisiert auf Agentic AI UX, Planungsworkflows in Unternehmen, Design-Systeme und Rapid Prototyping.`],
     ['Senior Product Designer &amp; Product Management Specialist specializing in agentic AI UX, enterprise planning workflows, design systems and rapid prototyping.',
       `${TITLE} mit Schwerpunkt auf Agentic AI UX, Planungsworkflows in Unternehmen, Design-Systemen und Rapid Prototyping.`],
-    ['Hybrid Product Designer and Product Management Specialist with 10+ years of digital product experience designing complex enterprise software and AI evaluation platforms.',
-      'Hybrider Product Designer und Product-Management-Spezialist mit 10+ Jahren Erfahrung in der Gestaltung komplexer Unternehmenssoftware und Plattformen zur KI-Evaluation.'],
     ['Always happy to connect with people working on complex B2B products, design systems, and AI-powered product development.',
       'Ich freue mich immer über den Austausch mit Menschen, die an komplexen B2B-Produkten, Design-Systemen und KI-gestützter Produktentwicklung arbeiten.'],
     ['>Selected Projects<', '>Ausgewählte Projekte<'],
+    ['>By importance<', '>Nach Relevanz<'],
+    ['>By date<', '>Nach Datum<'],
+    ['aria-label="Sort projects"', 'aria-label="Projekte sortieren"'],
     ['>Experience<', '>Berufserfahrung<'],
     ['>Education & Certifications<', '>Ausbildung & Zertifikate<'],
     ['>Languages<', '>Sprachen<'],
@@ -215,7 +228,7 @@ function localizeLinks(html, lang) {
   if (lang === 'en') return html;
   let out = html
     .replace('<html lang="en"', `<html lang="${lang}"`)
-    .replace(/(href|data-link)="(index|cv|sc_platform|noverdo|umlaut)\.html"/g, `$1="$2.${lang}.html"`)
+    .replace(/(href|data-link)="(index|cv|sc_platform|noverdo|tatevi)\.html(#[^"]*)?"/g, `$1="$2.${lang}.html$3"`)
     .replace(/Andrei_Tolstykh_CV\.pdf/g, `Andrei_Tolstykh_CV_${lang}.pdf`);
   for (const page of PAGES.filter((p) => p !== 'index')) out = out.split(pageUrl(page, 'en')).join(pageUrl(page, lang));
   // the bare site root is the English home page; image and asset URLs below it stay as they are

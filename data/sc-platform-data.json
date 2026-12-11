@@ -193,14 +193,20 @@
       ],
       "metrics": [
         {
-          "value": "80%",
-          "label": "Workflow Efficiency",
+          "value": "78%",
+          "delta": "+41 pts",
+          "label": "Satisfaction",
+          "question": "Do finance users get their work done without friction?",
+          "measure": "Top-2 box score, company-wide Voice-of-the-Customer survey, every 6 months",
           "color": "blue",
           "chartId": "final-score-nps"
         },
         {
-          "value": "20K+",
-          "label": "Monthly Active Users",
+          "value": "79%",
+          "delta": "+34 pts",
+          "label": "Adoption",
+          "question": "Do people choose the platform over the old tools?",
+          "measure": "Share of the target audience active each month, 20K+ users",
           "color": "green",
           "chartId": "final-score-mau"
         }
@@ -208,7 +214,30 @@
       "mockupImage": {
         "src": "https://gelserkirchen.github.io/CV_Tolstykh/images/__image__mockup_pic.png",
         "alt": "Final Mockup"
-      }
+      },
+      "support": [
+        {
+          "value": "6 months",
+          "label": "kickoff to first live products"
+        },
+        {
+          "value": "20K+",
+          "label": "monthly active users"
+        },
+        {
+          "value": "2K",
+          "label": "daily active users"
+        },
+        {
+          "value": "2,000+",
+          "label": "feedback messages collected"
+        },
+        {
+          "value": "267",
+          "label": "pilot users before rollout"
+        }
+      ],
+      "supportTitle": "What backed it up"
     }
   ],
   "projectInfo": {

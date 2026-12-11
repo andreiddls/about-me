@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Fallstudie Umlaut | Andrei Tolstykh",
-    "description": "Umlaut: eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, ausgelegt auf Erklärbarkeit, menschliche Kontrolle über generierte Inhalte, Rate Limits und Graceful Failure.",
-    "canonical": "https://andreiddls.github.io/about-me/umlaut.de.html",
-    "headline": "Fallstudie Umlaut",
+    "title": "Fallstudie Tatevi | Andrei Tolstykh",
+    "description": "Tatevi: eine App zur Deutsch-Prüfungsvorbereitung mit KI-Coach, ausgelegt auf Erklärbarkeit, menschliche Kontrolle über generierte Inhalte, Rate Limits und Graceful Failure.",
+    "canonical": "https://andreiddls.github.io/about-me/tatevi.de.html",
+    "headline": "Fallstudie Tatevi",
     "about": [
       "AI-Native UX",
       "Erklärbare KI",
@@ -13,17 +13,17 @@
   },
   "hero": {
     "eyebrow": "2026 · Lern-App · AI-Native UX",
-    "title": "Umlaut: Deutsch lernen mit",
+    "title": "Tatevi: Deutsch lernen mit",
     "description": "Eine App zur Deutsch-Prüfungsvorbereitung mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Eine praktische Studie zu Erklärbarkeit, Vertrauenskalibrierung und Graceful Failure in einem KI-Produkt, das ich selbst gestalte, baue und betreibe.",
     "variant": "landing",
     "theme": "violet",
     "badgeIcon": "M12.275 15.525C13.4417 15.525 14.4333 15.15 15.25 14.4C16.0667 13.65 16.475 12.7417 16.475 11.675C16.475 10.725 16.1707 9.921 15.562 9.263C14.9533 8.605 14.216 8.27567 13.35 8.275C12.5667 8.275 11.9043 8.525 11.363 9.025C10.8217 9.525 10.5507 10.1417 10.55 10.875C10.55 11.1917 10.6127 11.5 10.738 11.8C10.8633 12.1 11.0423 12.375 11.275 12.625L12.7 11.2C12.65 11.1667 12.6127 11.125 12.588 11.075C12.5633 11.025 12.5507 10.9667 12.55 10.9C12.55 10.7167 12.625 10.5707 12.775 10.462C12.925 10.3533 13.1167 10.2993 13.35 10.3C13.6833 10.3 13.9583 10.4373 14.175 10.712C14.3917 10.9867 14.5 11.316 14.5 11.7C14.5 12.2167 14.2873 12.6543 13.862 13.013C13.4367 13.3717 12.916 13.5507 12.3 13.55C11.5167 13.55 10.8543 13.2333 10.313 12.6C9.77167 11.9667 9.50067 11.1917 9.5 10.275C9.5 9.79167 9.59167 9.329 9.775 8.887C9.95833 8.445 10.2167 8.05767 10.55 7.725L9.125 6.3C8.59167 6.81667 8.18333 7.41667 7.9 8.1C7.61667 8.78333 7.475 9.5 7.475 10.25C7.475 11.7167 7.94167 12.9627 8.875 13.988C9.80833 15.0133 10.9417 15.5257 12.275 15.525ZM6 22V17.7C5.05 16.8333 4.31267 15.821 3.788 14.663C3.26333 13.505 3.00067 12.284 3 11C3 8.5 3.875 6.375 5.625 4.625C7.375 2.875 9.5 2 12 2C14.0833 2 15.9293 2.61267 17.538 3.838C19.1467 5.06333 20.1923 6.659 20.675 8.625L22.275 15H19V20H15V22H13V18H17V13H19.7L18.75 9.125C18.3667 7.60833 17.55 6.375 16.3 5.425C15.05 4.475 13.6167 4 12 4C10.0667 4 8.41667 4.675 7.05 6.025C5.68333 7.375 5 9.01667 5 10.95C5 11.95 5.20433 12.9 5.613 13.8C6.02167 14.7 6.60067 15.5 7.35 16.2L8 16.8V22H6Z",
     "titleEm": "einem KI-Coach, dem man vertrauen kann",
     "heroImage": {
-      "src": "projects/umlaut/progress.png",
-      "alt": "Umlaut-Startseite: Wochenfortschritt, Punkte, Trefferquote und Wörter in einem Dashboard",
-      "width": 802,
-      "height": 1708
+      "src": "projects/tatevi/phone-home.png",
+      "alt": "Tatevi-Startseite: Punkte, Kursfortschritt, Trefferquote und Wörter in einem Dashboard",
+      "width": 804,
+      "height": 1748
     }
   },
   "steps": [
@@ -51,6 +51,12 @@
         "Tägliche Schleife: fällige Karten wiederholen, eine Regel üben, einen Satz prüfen.",
         "Prüfungsfokus (Goethe und telc), mit als Inhalt aufbereiteten Kursen von A1 bis C1.",
         "KI als Coach innerhalb der Lernschleife, nie als separates Chatfenster."
+      ],
+      "phones": [
+        {
+          "src": "projects/tatevi/phone-sprint.png",
+          "alt": "Sprint-Übersicht für Woche 3: Grammatikthema, Wochenfortschritt und Fortschritt pro Tag"
+        }
       ]
     },
     {
@@ -70,16 +76,16 @@
       ],
       "phones": [
         {
-          "src": "projects/umlaut/word-card.png",
+          "src": "projects/tatevi/word-card.png",
           "alt": "Wortkarte mit KI-Aufschlüsselung: Beispiel, Verwendung, Tipp, Übersetzungen und Bewertung"
         },
         {
-          "src": "projects/umlaut/practice.png",
-          "alt": "Satzübung mit Antwortfeld, Prüfen-Button und Tagesfortschritt"
+          "src": "projects/tatevi/phone-practice.png",
+          "alt": "Wochenpraxis: 208 Sätze zu einem Grammatikthema, mit KI-Analyse der Fehler"
         },
         {
-          "src": "projects/umlaut/dictionary.png",
-          "alt": "Wörterbuch-Screen mit Wiederholungsliste, gemeisterten Karten und Filtern"
+          "src": "projects/tatevi/phone-words.png",
+          "alt": "Vokabeln: heute fällige Karten, Größe des Wörterbuchs, gelernte Karten und Serie"
         }
       ]
     },
@@ -132,39 +138,67 @@
       ],
       "images": [
         {
-          "src": "projects/umlaut/web-vocab.png",
-          "alt": "Umlaut im Web: der Vokabel-Screen mit Wiederholungsliste, Lernstatistik, Filtern und Worttabelle"
+          "src": "projects/tatevi/web-vocab.png",
+          "alt": "Tatevi im Web: der Vokabel-Screen mit Wiederholungsliste, Lernstatistik, Filtern und Worttabelle"
         },
         {
-          "src": "projects/umlaut/storybook-vocab.png",
+          "src": "projects/tatevi/storybook-vocab.png",
           "alt": "Storybook mit dem Screen „Sprint Vocab“ auf Chinesisch, mit der Screen-Liste in der Seitenleiste"
         }
       ],
       "imagePair": [
         {
-          "src": "projects/umlaut/storybook-ru.png",
+          "src": "projects/tatevi/storybook-ru.png",
           "alt": "Storybook: Sprint-Übersicht auf Russisch in großer Mobilgröße"
         },
         {
-          "src": "projects/umlaut/storybook-ar.png",
+          "src": "projects/tatevi/storybook-ar.png",
           "alt": "Storybook: Sprint-B2-Übersicht auf Arabisch, Layout von rechts nach links"
         }
       ],
       "phones": [
         {
-          "src": "projects/umlaut/languages.png",
-          "alt": "Umlaut-Einstellungen am Smartphone: Sprachauswahl mit Arabisch, Chinesisch, Englisch, Hindi, Polnisch (in Arbeit), Russisch und Türkisch"
+          "src": "projects/tatevi/languages.png",
+          "alt": "Tatevi-Einstellungen am Smartphone: Sprachauswahl mit Arabisch, Chinesisch, Englisch, Hindi, Polnisch (in Arbeit), Russisch und Türkisch"
         }
       ]
     },
     {
+      "id": "monetisation",
+      "title": "Paywall, Zahlungen & Analyse",
+      "role": "Meine Rolle: Product Owner",
+      "paragraphs": [
+        "Bevor Tatevi für mehr Lernende öffnet, habe ich die geschäftliche Seite wie bei Noverdo aufgesetzt, damit beide Produkte Zahlungen und Daten gleich behandeln."
+      ],
+      "bullets": [
+        "Abo-Angebote in RevenueCat für vier Preisstufen; Paddle als Merchant of Record im Web.",
+        "<strong>Amplitude-Funnel</strong> paywall_viewed → checkout_started → subscription_started (mit dem Tarif), nur mit Einwilligung, im Live-Betrieb geprüft.",
+        "Anmeldung mit Google, Apple und E-Mail; Transaktions-Mails von tatevi.com über Amazon SES.",
+        "Zugang per Einladungscode während der Beta, damit ich echte Nutzung sehe, bevor die Registrierung öffnet."
+      ],
+      "systems": [
+        "Amplitude",
+        "RevenueCat",
+        "Paddle",
+        "Firebase",
+        "Cloudflare"
+      ],
+      "images": [
+        {
+          "src": "projects/tatevi/ops-revenuecat.png",
+          "alt": "RevenueCat-Angebote für Tatevi: ein Standardangebot und vier Preisstufen"
+        }
+      ],
+      "number": "07"
+    },
+    {
       "id": "status",
-      "number": "07",
+      "number": "08",
       "title": "Launch & nächste Schritte",
       "role": "",
       "paragraphs": [
-        "Umlaut startet am <strong>1. Februar 2027</strong>. Die App ist in aktiver Entwicklung mit mehr als 390 Commits seit Oktober 2026 und schon heute mein tägliches Lernwerkzeug.",
-        "Nach dem Launch möchte ich messen, ob Erklärungen und geschützte, wiederverwendbare Karten die Merkleistung gegenüber reinem Chat-Feedback verbessern."
+        "Tatevi (früher Umlaut) ist unter <a href=\"https://app.tatevi.com/\" target=\"_blank\" rel=\"noopener\">app.tatevi.com</a> als Beta mit Einladung live und öffnet am <strong>1. Februar 2027</strong> für alle. Mehr als 580 Commits seit Oktober 2026, und die App ist mein tägliches Lernwerkzeug.",
+        "Nach dem Start will ich messen, ob Erklärungen und geschützte, wiederverwendbare Karten die Bindung gegenüber reinem Chat-Feedback verbessern."
       ]
     }
   ],
@@ -191,16 +225,32 @@
         "Cloud Functions",
         "Gemini API",
         "Vitest",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Amplitude",
+        "RevenueCat",
+        "Paddle"
       ]
     },
-    "icon": "projects/umlaut.png",
-    "name": "Umlaut"
+    "icon": "projects/tatevi.png",
+    "name": "Tatevi",
+    "links": [
+      {
+        "url": "https://app.tatevi.com/",
+        "label": "App öffnen",
+        "kind": "app",
+        "note": "Beta mit Einladung"
+      },
+      {
+        "url": "https://tatevi.com/",
+        "label": "tatevi.com"
+      }
+    ]
   },
   "keyAchievements": [
     "Erklärbarer KI-Coach für Satzprüfungen und Kartenaufschlüsselungen",
     "Klare Regeln, was KI ändern darf und was von Menschen gepflegt bleibt",
     "Rate Limiting, Umgang mit Kontingenten und Graceful Degradation",
-    "Spaced Repetition, 16-Wochen-Plan und 6 Oberflächensprachen"
+    "Spaced Repetition, 16-Wochen-Plan und 6 Oberflächensprachen",
+    "Paywall-Funnel in Amplitude, RevenueCat und Paddle, mit Einwilligung"
   ]
 }

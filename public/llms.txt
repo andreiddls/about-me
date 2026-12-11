@@ -5,7 +5,7 @@
 > Full CV (PDF): https://andreiddls.github.io/about-me/Andrei_Tolstykh_CV.pdf
 > Case study · CostPlatform: https://andreiddls.github.io/about-me/sc_platform.html
 > Case study · Noverdo: https://andreiddls.github.io/about-me/noverdo.html
-> Case study · Umlaut: https://andreiddls.github.io/about-me/umlaut.html
+> Case study · Tatevi: https://andreiddls.github.io/about-me/tatevi.html
 > Location: Saarbrücken, Germany
 > Work authorization: EU work permit, Germany-based · no visa sponsorship required
 > Email: tolstykhandrew@gmail.com
@@ -13,13 +13,34 @@
 > LinkedIn: https://linkedin.com/in/tolstykhaa
 > GitHub: https://github.com/andreiddls
 
+## Key facts
+- 10+ years in digital product delivery, from financial planning analyst to lead product designer
+- Owns product work end to end: discovery, customer research, UX, design systems, frontend code, analytics and release
+- Replaced SAP Fiori for 20K+ users at Sberbank: satisfaction 37% → 78% (2019–2021), 100+ services merged into one platform
+- Leads design and discovery for QuantPi's enterprise AI governance platform; customers include NVIDIA, TÜV SÜD, Deutsche Telekom and StepStone
+- Builds and ships two own products: Noverdo (web app live, App Store and Google Play launch 1 January 2027) and Tatevi (live as an invite-only beta)
+- Designs in Figma and ships React/TypeScript to production; maintains two Storybook design systems
+- Sets up consent-first product analytics in Amplitude and release monitoring in Sentry
+- Recognised as Employee of the Quarter at QuantPi and Employee of the Quarter / Month at Sberbank
+
+## Live products
+- Tatevi (personal product): https://app.tatevi.com/ , https://tatevi.com/
+- Noverdo (personal product): https://app.noverdo.com/ , https://noverdo.com/
+
+> Full text of all case studies for agents: https://andreiddls.github.io/about-me/llms-full.txt
+
 ## Professional Summary
-Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries.
+Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries. Runs the full loop on two own products, Noverdo and Tatevi, from discovery to release, including consent-first product analytics in Amplitude, Sentry monitoring and App Store / Google Play releases.
+
+## Product Cases
+- **One entry point instead of SAP Fiori for 20K+ finance users** (Sberbank · 2019 – 2021). Problem: SAP Fiori overloaded users with irrelevant tiles, froze under load and needed consultants for every change. Decision: segmented active users from SAP logs, scored pain points (Top-2 / Bottom-2 box) and designed a Department → Module platform with its own design system. Result: first products live in 6 months. Metrics: 37 → 78 satisfaction score, 2019 → 2021 · 100+ → 1 services merged into one entry point · 20K+ monthly active users.
+- **Product analytics in Amplitude that people can say no to** (Noverdo & Tatevi · Dec 2026). Problem: needed to see where users drop off before paying, without tracking private task text and in line with §25 TDDDG. Decision: tracking plan around dream → goal → task and paywall → checkout → subscription; counts and enums only; Amplitude starts only after opt-in, EU region, no IP or user ID, consent log. Result: verified on production, clean baseline for activation and paywall conversion at launch. Metrics: 9 core events in the Noverdo tracking plan · 3 steps paywall → checkout → subscription funnel · 0 requests sent before consent.
+- **Real phones, fast fixes: release quality as a product decision** (Noverdo · Dec 2026). Problem: real-device bugs (bottom sheets with the iOS keyboard) and an App Review request for content reporting (Guideline 1.2). Decision: every build tested on real phones via TestFlight and Google Play internal testing, Safari Web Inspector debugging, Sentry errors tagged by release; designed a Report action. Result: fix in a new iOS build the next day. Metrics: 40 releases in 8 days (v1.124 → v1.144) · < 1 day from Apple’s review letter to a build with the fix · 3 platforms from one codebase: web, iOS, Android.
 
 ## Core Competencies & Skills
 - **Agentic & AI-Native UX:** Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration.
-- **Product Management & UX Strategy:** End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation.
-- **Design Systems & Engineering Fluency:** Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence.
+- **Product Management & UX Strategy:** End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation, Product Analytics (Amplitude), Funnel & Event Design.
+- **Design Systems & Engineering Fluency:** Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence, Sentry, TestFlight / Google Play.
 
 ## Work Experience
 
@@ -56,8 +77,8 @@ Hybrid Product Designer and Product Management Specialist (10+ years in digital 
 ## Key Projects & Impact
 1. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
 2. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
-3. **Umlaut (personal product):** German B1 exam prep app with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo. Launching 1 February 2027. Case study: https://andreiddls.github.io/about-me/umlaut.html
-4. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, landing page, iOS/Android shells. Launching 1 January 2027 on web, App Store and Google Play. Case study: https://andreiddls.github.io/about-me/noverdo.html
+3. **Tatevi (personal product):** German learning app (formerly Umlaut) with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo; paywall funnel tracked in Amplitude with consent. Web app live as an invite-only beta. Case study: https://andreiddls.github.io/about-me/tatevi.html Live: https://app.tatevi.com/, https://tatevi.com/
+4. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027. Case study: https://andreiddls.github.io/about-me/noverdo.html Live: https://app.noverdo.com/, https://noverdo.com/
 5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
 
 ## Education

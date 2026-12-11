@@ -27,6 +27,7 @@ const t = STRINGS[document.documentElement.lang] || STRINGS.en;
 document.addEventListener('DOMContentLoaded', () => {
     initDynamicYears();
     initTileInteractions();
+    initProjectSort();
     initProjectExpands();
     initExperienceExpands();
     initAboutExpand();
@@ -37,6 +38,22 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollAnimations();
     initTimelinePill();
 });
+
+// "By importance" keeps the authored order, "By date" puts the newest project first.
+function initProjectSort() {
+    const list = document.querySelector('.projects-list');
+    const buttons = document.querySelectorAll('.seg-toggle button[data-sort]');
+    if (!list || !buttons.length) return;
+    const n = (card, key) => Number(card.dataset[key]) || 0;
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        const byDate = btn.dataset.sort === 'date';
+        const cards = [...list.querySelectorAll('.project-card')].sort((a, b) => byDate
+            ? n(b, 'end') - n(a, 'end') || n(b, 'start') - n(a, 'start') || n(a, 'order') - n(b, 'order')
+            : n(a, 'order') - n(b, 'order'));
+        cards.forEach(card => list.appendChild(card));
+    }));
+}
 
 function initDynamicYears() {
     document.querySelectorAll('.exp-years-count').forEach(el => {

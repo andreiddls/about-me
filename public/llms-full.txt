@@ -1,0 +1,342 @@
+# Andrei Tolstykh · Senior Product Designer & Product Management Specialist
+
+> Portfolio: https://andreiddls.github.io/about-me/
+> Full CV (HTML): https://andreiddls.github.io/about-me/cv.html
+> Full CV (PDF): https://andreiddls.github.io/about-me/Andrei_Tolstykh_CV.pdf
+> Case study · CostPlatform: https://andreiddls.github.io/about-me/sc_platform.html
+> Case study · Noverdo: https://andreiddls.github.io/about-me/noverdo.html
+> Case study · Tatevi: https://andreiddls.github.io/about-me/tatevi.html
+> Location: Saarbrücken, Germany
+> Work authorization: EU work permit, Germany-based · no visa sponsorship required
+> Email: tolstykhandrew@gmail.com
+> Phone: +49 17653480027
+> LinkedIn: https://linkedin.com/in/tolstykhaa
+> GitHub: https://github.com/andreiddls
+
+## Key facts
+- 10+ years in digital product delivery, from financial planning analyst to lead product designer
+- Owns product work end to end: discovery, customer research, UX, design systems, frontend code, analytics and release
+- Replaced SAP Fiori for 20K+ users at Sberbank: satisfaction 37% → 78% (2019–2021), 100+ services merged into one platform
+- Leads design and discovery for QuantPi's enterprise AI governance platform; customers include NVIDIA, TÜV SÜD, Deutsche Telekom and StepStone
+- Builds and ships two own products: Noverdo (web app live, App Store and Google Play launch 1 January 2027) and Tatevi (live as an invite-only beta)
+- Designs in Figma and ships React/TypeScript to production; maintains two Storybook design systems
+- Sets up consent-first product analytics in Amplitude and release monitoring in Sentry
+- Recognised as Employee of the Quarter at QuantPi and Employee of the Quarter / Month at Sberbank
+
+## Live products
+- Tatevi (personal product): https://app.tatevi.com/ , https://tatevi.com/
+- Noverdo (personal product): https://app.noverdo.com/ , https://noverdo.com/
+
+> Full text of all case studies for agents: https://andreiddls.github.io/about-me/llms-full.txt
+
+## Professional Summary
+Hybrid Product Designer and Product Management Specialist (10+ years in digital product delivery; Wirtschaftsinformatik background) with deep expertise in agentic AI UX, enterprise planning workflows, and design systems. Currently leading product design and discovery at QuantPi (Saarbrücken) for an enterprise AI testing, risk governance, and explainability platform, mastering human-in-the-loop oversight, confidence scoring, audit trails, and trust calibration. Also working as a frontend developer, shipping code to production. Proven track record simplifying complex enterprise ecosystems, including architecting a next-generation banking platform at Sberbank HQ that replaced legacy SAP Fiori workflows across central finance divisions. Builder mindset with hands-on multi-agent AI orchestration, rapid interactive prototyping, CI/CD workflows, and scalable React/Storybook component libraries. Runs the full loop on two own products, Noverdo and Tatevi, from discovery to release, including consent-first product analytics in Amplitude, Sentry monitoring and App Store / Google Play releases.
+
+## Product Cases
+- **One entry point instead of SAP Fiori for 20K+ finance users** (Sberbank · 2019 – 2021). Problem: SAP Fiori overloaded users with irrelevant tiles, froze under load and needed consultants for every change. Decision: segmented active users from SAP logs, scored pain points (Top-2 / Bottom-2 box) and designed a Department → Module platform with its own design system. Result: first products live in 6 months. Metrics: 37 → 78 satisfaction score, 2019 → 2021 · 100+ → 1 services merged into one entry point · 20K+ monthly active users.
+- **Product analytics in Amplitude that people can say no to** (Noverdo & Tatevi · Dec 2026). Problem: needed to see where users drop off before paying, without tracking private task text and in line with §25 TDDDG. Decision: tracking plan around dream → goal → task and paywall → checkout → subscription; counts and enums only; Amplitude starts only after opt-in, EU region, no IP or user ID, consent log. Result: verified on production, clean baseline for activation and paywall conversion at launch. Metrics: 9 core events in the Noverdo tracking plan · 3 steps paywall → checkout → subscription funnel · 0 requests sent before consent.
+- **Real phones, fast fixes: release quality as a product decision** (Noverdo · Dec 2026). Problem: real-device bugs (bottom sheets with the iOS keyboard) and an App Review request for content reporting (Guideline 1.2). Decision: every build tested on real phones via TestFlight and Google Play internal testing, Safari Web Inspector debugging, Sentry errors tagged by release; designed a Report action. Result: fix in a new iOS build the next day. Metrics: 40 releases in 8 days (v1.124 → v1.144) · < 1 day from Apple’s review letter to a build with the fix · 3 platforms from one codebase: web, iOS, Android.
+
+## Core Competencies & Skills
+- **Agentic & AI-Native UX:** Human-in-the-Loop Oversight, Explainable AI (XAI), Trust Calibration, Confidence Scoring, Audit Trails, Escalation Design, Multi-Agent Orchestration.
+- **Product Management & UX Strategy:** End-to-End Discovery & Delivery, Customer Research, Hypothesis Testing, Information Architecture, Enterprise Planning & ERP Workflows, Design Facilitation, Product Analytics (Amplitude), Funnel & Event Design.
+- **Design Systems & Engineering Fluency:** Figma, Storybook, Design Tokens, Accessibility (WCAG), React, TypeScript, Rapid AI Prototyping, Git / CI/CD Workflows, Jira/Confluence, Sentry, TestFlight / Google Play.
+
+## Work Experience
+
+### Lead Product Designer & Product Specialist (AI Governance) · QuantPi
+*Location: Saarbrücken, Germany | Period: September 2022 – Present*
+- Lead UI/UX strategy and execution for QuantPi’s enterprise AI testing and governance platform, simplifying complex ML risk and compliance workflows
+- Take on frontend development as well: build UI code and ship it to production
+- Design end-to-end B2B SaaS product experiences, transforming complex data and agentic flows into intuitive wireframes, interfaces, and interactive prototypes
+- Build and maintain two large-scale design systems in Storybook, creating a consistent foundation for both design and frontend development
+- Use AI-powered CLI tools, including Claude Code and Codex, to develop Storybook components and turn them into functional, high-fidelity prototypes
+- Work closely with engineers and product teams to translate product requirements into scalable, production-ready solutions
+- Designed and built the company website in Webflow, including its structure, visual design, and interactions
+- Create sales, investor, and product presentations for both technical and non-technical audiences
+- Mentor junior designers and design students, supporting their professional development and ownership
+- Recognized as Top Performer (Employee of the Quarter) for driving product clarity and cross-team delivery
+
+### Lead Product & UX Designer (Central Finance Platform) · Sberbank Central Finance Dept, HQ
+*Location: Moscow | Period: June 2018 – August 2022*
+- Spearheaded UX architecture, user research, and product discovery for a custom enterprise platform engineered to replace legacy SAP Fiori workflows across Sberbank's Central Finance Department.
+- Simplified high-density planning grids, multi-step approval hierarchies, and financial forecasting tools, scaling adoption across 10+ multidisciplinary engineering squads with zero operational disruption.
+- Facilitated design reviews, ran usability testing with financial analysts and executives, and mentored junior and mid-level designers across product streams.
+- Awarded Employee of the Quarter / Month across consecutive performance cycles for measurable reductions in task completion time and user error rates.
+
+### UI/UX Designer (ERP Competence Center) · Sberbank
+*Location: Yekaterinburg | Period: June 2016 – June 2018*
+- Led participatory design workshops and UX modernization during large-scale SAP ERP implementation and enterprise software rollouts.
+- Built reusable component libraries, interaction guidelines, and documentation bridging business analysts and software developers.
+
+### Lead Economist & Financial Planning Analyst · Sberbank
+*Location: Yekaterinburg | Period: January 2011 – June 2016*
+- Managed enterprise financial planning, forecasting models, and process optimization, gaining deep domain fluency in business planning cycles, KPIs, and data-driven decision workflows.
+- Designed and automated reporting pipelines across high-volume operational streams, reducing cycle times by over 40% (recognized as Top Performer).
+
+## Key Projects & Impact
+1. **QuantPi Platform (Enterprise AI Testing & Governance):** Full-cycle UX/UI for an AI testing system used by 5+ enterprise clients. Built 10+ AI evaluation modules and model pipelines across 3 core services.
+2. **CostPlatform (SAP Fiori Replacement):** Replaced SAP Fiori for 20K+ internal bank users by merging 100+ fragmented services into a single scalable product. Sole designer from discovery to release in 6 months. NPS improved from 54% toward the 80% target. Case study: https://andreiddls.github.io/about-me/sc_platform.html
+3. **Tatevi (personal product):** German learning app (formerly Umlaut) with a 16-week sprint plan, spaced repetition flashcards and an AI coach. Designed and built solo; paywall funnel tracked in Amplitude with consent. Web app live as an invite-only beta. Case study: https://andreiddls.github.io/about-me/tatevi.html Live: https://app.tatevi.com/, https://tatevi.com/
+4. **Noverdo (personal product):** Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027. Case study: https://andreiddls.github.io/about-me/noverdo.html Live: https://app.noverdo.com/, https://noverdo.com/
+5. **AI Hub:** Enterprise AI governance platform for evaluating LLM systems against regulatory and trust frameworks (Trust Profiles, risk matrices, automated assessment pipelines).
+
+## Education
+- **Degree in Computer Science in Economics (Wirtschaftsinformatik)**, University of Humanities, Yekaterinburg (2004 - 2009)
+
+## Certifications
+- **Frontend Developer Certification, Yandex Practicum** (2021)
+- **C++ Programming Course, Bauman Moscow State Technical University** (2020)
+
+## Languages
+- English: Fluent
+- German: B1
+- Russian: Native
+
+---
+
+# Case studies (full text)
+
+## Cost Platform
+URL: https://andreiddls.github.io/about-me/sc_platform.html
+
+How I led UX architecture, user research and product discovery for a custom ReactJS platform that replaced legacy SAP Fiori workflows across core financial processes for 20,000+ bank employees, told step by step from the original problem to my role at each stage.
+
+### 01. The Legacy Problem
+The bank layered SAP Fiori (a role-based tile launchpad) on top of the existing SAP GUI backend to modernize a decades-old transaction system. In practice it introduced new problems: the interface was slow and froze under load, it was hard to customize, and because the tile set was generated straight from a user's SAP role, people ended up with dozens of irrelevant tiles and no easy way to find what they actually needed.
+
+On top of that, every incremental feature required specialist SAP consultants and a real budget. Small changes were slow and expensive.
+
+I came to this problem from the inside. Before moving to the Central Finance Department I worked in the bank's ERP Competence Center, where I led participatory design workshops and UX modernization during a large-scale SAP ERP implementation and built reusable component libraries and interaction guidelines that bridged business analysts and developers.
+
+### 02. Data-Driven UX Research (My role: UX Researcher)
+Every six months I ran a company-wide Voice-of-the-Customer survey to track satisfaction across internal tools, from performance to interface clarity. 1.5 years after the Fiori rollout, that same recurring process is what flagged it as the problem: scores were low across almost every dimension we measured.
+
+- Exported SAP usage logs and kept only active users, filtered by hours logged and actions taken
+- Segmented that group by role, then by module
+- Invited each segment to a survey and grouped responses by department, region, role and function
+- Scored results with a Top-2 / Bottom-2 box method to surface the sharpest pain points
+- Published a report with scores on one tab and verbatim user pain points on the second
+
+### 03. The Decision: A Custom ReactJS Platform
+Rather than keep patching Fiori, leadership decided to replace it with a custom shell built on the ReactJS stack. This was my first large-scale project: a small cross-functional team was staffed: one React engineer, a backend engineer, several analysts, a product owner, and me as the designer.
+
+### 04. Information Architecture (My role: Product Designer)
+My job was to make navigation effortless and the platform easy to extend. The requirement on paper was Web-only, but I designed the structure to survive a future move to mobile: Department → Module → links to the underlying systems, grouped by function, everything anchored to a fixed center column to cut cognitive load and keep focus on one task at a time.
+
+Before this platform, next to Fiori there were more than a dozen narrow, purpose-built internal tools. The plan was to turn this into a single marketplace-style entry point for every financial department: new products built natively in this shell, older tools migrated in over time. The home screen stayed to the essentials: financial news, a calendar, notifications.
+
+- Hard constraint: the platform could not resemble the bank's two other major internal systems (HR and Service Requests). It needed its own visual identity
+
+### 05. Wireframing & Prototyping
+I prototyped the new structure in Figma, drawing on patterns that already worked elsewhere in the bank: clean layouts from HR-style systems, category navigation from support portals, and card views familiar to Fiori users.
+
+I tested the light-theme prototype with a control group of users and used their feedback to tighten information density and spacing for smaller desktop screens.
+
+### 06. Planning Grids, Approvals & Forecasting (My role: Lead Product & UX Designer)
+The Central Finance Department lives in planning cycles, so the platform had to carry the heaviest workflows of the bank, not just navigation around them. Because I had spent five years as a financial planning analyst before moving into design, I could model these flows from the user's side.
+
+- High-density planning grids. Simplified large editable tables so analysts could scan, compare and correct numbers without losing context.
+- Multi-step approval hierarchies. Made it visible who has to approve what, in which order, and what is blocking a request.
+- Financial forecasting tools. Structured inputs, assumptions and results as one readable flow instead of scattered reports.
+- Consistent patterns. The same grid, filter and status components were reused across modules, so each new service looked and behaved like the rest.
+
+### 07. Design System & Grids
+As the sole designer on the project, I built a design system (grid, components, color tokens) so the development team could ship new services without waiting on design each time.
+
+Accessibility was a priority: I derived three adaptive shades from the brand color to keep contrast within WCAG guidelines, and we used CSS linting to keep the implementation consistent with the design files. Six months after kickoff, the first live products launched on the platform.
+
+### 08. Scaling to Mobile
+The desktop web release shipped in 2021, since the core services lived on the internal domain, but the block-based layout was built to extend without a redesign. In the stages that followed, more departments and services were onboarded, several of the old narrow tools were retired in favor of the platform, and native mobile apps followed the same information architecture in both Light and Dark themes.
+
+### 09. Testing, Design Reviews & Mentoring (My role: Design Lead)
+Scaling a platform across a central finance department is as much about people as screens. Alongside my own design work I ran the process around it:
+
+- Ran usability testing with financial analysts and executives, and fed the findings into the next release.
+- Facilitated design reviews with product owners, analysts and engineering squads.
+- Mentored junior and mid-level designers across product streams.
+- Held to a zero operational disruption rule: changes shipped in increments next to the systems people already used.
+
+### 10. Outcome & Impact
+The platform launched to production within six months of kickoff. The next Voice-of-the-Customer cycle after launch showed satisfaction climbing well past the original baseline, alongside strong adoption across the bank.
+
+Adoption scaled across more than ten multidisciplinary engineering squads with no operational disruption to the financial processes running on top of it. The work was recognised with Employee of the Quarter and Employee of the Month awards across consecutive performance cycles, for measurable reductions in task completion time and user error rates.
+
+- Satisfaction: 78% (+41 pts). Top-2 box score, company-wide Voice-of-the-Customer survey, every 6 months
+- Adoption: 79% (+34 pts). Share of the target audience active each month, 20K+ users
+
+**Key achievements**
+- Led UX architecture, research and discovery for the platform that replaced legacy SAP Fiori workflows across Sberbank's Central Finance divisions.
+- Consolidated 100+ legacy services into one platform, replacing SAP Fiori for 20K+ users.
+- Designed a Department → Module IA that scaled from web to native mobile without a redesign.
+- Built the UI kit and design system from scratch as the project's sole designer.
+- Employee of the Quarter and Month awards for reducing task completion time and user errors.
+- Adoption scaled across 10+ engineering squads with zero operational disruption.
+
+## Noverdo: plan your day, year and life
+URL: https://andreiddls.github.io/about-me/noverdo.html
+
+A planner that connects life goals to the single task of today. I own it end to end: discovery, planning architecture, human-in-the-loop AI, a Storybook design system and delivery to web, iOS and Android.
+
+### 01. The Planning Problem (My role: Product Owner & Designer)
+Most planners fail in the same place: long-term goals live in one tool and the daily to-do list in another. Nothing connects a ten-year ambition to what a person should do today, so lists grow, overdue counters pile up and people burn out.
+
+The same gap exists in enterprise planning, where strategic targets, mid-term plans and operational execution sit in separate views. Noverdo is my testbed for closing that gap with a calm, opinionated product.
+
+### 02. Product Discovery & Principles (My role: Product Management)
+I wrote a product specification before the first screen and kept it as the single source of truth for design, engineering and AI context. It turns the problem into testable principles:
+
+- One main task per day. Focus is a constraint, not a suggestion.
+- Clean slate every morning. Unfinished secondary tasks return to the backlog at midnight, without guilt.
+- Vertical alignment. Life, 10 years, this year and today are one connected chain.
+- Positive reinforcement. Completed work earns points that are spent on a wishlist.
+- Anti-burnout. Every screen answers exactly one time-scale question.
+
+### 03. Planning Architecture (My role: Information Architect)
+The core of the product is a planning cascade from strategic to operational level. Each level has its own screen, its own entity model and an explicit link to the level below.
+
+Year tasks come in three types (one-time, marathon, progress metric) and support monthly planning, stages with deadlines and milestones, so a plan can be tracked against a target instead of a feeling.
+
+- Hierarchy: Life, 10 Years, This Year, Today, plus Backlog as the inbox.
+- Three task types for different planning behaviour: one-time, marathon (days) and progress (metrics).
+- Stage and deadline road with milestones, comments and a "you are here" marker.
+- Goal detail view that links year tasks back to decade goals.
+
+### 04. AI-Assisted Backlog Cleanup: Human in the Loop (My role: AI UX Design)
+The backlog is where plans decay, so it is the first place I use AI. The design rule is that AI proposes and the person decides. Nothing changes silently.
+
+The flow is built around oversight and trust calibration, the same patterns I design for enterprise AI governance at QuantPi:
+
+- Consent first. The AI action has an explicit disabled state until the user opts in.
+- Summary before action. The suggestion card states how many items would be merged, archived and tagged.
+- Review as a diff. Every operation is shown as before and after with its own checkbox, so the user approves or rejects each change.
+- Reversible by default. An applied cleanup shows a status with Undo.
+- Designed states. Idle, loading, suggest, review and auto-applied are all designed and covered in Storybook.
+
+### 05. Design System & Engineering Workflow (My role: Design Systems Owner)
+I treat the design system as product infrastructure. It is built in code and documented in Storybook, so the design and the shipped app cannot drift apart.
+
+Delivery runs through the same gates a team would use, and I orchestrate AI coding agents around them for fast prototyping.
+
+- 86 React components and primitives documented in Storybook, with accessibility checks.
+- Design tokens generated with Style Dictionary; automated colour-contrast and copy audits.
+- Story-based interaction tests and Playwright smoke tests in CI.
+- Conventional commits, semantic releases and a CI/CD pipeline from pull request to deploy.
+- Multi-agent workflows with AI coding agents for implementation, review and release.
+
+### 06. Responsive, Multi-Platform & Multilingual (My role: Product Designer & Developer)
+One codebase serves a responsive web app (bottom tab bar on mobile, sidebar on desktop), an installable PWA and native iOS and Android shells through Capacitor.
+
+The interface is localised into nine languages (EN, DE, FR, ES, PT-BR, RU, JA, KO, ZH-CN). Copy follows a written tone-of-voice guide and a one-thing-one-name glossary, so terms stay consistent across languages.
+
+Local reminders and push notifications for planned tasks, light and dark themes, and error monitoring with Sentry round out the mobile experience.
+
+### 07. Product Analytics with Consent: Amplitude (My role: Product Manager & Analytics)
+Noverdo rests on one hypothesis: a single main task per day improves completion and retention. Testing it after launch needs numbers, but a planner holds private goals and tasks, so analytics was designed like any other feature.
+
+I wrote the tracking plan before the code. Events follow the planning cascade and the business funnel, so each one answers a product question:
+
+- Activation. dream_created → goal_created → task_created → task_toggled shows whether people get from a life goal to a planned and finished task.
+- Monetisation. paywall_viewed → subscription_started shows where the Pro offer works and where it loses people. Tatevi adds checkout_started in between.
+- Consent first. Amplitude is not even initialised until the user turns on Usage statistics in Settings, which is off by default. Every change goes into a consent log with the version of the wording.
+- Privacy by design. EU data centre, no autocapture, no page views, no IP, no user ID and nothing stored on the device. Event properties are counts and enums, never user text.
+- Verified on production. No requests to Amplitude before consent, events in Live Events right after opt-in, none after opt-out, and the choice syncs across a person’s devices.
+
+### 08. Release Operations: The Systems I Run (My role: Product Owner & Release Manager)
+Shipping to three platforms means owning everything after the merge: store consoles, real-device testing, error monitoring, payments and analytics. I run this stack myself and hand deploys and checks to AI coding agents as workers, each with a written brief.
+
+Bugs that only exist on hardware, such as bottom sheets jumping off screen with the iOS keyboard open, are caught on real iPhones and Android phones and debugged live with Safari Web Inspector. Errors reach Sentry tagged with the release version, so every report points to the build that caused it.
+
+- 40 production releases in eight days (3–10 December 2026, v1.124 → v1.144), 240 since August.
+- App Review feedback (Guideline 1.2) turned into a Report action for shared tasks and contacts, in a new iOS build the next day.
+- iOS builds through Xcode and TestFlight, Android bundles through Google Play internal testing.
+- Subscriptions through RevenueCat in the stores and Paddle on the web, with regional price tiers.
+
+### 09. Launch & Next Steps
+Noverdo launches on 1 January 2027 on three platforms at once: web, the App Store and Google Play. The web app is already live at app.noverdo.com. Behind it: more than 1,380 commits and 240 releases since August 2026, a landing page and a launch checklist covering real-device checks, legal pages and payments.
+
+After launch the first goal is to measure, in Amplitude, whether the one-task-a-day rule changes completion and retention, which is the hypothesis the whole product is built on.
+
+**Key achievements**
+- Planning cascade from life goals to the task of today
+- Human-in-the-loop AI with consent, diff review and undo
+- Storybook design system with 86 components and automated audits
+- Web, iOS and Android from one codebase in 9 languages
+- Consent-first analytics in Amplitude and 40 releases in eight days
+
+## Tatevi: learn German with an AI coach you can trust
+URL: https://andreiddls.github.io/about-me/tatevi.html
+
+A German exam-prep app with a 16-week sprint plan, spaced-repetition flashcards and an AI coach. A hands-on study of explainability, trust calibration and graceful failure in an AI product I design, build and operate myself.
+
+### 01. The Learning Problem (My role: Product Owner & Designer)
+I started from my own need: reaching German B1 on a fixed schedule. Course material, vocabulary lists and exam practice lived in separate files, and generic AI chats gave answers I could not verify or reuse.
+
+The product question became: how do you make AI feedback explainable, reusable and safe to trust for a user who cannot judge the answer themselves?
+
+### 02. Discovery & Product Framing (My role: Product Management)
+I used myself as the first user and iterated in short sprints, with a written roadmap and a personal backlog that is reviewed every week. The framing produced a clear scope:
+
+- A structured 16-week plan with progress tracking, instead of an open-ended library.
+- Daily loop: review due cards, practise a rule, check a sentence.
+- An exam focus (Goethe and telc), with courses from A1 to C1 prepared as content.
+- AI as a coach inside the loop, never a separate chat window.
+
+### 03. AI Coach: Explainability First (My role: AI UX Design)
+The coach checks a translated sentence, explains a mistake, answers follow-up questions about it and builds a detailed breakdown for each vocabulary card.
+
+Explainability is designed into the prompts and the interface, not added afterwards:
+
+- Reasons, not verdicts. Every check explains why in plain everyday language, without grammar jargon.
+- Follow-up questions. The user can challenge a specific mistake and get a focused explanation.
+- Structured output. Answers are validated and normalised before they reach the UI, so malformed AI output never shows up as content.
+- Consistent voice. A strict tone guide keeps feedback neutral and predictable, which supports trust.
+
+### 04. Human Oversight & Audit Trail (My role: Product Design & Governance)
+Generated content is only useful if people stay in control of it. I defined explicit rules for what AI may change and what only a human may change:
+
+- Generate once. A card breakdown is created a single time; once complete it is never regenerated automatically.
+- Manual edits are protected. Course examples and translations written by hand are never overwritten.
+- Targeted corrections. An admin fixes a card by giving the AI an instruction, and reviews the result.
+- Dry run by default. The admin command line previews every change and writes a backup before applying it.
+- Fill gaps only. Auto-completion may add missing fields but cannot replace existing ones.
+
+### 05. Graceful Failure & Safeguards (My role: Product Design & Engineering)
+AI services fail, hit quotas and get abused. The learning flow has to survive all three, so failure paths were designed like any other screen.
+
+- Unreachable AI returns a clean empty state, so studying continues without it.
+- When the quota is exhausted the client pauses bulk operations for ten minutes instead of hammering the service.
+- A per-user server-side limit (20 requests per minute, 400 per day) protects the budget and fails open with logging, so a limiter outage does not block learning.
+- Invite-code attempts are rate-limited per IP; database rules default to deny.
+
+### 06. Systems, Content Pipeline & Delivery (My role: Design & Development)
+The product runs on React, Firebase and Cloud Functions, with learning content kept in versioned Markdown and JSON so it can be edited like code.
+
+The interface, translations and word explanations all appear in the learner's own language: Arabic, Chinese, English, Hindi, Russian and Turkish, with Polish in progress. Right-to-left Arabic is supported, and the built-in AI checker explains practice answers in the same language.
+
+Every screen and state lives in Storybook in all six languages, in light and dark themes, so I can review a layout in any language before it reaches the app. Quality gates run in CI and deploys are automated.
+
+- Spaced-repetition engine with per-card state and progress sync across devices.
+- Daily, weekly and exam views driven by one data model.
+- Unit tests with Vitest and a CI/CD pipeline with automated deploys.
+- Push reminders built on Cloud Messaging.
+
+### 07. Paywall, Payments & Analytics (My role: Product Owner)
+Before opening Tatevi to more learners I set up the business side the same way as in Noverdo, so both products share one approach to payments and data.
+
+- Subscription offerings in RevenueCat for four price tiers; Paddle as merchant of record on the web.
+- Amplitude funnel paywall_viewed → checkout_started → subscription_started (with the plan), only with consent, checked on production.
+- Sign-in with Google, Apple and email; transactional mail from tatevi.com through Amazon SES.
+- Access by invite code during the beta, so I can watch real usage before opening sign-ups.
+
+### 08. Launch & Next Steps
+Tatevi (formerly Umlaut) is live at app.tatevi.com as an invite-only beta and opens to everyone on 1 February 2027. More than 580 commits since October 2026, and it is my daily study tool.
+
+After launch I want to measure whether explanations and protected, reusable cards improve retention compared with plain chat feedback.
+
+**Key achievements**
+- Explainable AI coach for sentence checks and card breakdowns
+- Clear rules for what AI may change and what stays human-edited
+- Rate limiting, quota handling and graceful degradation
+- Spaced repetition, 16-week plan and 6 interface languages
+- Paywall funnel in Amplitude, RevenueCat and Paddle, with consent

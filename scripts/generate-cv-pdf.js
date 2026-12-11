@@ -14,8 +14,8 @@ const root = path.join(__dirname, '..');
 const lang = process.argv[2] === 'de' ? 'de' : 'en';
 const dataDir = path.join(root, 'data', lang === 'en' ? '' : lang);
 const L = {
-  en: { auth: 'Work authorization', profile: 'Profile', experience: 'Experience', skills: 'Skills & Toolkit', education: 'Education', certifications: 'Certifications', languages: 'Languages', doc: 'CV', subject: 'Curriculum Vitae' },
-  de: { auth: 'Arbeitserlaubnis', profile: 'Profil', experience: 'Berufserfahrung', skills: 'Kenntnisse & Tools', education: 'Ausbildung', certifications: 'Zertifikate', languages: 'Sprachen', doc: 'Lebenslauf', subject: 'Lebenslauf' },
+  en: { auth: 'Work authorization', cases: 'Product Cases', projects: 'Selected Projects', live: 'Live', profile: 'Profile', experience: 'Experience', skills: 'Skills & Toolkit', education: 'Education', certifications: 'Certifications', languages: 'Languages', doc: 'CV', subject: 'Curriculum Vitae' },
+  de: { auth: 'Arbeitserlaubnis', cases: 'Produkt-Cases', projects: 'Ausgewählte Projekte', live: 'Live', profile: 'Profil', experience: 'Berufserfahrung', skills: 'Kenntnisse & Tools', education: 'Ausbildung', certifications: 'Zertifikate', languages: 'Sprachen', doc: 'Lebenslauf', subject: 'Lebenslauf' },
 }[lang];
 const startYear = JSON.parse(fs.readFileSync(path.join(dataDir, 'cv-data.json'), 'utf8')).about.experienceStartYear || 2016;
 const yearsExp = Math.max(1, new Date().getFullYear() - startYear);
@@ -70,7 +70,8 @@ const WINANSI = { '—': 0x97, '–': 0x96, '•': 0x95, '’': 0x92, '‘': 0x9
 
 function pdfString(text) {
   const bytes = [];
-  for (const ch of String(text)) {
+  // the arrow is not in WinAnsi, so it is spelled out instead of turning into '?'
+  for (const ch of String(text).replace(/→/g, '->')) {
     let code = WINANSI[ch];
     if (code === undefined) {
       code = ch.codePointAt(0);
@@ -147,12 +148,31 @@ draw(`${L.auth}: ${cv.availability.workAuthorization}`, { size: 8.5, gray: 0.4, 
 sectionTitle(L.profile);
 draw(cv.summary, { size: 9, gray: 0.2, leading: 11.5 });
 
+if (cv.cases?.length) {
+  sectionTitle(L.cases);
+  cv.cases.forEach((c, i) => {
+    if (i) space(5);
+    draw(c.title, { size: 10, bold: true, leading: 12.5 });
+    draw(c.context, { size: 8.5, gray: 0.4, leading: 11.5 });
+    draw(c.summary, { size: 9, gray: 0.2, leading: 11.5 });
+    draw(c.metrics, { size: 9, bold: true, gray: 0.15, leading: 11.5 });
+  });
+}
+
 sectionTitle(L.experience);
 cv.experience.forEach((job, i) => {
   if (i) space(6);
   draw(job.role, { size: 10.5, bold: true, leading: 13 });
   draw(`${job.company} (${job.location})   |   ${job.period}`, { size: 8.5, gray: 0.4, leading: 12 });
   job.bullets.forEach(bullet);
+});
+
+sectionTitle(L.projects);
+cv.projects.forEach((p, i) => {
+  if (i) space(4);
+  draw(p.name, { size: 9.5, bold: true, leading: 12 });
+  draw(p.summary, { size: 9, gray: 0.2, leading: 11.5 });
+  if (p.links?.length) draw(`${L.live}: ${p.links.map((l) => l.url.replace(/^https:\/\//, '').replace(/\/$/, '')).join('   |   ')}`, { size: 8.5, gray: 0.4, leading: 11.5 });
 });
 
 sectionTitle(L.skills);

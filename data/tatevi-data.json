@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "Umlaut Case Study | Andrei Tolstykh",
-    "description": "Umlaut: a German exam-prep product with an AI coach built around explainability, human oversight of generated content, rate limiting and graceful failure.",
-    "canonical": "https://andreiddls.github.io/about-me/umlaut.html",
-    "headline": "Umlaut Case Study",
+    "title": "Tatevi Case Study | Andrei Tolstykh",
+    "description": "Tatevi: a German exam-prep product with an AI coach built around explainability, human oversight of generated content, rate limiting and graceful failure.",
+    "canonical": "https://andreiddls.github.io/about-me/tatevi.html",
+    "headline": "Tatevi Case Study",
     "about": [
       "AI-native UX",
       "Explainable AI",
@@ -13,17 +13,17 @@
   },
   "hero": {
     "eyebrow": "2026 · Learning Product · AI-Native UX",
-    "title": "Umlaut: learn German with an",
+    "title": "Tatevi: learn German with an",
     "description": "A German exam-prep app with a 16-week sprint plan, spaced-repetition flashcards and an AI coach. A hands-on study of explainability, trust calibration and graceful failure in an AI product I design, build and operate myself.",
     "variant": "landing",
     "theme": "violet",
     "badgeIcon": "M12.275 15.525C13.4417 15.525 14.4333 15.15 15.25 14.4C16.0667 13.65 16.475 12.7417 16.475 11.675C16.475 10.725 16.1707 9.921 15.562 9.263C14.9533 8.605 14.216 8.27567 13.35 8.275C12.5667 8.275 11.9043 8.525 11.363 9.025C10.8217 9.525 10.5507 10.1417 10.55 10.875C10.55 11.1917 10.6127 11.5 10.738 11.8C10.8633 12.1 11.0423 12.375 11.275 12.625L12.7 11.2C12.65 11.1667 12.6127 11.125 12.588 11.075C12.5633 11.025 12.5507 10.9667 12.55 10.9C12.55 10.7167 12.625 10.5707 12.775 10.462C12.925 10.3533 13.1167 10.2993 13.35 10.3C13.6833 10.3 13.9583 10.4373 14.175 10.712C14.3917 10.9867 14.5 11.316 14.5 11.7C14.5 12.2167 14.2873 12.6543 13.862 13.013C13.4367 13.3717 12.916 13.5507 12.3 13.55C11.5167 13.55 10.8543 13.2333 10.313 12.6C9.77167 11.9667 9.50067 11.1917 9.5 10.275C9.5 9.79167 9.59167 9.329 9.775 8.887C9.95833 8.445 10.2167 8.05767 10.55 7.725L9.125 6.3C8.59167 6.81667 8.18333 7.41667 7.9 8.1C7.61667 8.78333 7.475 9.5 7.475 10.25C7.475 11.7167 7.94167 12.9627 8.875 13.988C9.80833 15.0133 10.9417 15.5257 12.275 15.525ZM6 22V17.7C5.05 16.8333 4.31267 15.821 3.788 14.663C3.26333 13.505 3.00067 12.284 3 11C3 8.5 3.875 6.375 5.625 4.625C7.375 2.875 9.5 2 12 2C14.0833 2 15.9293 2.61267 17.538 3.838C19.1467 5.06333 20.1923 6.659 20.675 8.625L22.275 15H19V20H15V22H13V18H17V13H19.7L18.75 9.125C18.3667 7.60833 17.55 6.375 16.3 5.425C15.05 4.475 13.6167 4 12 4C10.0667 4 8.41667 4.675 7.05 6.025C5.68333 7.375 5 9.01667 5 10.95C5 11.95 5.20433 12.9 5.613 13.8C6.02167 14.7 6.60067 15.5 7.35 16.2L8 16.8V22H6Z",
     "titleEm": "AI coach you can trust",
     "heroImage": {
-      "src": "projects/umlaut/progress.png",
-      "alt": "Umlaut Home screen: weekly progress, points, accuracy and words in one dashboard",
-      "width": 802,
-      "height": 1708
+      "src": "projects/tatevi/phone-home.png",
+      "alt": "Tatevi Home screen: points, course progress, accuracy and words in one dashboard",
+      "width": 804,
+      "height": 1748
     }
   },
   "steps": [
@@ -51,6 +51,12 @@
         "Daily loop: review due cards, practise a rule, check a sentence.",
         "An exam focus (Goethe and telc), with courses from A1 to C1 prepared as content.",
         "AI as a coach inside the loop, never a separate chat window."
+      ],
+      "phones": [
+        {
+          "src": "projects/tatevi/phone-sprint.png",
+          "alt": "Sprint overview for week 3: grammar topic, weekly progress ring and progress by day"
+        }
       ]
     },
     {
@@ -70,16 +76,16 @@
       ],
       "phones": [
         {
-          "src": "projects/umlaut/word-card.png",
+          "src": "projects/tatevi/word-card.png",
           "alt": "Word card with an AI breakdown: example, when it is used, a tip, translations and a rating"
         },
         {
-          "src": "projects/umlaut/practice.png",
-          "alt": "Sentence practice screen with an answer field, check button and daily progress"
+          "src": "projects/tatevi/phone-practice.png",
+          "alt": "Weekly practice: 208 sentences on one grammar topic, with AI analysis of mistakes"
         },
         {
-          "src": "projects/umlaut/dictionary.png",
-          "alt": "Dictionary screen with review queue, mastered cards and filters"
+          "src": "projects/tatevi/phone-words.png",
+          "alt": "Vocabulary: cards due today, dictionary size, mastered cards and streak"
         }
       ]
     },
@@ -132,38 +138,66 @@
       ],
       "images": [
         {
-          "src": "projects/umlaut/web-vocab.png",
-          "alt": "Umlaut web view: the Vocabulary screen with review queue, mastery stats, filters and a word table"
+          "src": "projects/tatevi/web-vocab.png",
+          "alt": "Tatevi web view: the Vocabulary screen with review queue, mastery stats, filters and a word table"
         },
         {
-          "src": "projects/umlaut/storybook-vocab.png",
+          "src": "projects/tatevi/storybook-vocab.png",
           "alt": "Storybook with the Sprint Vocab screen in Chinese, with the screen list in the sidebar"
         }
       ],
       "imagePair": [
         {
-          "src": "projects/umlaut/storybook-ru.png",
+          "src": "projects/tatevi/storybook-ru.png",
           "alt": "Storybook: Sprint Overview in Russian at a large mobile size"
         },
         {
-          "src": "projects/umlaut/storybook-ar.png",
+          "src": "projects/tatevi/storybook-ar.png",
           "alt": "Storybook: Sprint B2 Overview in Arabic, laid out right to left"
         }
       ],
       "phones": [
         {
-          "src": "projects/umlaut/languages.png",
-          "alt": "Umlaut settings on a phone: the Your Language picker listing Arabic, Chinese, English, Hindi, Polish (in progress), Russian and Turkish"
+          "src": "projects/tatevi/languages.png",
+          "alt": "Tatevi settings on a phone: the Your Language picker listing Arabic, Chinese, English, Hindi, Polish (in progress), Russian and Turkish"
         }
       ]
     },
     {
+      "id": "monetisation",
+      "title": "Paywall, Payments & Analytics",
+      "role": "My role: Product Owner",
+      "paragraphs": [
+        "Before opening Tatevi to more learners I set up the business side the same way as in Noverdo, so both products share one approach to payments and data."
+      ],
+      "bullets": [
+        "Subscription offerings in RevenueCat for four price tiers; Paddle as merchant of record on the web.",
+        "<strong>Amplitude funnel</strong> paywall_viewed → checkout_started → subscription_started (with the plan), only with consent, checked on production.",
+        "Sign-in with Google, Apple and email; transactional mail from tatevi.com through Amazon SES.",
+        "Access by invite code during the beta, so I can watch real usage before opening sign-ups."
+      ],
+      "systems": [
+        "Amplitude",
+        "RevenueCat",
+        "Paddle",
+        "Firebase",
+        "Cloudflare"
+      ],
+      "images": [
+        {
+          "src": "projects/tatevi/ops-revenuecat.png",
+          "alt": "RevenueCat offerings for Tatevi: a default offering and four price tiers"
+        }
+      ],
+      "number": "07"
+    },
+    {
       "id": "status",
-      "number": "07",
+      "number": "08",
       "title": "Launch & Next Steps",
       "role": "",
       "paragraphs": [
-        "Umlaut launches on <strong>1 February 2027</strong>. It is in active development with more than 390 commits since October 2026, and it is already my daily study tool.",
+        "Tatevi (formerly Umlaut) is live at <a href=\"https://app.tatevi.com/\" target=\"_blank\" rel=\"noopener\">app.tatevi.com</a> as an invite-only beta and opens to everyone on <strong>1 February 2027</strong>. More than 580 commits since October 2026, and it is my daily study tool.",
         "After launch I want to measure whether explanations and protected, reusable cards improve retention compared with plain chat feedback."
       ]
     }
@@ -191,16 +225,32 @@
         "Cloud Functions",
         "Gemini API",
         "Vitest",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Amplitude",
+        "RevenueCat",
+        "Paddle"
       ]
     },
-    "icon": "projects/umlaut.png",
-    "name": "Umlaut"
+    "icon": "projects/tatevi.png",
+    "name": "Tatevi",
+    "links": [
+      {
+        "url": "https://app.tatevi.com/",
+        "label": "Open the app",
+        "kind": "app",
+        "note": "invite-only beta"
+      },
+      {
+        "url": "https://tatevi.com/",
+        "label": "tatevi.com"
+      }
+    ]
   },
   "keyAchievements": [
     "Explainable AI coach for sentence checks and card breakdowns",
     "Clear rules for what AI may change and what stays human-edited",
     "Rate limiting, quota handling and graceful degradation",
-    "Spaced repetition, 16-week plan and 6 interface languages"
+    "Spaced repetition, 16-week plan and 6 interface languages",
+    "Paywall funnel in Amplitude, RevenueCat and Paddle, with consent"
   ]
 }

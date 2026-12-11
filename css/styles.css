@@ -971,12 +971,19 @@ h3 {
 }
 
 .exp-highlights li {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     padding: var(--space-1) var(--space-2);
     border-radius: 100px;
     background: var(--accent-blue-light);
-    color: var(--accent-blue);
+    color: var(--accent-blue-dark);
     font-weight: 500;
+}
+
+/* Dark theme: the base blue on a blue tint is only ~4:1, so use a pale blue (~10:1) */
+.theme-dark .exp-highlights li { color: #dbeafe; }
+
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .exp-highlights li { color: #dbeafe; }
 }
 
 .exp-toggle,
@@ -2616,3 +2623,228 @@ h3 {
 .edu-meta time {
     white-space: nowrap;
 }
+
+/* ─── Live links: project cards and Project Info ─── */
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.project-links .project-site-link { margin-top: 0; align-self: center; }
+
+/* "Open the app" is the main call to action, so it is a filled button */
+.project-site-link.is-app {
+    padding: 6px 12px;
+    border-radius: 100px;
+    background: var(--accent-blue);
+    color: #fff;
+}
+
+.project-site-link.is-app:hover {
+    background: var(--accent-blue-dark);
+    text-decoration: none;
+}
+
+.project-link-note {
+    font-size: 0.72rem;
+    color: var(--text-tertiary);
+}
+
+/* ─── Product cases ─── */
+.cases-intro {
+    margin: calc(var(--space-2) * -1) 0 var(--space-4);
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+}
+
+.cases-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.case-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background: var(--bg-inset);
+    scroll-margin-top: var(--space-8);
+}
+
+.case-eyebrow {
+    margin: 0 0 var(--space-1);
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    color: var(--text-tertiary);
+}
+
+.case-card h3 {
+    margin: 0 0 var(--space-4);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+}
+
+.case-metrics li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--bg-tile);
+}
+
+.case-metrics strong {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--accent-blue);
+    white-space: nowrap;
+}
+
+.case-metrics span {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--text-tertiary);
+}
+
+.case-parts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+}
+
+.case-part h4 {
+    margin: 0 0 var(--space-1);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+.case-result h4 { color: var(--accent-green); }
+
+.case-part p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.case-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(128, 128, 128, 0.1);
+}
+
+.case-footer .case-systems { margin: 0; padding-top: 0; }
+.case-footer .case-link { margin-top: 0; }
+
+@media (max-width: 767px) {
+    .case-parts { grid-template-columns: 1fr; gap: var(--space-3); }
+    .case-metrics { grid-template-columns: 1fr; }
+    .case-metrics li { flex-direction: row; align-items: baseline; gap: var(--space-2); }
+    .case-metrics strong { font-size: 1.05rem; }
+}
+
+/* ─── Case study: systems chips and captioned gallery ─── */
+.cs-systems { margin-top: var(--space-4); padding-top: 0; }
+
+.cs-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    align-items: start;
+}
+
+.cs-gallery-item { margin: 0; }
+
+.cs-gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+}
+
+.cs-gallery-item.is-tall img { max-width: 260px; margin: 0 auto; }
+
+.cs-gallery-item figcaption {
+    margin-top: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    text-align: center;
+}
+
+@media (max-width: 639px) {
+    .cs-gallery { grid-template-columns: 1fr; }
+}
+
+/* ─── CV page: product cases and live links ─── */
+.cv-case-context,
+.cv-project-links {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+}
+
+.cv-case-metrics {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ─── Case study outcome: KPI cards with definition, delta and method ─── */
+.cs-kpis { margin-bottom: var(--space-4); }
+.cs-kpi { background: var(--bg-tile); padding: var(--space-5); border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.cs-kpi-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-tertiary); }
+.cs-kpi-question { margin-top: var(--space-1); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+.cs-kpi-main { display: flex; align-items: baseline; gap: var(--space-3); margin-top: var(--space-3); }
+.cs-kpi-value { font-size: 2.75rem; font-weight: 800; line-height: 1; }
+.cs-kpi--blue .cs-kpi-value { color: var(--accent-blue); }
+.cs-kpi--green .cs-kpi-value { color: var(--accent-green); }
+.cs-kpi-delta { padding: 2px 10px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; background: rgba(52, 211, 153, 0.15); color: var(--accent-green); }
+.cs-kpi-chart { width: 100%; height: 160px; margin-top: var(--space-3); }
+.cs-kpi-measure { margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid rgba(128,128,128,0.15); font-size: 0.72rem; line-height: 1.45; color: var(--text-tertiary); }
+.cs-support-title { margin: 0 0 var(--space-2); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-tertiary); }
+.cs-support { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.cs-support li { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--bg-tile); }
+.cs-support strong { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+.cs-support span { font-size: 0.72rem; line-height: 1.35; color: var(--text-tertiary); }
+
+/* Problem / decision / result summary inside a project card */
+.project-product { margin: var(--space-3) 0 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.project-product dt { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-tertiary); }
+.project-product dd { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); }
+.project-product dt:last-of-type { color: var(--accent-green); }
+
+/* ─── Tile heading with a sort toggle on the right ─── */
+.tile-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.tile-head h2 { margin-bottom: 0; }
+
+.seg-toggle { display: inline-flex; padding: 3px; border-radius: 100px; background: var(--bg-inset); }
+.seg-toggle button {
+    border: 0; border-radius: 100px; padding: 5px 12px;
+    font: inherit; font-size: 0.75rem; font-weight: 500;
+    background: transparent; color: var(--text-tertiary); cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+.seg-toggle button:hover { color: var(--text-primary); }
+.seg-toggle button[aria-pressed="true"] { background: var(--accent-blue); color: #fff; }

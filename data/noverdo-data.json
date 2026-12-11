@@ -159,13 +159,89 @@
       ]
     },
     {
+      "id": "analytics",
+      "title": "Product Analytics with Consent: Amplitude",
+      "role": "My role: Product Manager & Analytics",
+      "paragraphs": [
+        "Noverdo rests on one hypothesis: a single main task per day improves completion and retention. Testing it after launch needs numbers, but a planner holds private goals and tasks, so analytics was designed like any other feature.",
+        "I wrote the tracking plan before the code. Events follow the planning cascade and the business funnel, so each one answers a product question:"
+      ],
+      "bullets": [
+        "<strong>Activation.</strong> dream_created → goal_created → task_created → task_toggled shows whether people get from a life goal to a planned and finished task.",
+        "<strong>Monetisation.</strong> paywall_viewed → subscription_started shows where the Pro offer works and where it loses people. Tatevi adds checkout_started in between.",
+        "<strong>Consent first.</strong> Amplitude is not even initialised until the user turns on Usage statistics in Settings, which is off by default. Every change goes into a consent log with the version of the wording.",
+        "<strong>Privacy by design.</strong> EU data centre, no autocapture, no page views, no IP, no user ID and nothing stored on the device. Event properties are counts and enums, never user text.",
+        "<strong>Verified on production.</strong> No requests to Amplitude before consent, events in Live Events right after opt-in, none after opt-out, and the choice syncs across a person’s devices."
+      ],
+      "systems": [
+        "Amplitude",
+        "Firebase",
+        "RevenueCat",
+        "Paddle"
+      ],
+      "number": "07"
+    },
+    {
+      "id": "operations",
+      "title": "Release Operations: The Systems I Run",
+      "role": "My role: Product Owner & Release Manager",
+      "paragraphs": [
+        "Shipping to three platforms means owning everything after the merge: store consoles, real-device testing, error monitoring, payments and analytics. I run this stack myself and hand deploys and checks to AI coding agents as workers, each with a written brief.",
+        "Bugs that only exist on hardware, such as bottom sheets jumping off screen with the iOS keyboard open, are caught on real iPhones and Android phones and debugged live with Safari Web Inspector. Errors reach Sentry tagged with the release version, so every report points to the build that caused it."
+      ],
+      "bullets": [
+        "<strong>40 production releases in eight days</strong> (3–10 December 2026, v1.124 → v1.144), 240 since August.",
+        "App Review feedback (Guideline 1.2) turned into a Report action for shared tasks and contacts, in a new iOS build the next day.",
+        "iOS builds through Xcode and TestFlight, Android bundles through Google Play internal testing.",
+        "Subscriptions through RevenueCat in the stores and Paddle on the web, with regional price tiers."
+      ],
+      "systems": [
+        "App Store Connect",
+        "TestFlight",
+        "Xcode",
+        "Google Play Console",
+        "Safari Web Inspector",
+        "Sentry",
+        "Amplitude",
+        "RevenueCat",
+        "Paddle",
+        "Firebase",
+        "Capacitor",
+        "GitHub Actions"
+      ],
+      "gallery": [
+        {
+          "src": "projects/noverdo/ops-device-testing.jpg",
+          "alt": "Testing Noverdo on two real iPhones connected to a laptop",
+          "caption": "Bug hunting on real iPhones"
+        },
+        {
+          "src": "projects/noverdo/ops-web-inspector.png",
+          "alt": "Safari Web Inspector attached to Noverdo running on an iPhone, with the console open",
+          "caption": "Live debugging with Safari Web Inspector"
+        },
+        {
+          "src": "projects/noverdo/ops-testflight.png",
+          "alt": "App Store Connect: Noverdo iOS builds in TestFlight, version 1.144.0 ready to submit",
+          "caption": "iOS builds in TestFlight"
+        },
+        {
+          "src": "projects/noverdo/ops-sentry.png",
+          "alt": "Sentry alert email about a new JavaScript issue in production",
+          "caption": "Sentry alerts, tagged by release",
+          "tall": true
+        }
+      ],
+      "number": "08"
+    },
+    {
       "id": "status",
-      "number": "07",
+      "number": "09",
       "title": "Launch & Next Steps",
       "role": "",
       "paragraphs": [
-        "Noverdo launches on <strong>1 January 2027</strong> on three platforms at once: web, the App Store and Google Play. The product is in release preparation: more than 1,100 commits since August 2026, a landing page, a launch checklist covering real-device checks, legal pages and payments.",
-        "After launch the first goal is to measure whether the one-task-a-day rule changes completion and retention, which is the hypothesis the whole product is built on."
+        "Noverdo launches on <strong>1 January 2027</strong> on three platforms at once: web, the App Store and Google Play. The web app is already live at <a href=\"https://app.noverdo.com/\" target=\"_blank\" rel=\"noopener\">app.noverdo.com</a>. Behind it: more than 1,380 commits and 240 releases since August 2026, a landing page and a launch checklist covering real-device checks, legal pages and payments.",
+        "After launch the first goal is to measure, in Amplitude, whether the one-task-a-day rule changes completion and retention, which is the hypothesis the whole product is built on."
       ]
     }
   ],
@@ -192,20 +268,34 @@
         "Firebase",
         "Capacitor",
         "Playwright",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Amplitude",
+        "Sentry",
+        "RevenueCat",
+        "Paddle",
+        "App Store Connect",
+        "Google Play Console"
       ]
     },
     "icon": "projects/noverdo.png",
     "name": "Noverdo",
-    "site": {
-      "url": "https://noverdo.com/",
-      "label": "noverdo.com"
-    }
+    "links": [
+      {
+        "url": "https://app.noverdo.com/",
+        "label": "Open the app",
+        "kind": "app"
+      },
+      {
+        "url": "https://noverdo.com/",
+        "label": "noverdo.com"
+      }
+    ]
   },
   "keyAchievements": [
     "Planning cascade from life goals to the task of today",
     "Human-in-the-loop AI with consent, diff review and undo",
     "Storybook design system with 86 components and automated audits",
-    "Web, iOS and Android from one codebase in 9 languages"
+    "Web, iOS and Android from one codebase in 9 languages",
+    "Consent-first analytics in Amplitude and 40 releases in eight days"
   ]
 }

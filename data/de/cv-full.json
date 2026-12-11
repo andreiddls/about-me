@@ -14,7 +14,7 @@
     "workAuthorization": "EU-Arbeitserlaubnis, wohnhaft in Deutschland · kein Visa-Sponsoring erforderlich",
     "basedIn": "Saarbrücken, Deutschland · offen für Positionen in der gesamten EU"
   },
-  "summary": "Hybrider Product Designer und Product-Management-Spezialist ({yearsExp}+ Jahre in der Entwicklung digitaler Produkte; Hintergrund in Wirtschaftsinformatik) mit fundierter Expertise in Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systemen. Aktuell Leitung von Produktdesign und Discovery bei QuantPi (Saarbrücken) für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit, mit Schwerpunkt auf Human-in-the-Loop-Kontrolle, Konfidenz-Scoring, Audit-Trails und Vertrauenskalibrierung. Außerdem in der Frontend-Entwicklung tätig, inklusive Code-Auslieferung in Produktion. Nachweisliche Erfolge bei der Vereinfachung komplexer Unternehmenssysteme, darunter die Konzeption einer Bankplattform der nächsten Generation in der Zentrale der Sberbank, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste. Builder-Mentalität mit praktischer Erfahrung in Multi-Agenten-Orchestrierung, schnellem interaktivem Prototyping, CI/CD-Workflows und skalierbaren React/Storybook-Komponentenbibliotheken.",
+  "summary": "Hybrider Product Designer und Product-Management-Spezialist ({yearsExp}+ Jahre in der Entwicklung digitaler Produkte; Hintergrund in Wirtschaftsinformatik) mit fundierter Expertise in Agentic AI UX, Planungsworkflows in Unternehmen und Design-Systemen. Aktuell Leitung von Produktdesign und Discovery bei QuantPi (Saarbrücken) für eine Enterprise-Plattform für KI-Testing, Risiko-Governance und Erklärbarkeit, mit Schwerpunkt auf Human-in-the-Loop-Kontrolle, Konfidenz-Scoring, Audit-Trails und Vertrauenskalibrierung. Außerdem in der Frontend-Entwicklung tätig, inklusive Code-Auslieferung in Produktion. Nachweisliche Erfolge bei der Vereinfachung komplexer Unternehmenssysteme, darunter die Konzeption einer Bankplattform der nächsten Generation in der Zentrale der Sberbank, die veraltete SAP-Fiori-Workflows in den zentralen Finanzabteilungen ablöste. Builder-Mentalität mit praktischer Erfahrung in Multi-Agenten-Orchestrierung, schnellem interaktivem Prototyping, CI/CD-Workflows und skalierbaren React/Storybook-Komponentenbibliotheken. Verantwortet bei zwei eigenen Produkten, Noverdo und Tatevi, den ganzen Weg von der Discovery bis zum Release, einschließlich Produktanalyse in Amplitude mit Einwilligung, Monitoring in Sentry und Releases in App Store und Google Play.",
   "experience": [
     {
       "role": "Lead Product Designer & Product Specialist (AI Governance)",
@@ -78,14 +78,34 @@
       "url": "https://andreiddls.github.io/about-me/sc_platform.de.html"
     },
     {
-      "name": "Umlaut (eigenes Produkt)",
-      "summary": "App zur Vorbereitung auf die Deutschprüfung B1 mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Allein konzipiert und gebaut. Start am 1. Februar 2027.",
-      "url": "https://andreiddls.github.io/about-me/umlaut.de.html"
+      "name": "Tatevi (eigenes Produkt)",
+      "summary": "App zum Deutschlernen (früher Umlaut) mit 16-Wochen-Sprintplan, Karteikarten mit Spaced Repetition und KI-Coach. Allein gestaltet und entwickelt; Paywall-Funnel in Amplitude mit Einwilligung. Web-App live als Beta mit Einladung.",
+      "url": "https://andreiddls.github.io/about-me/tatevi.de.html",
+      "links": [
+        {
+          "url": "https://app.tatevi.com/",
+          "label": "app.tatevi.com"
+        },
+        {
+          "url": "https://tatevi.com/",
+          "label": "tatevi.com"
+        }
+      ]
     },
     {
       "name": "Noverdo (eigenes Produkt)",
-      "summary": "Planungs-App, die Lebensträume mit der einen Aufgabe von heute verbindet. Allein konzipiert und gebaut: Produktkonzept, Storybook-Design-System, React-Web-App, Landingpage, iOS/Android-Hüllen. Start am 1. Januar 2027 im Web, im App Store und bei Google Play.",
-      "url": "https://andreiddls.github.io/about-me/noverdo.de.html"
+      "summary": "Planer, der Lebensträume mit der einen Aufgabe von heute verbindet. Allein gestaltet und entwickelt: Produktkonzept, Storybook-Design-System, React-Web-App, iOS-/Android-Shells, Produktanalyse in Amplitude mit Einwilligung und Monitoring in Sentry. 240 Releases seit August 2026; Web-App live, Start in App Store und Google Play am 1. Januar 2027.",
+      "url": "https://andreiddls.github.io/about-me/noverdo.de.html",
+      "links": [
+        {
+          "url": "https://app.noverdo.com/",
+          "label": "app.noverdo.com"
+        },
+        {
+          "url": "https://noverdo.com/",
+          "label": "noverdo.com"
+        }
+      ]
     },
     {
       "name": "AI Hub",
@@ -99,11 +119,11 @@
     },
     {
       "group": "Produktmanagement & UX-Strategie",
-      "items": "End-to-End Discovery & Delivery, Kundenforschung, Hypothesentests, Informationsarchitektur, Enterprise-Planungs- & ERP-Workflows, Design-Moderation"
+      "items": "End-to-End Discovery & Delivery, Kundenforschung, Hypothesentests, Informationsarchitektur, Enterprise-Planungs- & ERP-Workflows, Design-Moderation, Produktanalyse (Amplitude), Funnel- & Event-Design"
     },
     {
       "group": "Design-Systeme & technisches Verständnis",
-      "items": "Figma, Storybook, Design Tokens, Barrierefreiheit (WCAG), React, TypeScript, Schnelles KI-Prototyping, Git / CI/CD Workflows, Jira/Confluence"
+      "items": "Figma, Storybook, Design Tokens, Barrierefreiheit (WCAG), React, TypeScript, Schnelles KI-Prototyping, Git / CI/CD Workflows, Jira/Confluence, Sentry, TestFlight / Google Play"
     }
   ],
   "education": [
@@ -136,5 +156,35 @@
       "name": "Russisch",
       "level": "Muttersprache"
     }
+  ],
+  "cases": [
+    {
+      "title": "Ein Einstiegspunkt statt SAP Fiori für 20.000+ Finanznutzer",
+      "context": "Sberbank · 2019 – 2021",
+      "summary": "Problem: SAP Fiori überlud Nutzer mit irrelevanten Kacheln, hing unter Last und brauchte für jede Änderung Berater. Entscheidung: aktive Nutzer aus SAP-Logs segmentiert, Schmerzpunkte bewertet (Top-2-/Bottom-2-Box) und eine Plattform Abteilung → Modul mit eigenem Design-System gestaltet. Ergebnis: erste Produkte nach 6 Monaten live.",
+      "metrics": "37 → 78 Zufriedenheitswert, 2019 → 2021 · 100+ → 1 Services in einem Einstiegspunkt vereint · 20.000+ monatlich aktive Nutzer"
+    },
+    {
+      "title": "Produktanalyse mit Amplitude, die man ablehnen kann",
+      "context": "Noverdo & Tatevi · Dez. 2026",
+      "summary": "Problem: sehen, wo Nutzer vor dem Bezahlen abspringen, ohne private Aufgabentexte zu erfassen und im Einklang mit § 25 TDDDG. Entscheidung: Tracking-Plan entlang Traum → Ziel → Aufgabe und Paywall → Checkout → Abo; nur Zahlen und feste Werte; Amplitude startet erst nach Einwilligung, EU-Region, ohne IP und Nutzer-ID, mit Einwilligungsprotokoll. Ergebnis: im Live-Betrieb geprüft, saubere Baseline für Aktivierung und Paywall-Conversion zum Start.",
+      "metrics": "9 Kern-Events im Tracking-Plan von Noverdo · 3 Schritte Funnel Paywall → Checkout → Abo · 0 Anfragen vor der Einwilligung"
+    },
+    {
+      "title": "Echte Geräte, schnelle Fixes: Release-Qualität als Produktentscheidung",
+      "context": "Noverdo · Dez. 2026",
+      "summary": "Problem: Fehler nur auf echten Geräten (Bottom Sheets mit iOS-Tastatur) und eine App-Review-Anforderung zum Melden von Inhalten (Guideline 1.2). Entscheidung: jeder Build auf echten Geräten über TestFlight und internen Test in Google Play, Debugging mit Safari Web Inspector, Sentry-Fehler je Release; Melden-Aktion gestaltet. Ergebnis: Fix am nächsten Tag in einem neuen iOS-Build.",
+      "metrics": "40 Releases in 8 Tagen (v1.124 → v1.144) · < 1 Tag von Apples Review-Brief bis zum Build mit Fix · 3 Plattformen aus einer Codebasis: Web, iOS, Android"
+    }
+  ],
+  "keyFacts": [
+    "10+ Jahre in der Entwicklung digitaler Produkte, vom Finanzplanungsanalysten zum Lead Product Designer",
+    "Verantwortet Produktarbeit durchgängig: Discovery, Kundenforschung, UX, Design-Systeme, Frontend-Code, Analytics und Release",
+    "Hat bei Sberbank SAP Fiori für 20.000+ Nutzer abgelöst: Zufriedenheit 37 % → 78 % (2019–2021), 100+ Services in einer Plattform vereint",
+    "Leitet Design und Discovery der KI-Governance-Plattform von QuantPi; zu den Kunden zählen NVIDIA, TÜV SÜD, Deutsche Telekom und StepStone",
+    "Baut und liefert zwei eigene Produkte: Noverdo (Web-App live, Start in App Store und Google Play am 1. Januar 2027) und Tatevi (live als Beta mit Einladung)",
+    "Gestaltet in Figma und liefert React/TypeScript in Produktion; pflegt zwei Storybook-Design-Systeme",
+    "Setzt Produktanalyse in Amplitude mit Einwilligung und Release-Monitoring in Sentry auf",
+    "Ausgezeichnet als Mitarbeiter des Quartals bei QuantPi und als Mitarbeiter des Quartals / Monats bei Sberbank"
   ]
 }
