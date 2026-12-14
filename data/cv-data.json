@@ -154,14 +154,7 @@
       "site": {
         "url": "https://quantpi.com",
         "label": "quantpi.com"
-      },
-      "clients": [
-        "NVIDIA",
-        "TÜV SÜD",
-        "Deutsche Telekom",
-        "StepStone",
-        "10+ more"
-      ]
+      }
     },
     {
       "id": "costplatform",
