@@ -9,7 +9,7 @@ const STRINGS = {
         viewProject: 'View Project Details',
         openImage: 'Open full size',
         highlights: 'Key Highlights',
-        metrics: { beforeNPS: 'NPS Before', targetNPS: 'NPS Target', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback Messages', pilotUsers: 'Pilot Users', timeline: 'Timeline' },
+        metrics: { satisfactionBefore: 'Satisfaction before (%)', satisfactionNow: 'Satisfaction now (%)', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback Messages', pilotUsers: 'Pilot Users', timeline: 'Timeline' },
     },
     de: {
         readMore: 'Weiterlesen',
@@ -19,7 +19,7 @@ const STRINGS = {
         viewProject: 'Projektdetails ansehen',
         openImage: 'In voller Größe öffnen',
         highlights: 'Highlights',
-        metrics: { beforeNPS: 'NPS vorher', targetNPS: 'NPS-Ziel', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback-Nachrichten', pilotUsers: 'Pilotnutzer', timeline: 'Zeitraum' },
+        metrics: { satisfactionBefore: 'Zufriedenheit vorher (%)', satisfactionNow: 'Zufriedenheit jetzt (%)', mau: 'MAU', dau: 'DAU', feedbackMessages: 'Feedback-Nachrichten', pilotUsers: 'Pilotnutzer', timeline: 'Zeitraum' },
     },
 };
 const t = STRINGS[document.documentElement.lang] || STRINGS.en;

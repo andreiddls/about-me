@@ -177,8 +177,8 @@
         "IA"
       ],
       "metrics": {
-        "beforeNPS": 54,
-        "targetNPS": 80,
+        "satisfactionBefore": 37,
+        "satisfactionNow": 78,
         "mau": "20.000+",
         "dau": "2K",
         "feedbackMessages": "2000+",
