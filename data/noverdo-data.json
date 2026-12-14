@@ -190,7 +190,7 @@
         "Bugs that only exist on hardware, such as bottom sheets jumping off screen with the iOS keyboard open, are caught on real iPhones and Android phones and debugged live with Safari Web Inspector. Errors reach Sentry tagged with the release version, so every report points to the build that caused it."
       ],
       "bullets": [
-        "<strong>40 production releases in eight days</strong> (3–10 December 2026, v1.124 → v1.144), 240 since August.",
+        "<strong>Every production build is tagged with its version</strong>, so each Sentry error points to the release that caused it.",
         "App Review feedback (Guideline 1.2) turned into a Report action for shared tasks and contacts, in a new iOS build the next day.",
         "iOS builds through Xcode and TestFlight, Android bundles through Google Play internal testing.",
         "Subscriptions through RevenueCat in the stores and Paddle on the web, with regional price tiers."
@@ -240,7 +240,7 @@
       "title": "Launch & Next Steps",
       "role": "",
       "paragraphs": [
-        "Noverdo launches on <strong>1 January 2027</strong> on three platforms at once: web, the App Store and Google Play. The web app is already live at <a href=\"https://app.noverdo.com/\" target=\"_blank\" rel=\"noopener\">app.noverdo.com</a>. Behind it: more than 1,380 commits and 240 releases since August 2026, a landing page and a launch checklist covering real-device checks, legal pages and payments.",
+        "Noverdo launches on <strong>1 January 2027</strong> on three platforms at once: web, the App Store and Google Play. The web app is already live at <a href=\"https://app.noverdo.com/\" target=\"_blank\" rel=\"noopener\">app.noverdo.com</a>. Behind it: a landing page and a launch checklist covering real-device checks, legal pages and payments.",
         "After launch the first goal is to measure, in Amplitude, whether the one-task-a-day rule changes completion and retention, which is the hypothesis the whole product is built on."
       ]
     }
@@ -296,6 +296,6 @@
     "Human-in-the-loop AI with consent, diff review and undo",
     "Storybook design system with 86 components and automated audits",
     "Web, iOS and Android from one codebase in 9 languages",
-    "Consent-first analytics in Amplitude and 40 releases in eight days"
+    "Consent-first analytics in Amplitude and release-tagged error tracking in Sentry"
   ]
 }

@@ -94,7 +94,7 @@
     },
     {
       "name": "Noverdo (personal product)",
-      "summary": "Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. 240 releases since August 2026; web app live, App Store and Google Play launch on 1 January 2027.",
+      "summary": "Planner that links life dreams to the single task of today. Designed and built solo: product concept, Storybook design system, React web app, iOS/Android shells, consent-first analytics in Amplitude and Sentry monitoring. Web app live, App Store and Google Play launch on 1 January 2027.",
       "url": "https://tolstykh.uk/noverdo.html",
       "links": [
         {
@@ -174,7 +174,7 @@
       "title": "Real phones, fast fixes: release quality as a product decision",
       "context": "Noverdo · Dec 2026",
       "summary": "Problem: real-device bugs (bottom sheets with the iOS keyboard) and an App Review request for content reporting (Guideline 1.2). Decision: every build tested on real phones via TestFlight and Google Play internal testing, Safari Web Inspector debugging, Sentry errors tagged by release; designed a Report action. Result: fix in a new iOS build the next day.",
-      "metrics": "40 releases in 8 days (v1.124 → v1.144) · < 1 day from Apple’s review letter to a build with the fix · 3 platforms from one codebase: web, iOS, Android"
+      "metrics": "< 1 day from Apple’s review letter to a build with the fix · every release tagged, so each Sentry error maps to a build · 3 platforms from one codebase: web, iOS, Android"
     }
   ],
   "keyFacts": [

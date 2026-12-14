@@ -94,7 +94,7 @@
     },
     {
       "name": "Noverdo (eigenes Produkt)",
-      "summary": "Planer, der Lebensträume mit der einen Aufgabe von heute verbindet. Allein gestaltet und entwickelt: Produktkonzept, Storybook-Design-System, React-Web-App, iOS-/Android-Shells, Produktanalyse in Amplitude mit Einwilligung und Monitoring in Sentry. 240 Releases seit August 2026; Web-App live, Start in App Store und Google Play am 1. Januar 2027.",
+      "summary": "Planer, der Lebensträume mit der einen Aufgabe von heute verbindet. Allein gestaltet und entwickelt: Produktkonzept, Storybook-Design-System, React-Web-App, iOS-/Android-Shells, Produktanalyse in Amplitude mit Einwilligung und Monitoring in Sentry. Web-App live, Start in App Store und Google Play am 1. Januar 2027.",
       "url": "https://tolstykh.uk/noverdo.de.html",
       "links": [
         {
@@ -174,7 +174,7 @@
       "title": "Echte Geräte, schnelle Fixes: Release-Qualität als Produktentscheidung",
       "context": "Noverdo · Dez. 2026",
       "summary": "Problem: Fehler nur auf echten Geräten (Bottom Sheets mit iOS-Tastatur) und eine App-Review-Anforderung zum Melden von Inhalten (Guideline 1.2). Entscheidung: jeder Build auf echten Geräten über TestFlight und internen Test in Google Play, Debugging mit Safari Web Inspector, Sentry-Fehler je Release; Melden-Aktion gestaltet. Ergebnis: Fix am nächsten Tag in einem neuen iOS-Build.",
-      "metrics": "40 Releases in 8 Tagen (v1.124 → v1.144) · < 1 Tag von Apples Review-Brief bis zum Build mit Fix · 3 Plattformen aus einer Codebasis: Web, iOS, Android"
+      "metrics": "< 1 Tag von Apples Review-Brief bis zum Build mit Fix · jedes Release getaggt, jeder Sentry-Fehler führt zum Build · 3 Plattformen aus einer Codebasis: Web, iOS, Android"
     }
   ],
   "keyFacts": [

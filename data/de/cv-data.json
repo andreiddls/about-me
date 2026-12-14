@@ -420,7 +420,7 @@
         "title": "Echte Geräte, schnelle Fixes: Release-Qualität als Produktentscheidung",
         "problem": "Simulatoren verbargen die wichtigen Fehler: Auf einem echten iPhone mit offener Tastatur sprangen Bottom Sheets aus dem Bild. Apples erstes App Review verlangte außerdem eine Möglichkeit, Inhalte anderer Personen zu melden (Guideline 1.2), bevor Noverdo erscheinen durfte.",
         "decision": "Jeder Build geht über TestFlight und den internen Test in Google Play auf echte Geräte. Ich debugge live mit dem Safari Web Inspector und schicke Fehler mit der Release-Version an Sentry. Für Apples Anforderung habe ich eine Melden-Aktion für geteilte Aufgaben und Kontakte gestaltet, statt zu diskutieren.",
-        "result": "Die Lösung für Apples Anforderung war am nächsten Tag in einem neuen iOS-Build. Kleine, nachvollziehbare Releases wurden zur Regel: 40 Releases in acht Tagen, von v1.124 bis v1.144, jedes mit seinen Fehlern in Sentry verknüpft.",
+        "result": "Die Lösung für Apples Anforderung war am nächsten Tag in einem neuen iOS-Build. Releases blieben klein und nachvollziehbar: Jeder Produktions-Build trägt seine Version, sodass jeder Fehler in Sentry auf den verursachenden Build verweist.",
         "metrics": [
           {
             "value": "40",

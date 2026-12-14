@@ -420,12 +420,8 @@
         "title": "Real phones, fast fixes: release quality as a product decision",
         "problem": "Simulators hid the bugs that matter: on a real iPhone with the keyboard open, bottom sheets jumped off screen. Apple’s first App Review also asked for a way to report other people’s content (Guideline 1.2) before Noverdo could be published.",
         "decision": "Every build goes to real devices through TestFlight and Google Play internal testing. I debug them live with Safari Web Inspector and send errors to Sentry tagged with the release version. For Apple’s request I designed a Report action for shared tasks and contacts instead of arguing the case.",
-        "result": "The fix for Apple’s request was in a new iOS build the next day. Small, traceable releases became the norm: 40 production releases in eight days, from v1.124 to v1.144, each one linked to its errors in Sentry.",
+        "result": "The fix for Apple’s request was in a new iOS build the next day. Releases stayed small and traceable: every production build is tagged with its version, so each error in Sentry points to the build that caused it.",
         "metrics": [
-          {
-            "value": "40",
-            "label": "releases in 8 days (v1.124 → v1.144)"
-          },
           {
             "value": "< 1 day",
             "label": "from Apple’s review letter to a build with the fix"
